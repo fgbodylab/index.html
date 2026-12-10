@@ -59,15 +59,15 @@
       </span>
       <h1 class="text-2xl font-extrabold text-zinc-900">Area Riservata</h1>
       <p class="text-sm text-zinc-500 mt-1 mb-6">
-        Accedi come Cliente o inserisci il PIN Coach per gestire le schede
+        Scegli il ruolo e tocca Entra — PIN preimpostati pronti all'uso
       </p>
 
       <div class="grid grid-cols-2 gap-2.5 mb-5">
-        <button type="button" id="role-client-btn" onclick="selectRole('client')"
+        <button type="button" id="role-client-btn" onclick="window.selectRole('client')"
           class="py-2.5 px-3 rounded-xl border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold text-sm transition cursor-pointer">
           Accesso Cliente
         </button>
-        <button type="button" id="role-coach-btn" onclick="selectRole('coach')"
+        <button type="button" id="role-coach-btn" onclick="window.selectRole('coach')"
           class="py-2.5 px-3 rounded-xl border border-zinc-200 bg-white text-zinc-600 font-semibold text-sm transition cursor-pointer">
           Area Coach
         </button>
@@ -75,28 +75,28 @@
 
       <div id="client-login-fields" class="space-y-3 text-left">
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">Il tuo Nome</label>
+          <label for="login-name" class="block text-xs font-semibold text-zinc-700 mb-1">Il tuo Nome</label>
           <input id="login-name" type="text" placeholder="Es. Giulia"
             class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">PIN Cliente (default: 1234)</label>
-          <input id="login-client-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+          <label for="login-client-pin" class="block text-xs font-semibold text-zinc-700 mb-1">PIN Cliente (1234)</label>
+          <input id="login-client-pin" type="text" inputmode="numeric" maxlength="8" value="1234"
             class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-pink-400" />
         </div>
       </div>
 
       <div id="coach-login-fields" class="space-y-3 text-left hidden">
         <div>
-          <label class="block text-xs font-semibold text-zinc-700 mb-1">PIN Coach (default: 0000)</label>
-          <input id="login-coach-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+          <label for="login-coach-pin" class="block text-xs font-semibold text-zinc-700 mb-1">PIN Coach (0000)</label>
+          <input id="login-coach-pin" type="text" inputmode="numeric" maxlength="8" value="0000"
             class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-pink-400" />
         </div>
       </div>
 
       <p id="login-error" class="text-xs text-rose-600 font-semibold mt-3 hidden"></p>
 
-      <button type="button" onclick="handleLogin()"
+      <button type="button" id="login-submit-btn" onclick="window.handleLogin()"
         class="w-full mt-5 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-pink-200 transition cursor-pointer">
         Entra in FG-BODY LAB
       </button>
@@ -126,7 +126,7 @@
             <p id="welcome-subtitle" class="text-xs text-zinc-500">Ciao! Buon allenamento</p>
           </div>
         </div>
-        <button type="button" onclick="logout()"
+        <button type="button" onclick="window.logout()"
           class="text-xs font-semibold text-zinc-500 hover:text-zinc-800 px-3 py-1.5 rounded-xl border border-zinc-200 bg-white cursor-pointer">
           Esci
         </button>
@@ -143,7 +143,7 @@
             <h2 class="text-lg font-extrabold text-zinc-900">Le tue Schede</h2>
             <p class="text-xs text-zinc-500">Scegli la categoria e spunta gli esercizi completati</p>
           </div>
-          <button type="button" onclick="openImportExportModal()"
+          <button type="button" onclick="window.openImportExportModal()"
             class="text-xs font-bold px-3 py-2 rounded-xl bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-100 transition cursor-pointer">
             Codice Scheda
           </button>
@@ -151,19 +151,19 @@
 
         <!-- SELETTORE CATEGORIA -->
         <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
-          <button type="button" onclick="filterCategory('Sala Pesi')" data-cat="Sala Pesi"
+          <button type="button" onclick="window.filterCategory('Sala Pesi')" data-cat="Sala Pesi"
             class="cat-btn active shrink-0 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-bold transition cursor-pointer">
             🏋️‍♀️ Sala Pesi
           </button>
-          <button type="button" onclick="filterCategory('Funzionale')" data-cat="Funzionale"
+          <button type="button" onclick="window.filterCategory('Funzionale')" data-cat="Funzionale"
             class="cat-btn shrink-0 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-bold transition cursor-pointer">
             🔥 Funzionale
           </button>
-          <button type="button" onclick="filterCategory('Corsa')" data-cat="Corsa"
+          <button type="button" onclick="window.filterCategory('Corsa')" data-cat="Corsa"
             class="cat-btn shrink-0 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-bold transition cursor-pointer">
             🏃‍♀️ Corsa / Cardio
           </button>
-          <button type="button" onclick="filterCategory('Mobilità')" data-cat="Mobilità"
+          <button type="button" onclick="window.filterCategory('Mobilità')" data-cat="Mobilità"
             class="cat-btn shrink-0 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-bold transition cursor-pointer">
             🧘‍♀️ Mobilità
           </button>
@@ -200,7 +200,7 @@
             <div id="workout-progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-rose-500 transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="mt-3 flex justify-end">
-            <button type="button" onclick="completeWorkoutSession()"
+            <button type="button" onclick="window.completeWorkoutSession()"
               class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition cursor-pointer">
               Segna Allenamento Completato ✓
             </button>
@@ -219,22 +219,22 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
               <label class="block text-xs font-semibold text-zinc-700 mb-1">Peso (kg)</label>
-              <input id="calc-weight" type="number" value="60" min="35" max="200" step="0.5" oninput="calculateNutrition()"
+              <input id="calc-weight" type="number" value="60" min="35" max="200" step="0.5" oninput="window.calculateNutrition()"
                 class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-zinc-700 mb-1">Altezza (cm)</label>
-              <input id="calc-height" type="number" value="165" min="130" max="220" oninput="calculateNutrition()"
+              <input id="calc-height" type="number" value="165" min="130" max="220" oninput="window.calculateNutrition()"
                 class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-zinc-700 mb-1">Età</label>
-              <input id="calc-age" type="number" value="28" min="16" max="85" oninput="calculateNutrition()"
+              <input id="calc-age" type="number" value="28" min="16" max="85" oninput="window.calculateNutrition()"
                 class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-zinc-700 mb-1">Sesso</label>
-              <select id="calc-sex" onchange="calculateNutrition()"
+              <select id="calc-sex" onchange="window.calculateNutrition()"
                 class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
                 <option value="F" selected>Donna</option>
                 <option value="M">Uomo</option>
@@ -245,7 +245,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-zinc-700 mb-1">Livello di Attività</label>
-              <select id="calc-activity" onchange="calculateNutrition()"
+              <select id="calc-activity" onchange="window.calculateNutrition()"
                 class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
                 <option value="1.3">Sedentaria / 1–2 sedute</option>
                 <option value="1.45" selected>Attiva / 3–4 sedute</option>
@@ -254,7 +254,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-zinc-700 mb-1">Obiettivo</label>
-              <select id="calc-goal" onchange="calculateNutrition()"
+              <select id="calc-goal" onchange="window.calculateNutrition()"
                 class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
                 <option value="-300">Definizione / Dimagrimento (-300 kcal)</option>
                 <option value="0" selected>Mantenimento / Ricomposizione</option>
@@ -336,7 +336,7 @@
             <input id="checkin-note" type="text" placeholder="Es. Aumentato carico sullo squat..."
               class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
           </div>
-          <button type="button" onclick="addCheckin()"
+          <button type="button" onclick="window.addCheckin()"
             class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold shadow cursor-pointer">
             Salva Check-in
           </button>
@@ -348,7 +348,7 @@
         </div>
       </section>
 
-      <!-- TAB 4: AREA COACH (VISIBILE SE LOGGATA COME COACH O SU RICHIESTA) -->
+      <!-- TAB 4: AREA COACH -->
       <section id="tab-coach" class="hidden space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -361,7 +361,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-zinc-700 mb-1">Categoria Scheda</label>
-              <select id="coach-cat-select" onchange="loadCoachEditor()"
+              <select id="coach-cat-select" onchange="window.loadCoachEditor()"
                 class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm">
                 <option value="Sala Pesi">Sala Pesi</option>
                 <option value="Funzionale">Funzionale</option>
@@ -398,11 +398,11 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="saveCoachEdits()"
+            <button type="button" onclick="window.saveCoachEdits()"
               class="flex-1 py-2.5 px-4 rounded-xl bg-zinc-900 text-white text-xs font-bold cursor-pointer">
               Salva Modifiche Scheda
             </button>
-            <button type="button" onclick="openImportExportModal()"
+            <button type="button" onclick="window.openImportExportModal()"
               class="py-2.5 px-4 rounded-xl bg-pink-500 text-white text-xs font-bold cursor-pointer">
               Esporta Codice per Cliente
             </button>
@@ -420,24 +420,24 @@
 
     <!-- BARRA DI NAVIGAZIONE IN BASSO -->
     <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-pink-100 px-3 py-2">
-      <div class="max-w-4xl mx-auto grid grid-cols-4 gap-1.5" id="bottom-nav">
-        <button type="button" onclick="switchTab('workouts')" id="nav-workouts"
+      <div class="max-w-4xl mx-auto grid grid-cols-3 gap-1.5" id="bottom-nav">
+        <button type="button" onclick="window.switchTab('workouts')" id="nav-workouts"
           class="nav-btn active py-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-0.5 transition cursor-pointer">
           <span>🏋️‍♀️</span>
           <span>Schede</span>
         </button>
-        <button type="button" onclick="switchTab('nutrition')" id="nav-nutrition"
+        <button type="button" onclick="window.switchTab('nutrition')" id="nav-nutrition"
           class="nav-btn py-2 rounded-xl text-[11px] font-bold text-zinc-500 flex flex-col items-center gap-0.5 transition cursor-pointer">
           <span>🥗</span>
           <span>Kcal</span>
         </button>
-        <button type="button" onclick="switchTab('progress')" id="nav-progress"
+        <button type="button" onclick="window.switchTab('progress')" id="nav-progress"
           class="nav-btn py-2 rounded-xl text-[11px] font-bold text-zinc-500 flex flex-col items-center gap-0.5 transition cursor-pointer">
           <span>📈</span>
           <span>Progressi</span>
         </button>
-        <button type="button" onclick="switchTab('coach')" id="nav-coach"
-          class="nav-btn py-2 rounded-xl text-[11px] font-bold text-zinc-500 flex flex-col items-center gap-0.5 transition cursor-pointer">
+        <button type="button" onclick="window.switchTab('coach')" id="nav-coach"
+          class="nav-btn hidden py-2 rounded-xl text-[11px] font-bold text-zinc-500 flex flex-col items-center gap-0.5 transition cursor-pointer">
           <span>⚙️</span>
           <span>Coach</span>
         </button>
@@ -450,7 +450,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-zinc-900">Importa / Esporta Scheda</h3>
-        <button type="button" onclick="closeImportExportModal()" class="text-zinc-400 hover:text-zinc-700 font-bold text-lg cursor-pointer">✕</button>
+        <button type="button" onclick="window.closeImportExportModal()" class="text-zinc-400 hover:text-zinc-700 font-bold text-lg cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-zinc-500">
         Copia il codice qui sotto per inviarlo su WhatsApp, oppure incolla un codice ricevuto dalla coach per caricare la nuova scheda.
@@ -458,11 +458,11 @@
       <textarea id="share-code-box" rows="4"
         class="w-full rounded-xl border border-zinc-200 p-3 text-[11px] font-mono bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="copyShareCode()"
+        <button type="button" onclick="window.copyShareCode()"
           class="py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-bold cursor-pointer">
           Copia Codice
         </button>
-        <button type="button" onclick="importShareCode()"
+        <button type="button" onclick="window.importShareCode()"
           class="py-2.5 rounded-xl bg-pink-500 text-white text-xs font-bold cursor-pointer">
           Carica Codice
         </button>
@@ -472,391 +472,430 @@
   </div>
 
   <script>
-    const DEFAULT_WORKOUTS = {
-      "Sala Pesi": {
-        title: "Scheda A — Lower Body & Glutei",
-        focus: "Focus: Glutei & Femorali",
-        duration: "55 min",
-        kcal: "340 kcal",
-        exercises: [
-          { name: "Hip Thrust con bilanciere", sets: "4 x 10", rest: "90 sec", note: "Pausa 2'' in alto", done: false },
-          { name: "Squat al multipower o libero", sets: "4 x 8", rest: "90 sec", note: "Discesa controllata", done: false },
-          { name: "Romanian Deadlift (Stacco rumeno)", sets: "3 x 10", rest: "75 sec", note: "Schiena neutra", done: false },
-          { name: "Bulgarian Split Squat", sets: "3 x 10/lato", rest: "60 sec", note: "Busto leggermente avanti", done: false },
-          { name: "Abductor Machine", sets: "3 x 15", rest: "45 sec", note: "Controllo del ritorno", done: false },
-          { name: "Plank + Crunch inverso", sets: "3 x 40'' + 15", rest: "45 sec", note: "Core attivo", done: false }
-        ]
-      },
-      "Funzionale": {
-        title: "Circuito Metabolico Total Body",
-        focus: "Focus: Resistenza & Tono",
-        duration: "40 min",
-        kcal: "380 kcal",
-        exercises: [
-          { name: "Kettlebell Swing", sets: "4 x 40''", rest: "20 sec", note: "Spinta d'anca esplosiva", done: false },
-          { name: "Goblet Squat + Press", sets: "4 x 12", rest: "45 sec", note: "Movimento fluido", done: false },
-          { name: "Push-up sulle ginocchia o classici", sets: "4 x 10", rest: "45 sec", note: "Gomiti a 45°", done: false },
-          { name: "Mountain Climber", sets: "4 x 35''", rest: "25 sec", note: "Ritmo costante", done: false },
-          { name: "Affondi alternati indietro", sets: "3 x 16 tot", rest: "45 sec", note: "Ginocchio stabile", done: false }
-        ]
-      },
-      "Corsa": {
-        title: "Cardio & Variazioni di Ritmo",
-        focus: "Focus: Resistenza Aerobica",
-        duration: "35 min",
-        kcal: "310 kcal",
-        exercises: [
-          { name: "Camminata veloce di attivazione", sets: "5 min", rest: "-", note: "Ritmo leggero", done: false },
-          { name: "Corsa blanda / Fondo lento", sets: "10 min", rest: "-", note: "Respirazione facile", done: false },
-          { name: "Fartlek: 1' veloce + 1' recupero", sets: "8 giri", rest: "60 sec attivo", note: "Non partire al massimo", done: false },
-          { name: "Defaticamento camminato", sets: "4 min", rest: "-", note: "Abbassa i battiti", done: false }
-        ]
-      },
-      "Mobilità": {
-        title: "Mobilità Articolare & Scarico",
-        focus: "Focus: Anche, Schiena & Respirazione",
-        duration: "25 min",
-        kcal: "110 kcal",
-        exercises: [
-          { name: "Cat-Cow (Gatto-Mucca)", sets: "2 x 10", rest: "20 sec", note: "Segui il respiro", done: false },
-          { name: "90/90 Hip Switch", sets: "3 x 8/lato", rest: "30 sec", note: "Apertura anche", done: false },
-          { name: "World's Greatest Stretch", sets: "3 x 6/lato", rest: "30 sec", note: "Rotazione toracica", done: false },
-          { name: "Child's Pose con respirazione", sets: "2 x 45''", rest: "15 sec", note: "Rilassa le spalle", done: false }
-        ]
-      }
-    };
+    (function () {
+      const DEFAULT_WORKOUTS = {
+        "Sala Pesi": {
+          title: "Scheda A — Lower Body & Glutei",
+          focus: "Focus: Glutei & Femorali",
+          duration: "55 min",
+          kcal: "340 kcal",
+          exercises: [
+            { name: "Hip Thrust con bilanciere", sets: "4 x 10", rest: "90 sec", note: "Pausa 2'' in alto", done: false },
+            { name: "Squat al multipower o libero", sets: "4 x 8", rest: "90 sec", note: "Discesa controllata", done: false },
+            { name: "Romanian Deadlift (Stacco rumeno)", sets: "3 x 10", rest: "75 sec", note: "Schiena neutra", done: false },
+            { name: "Bulgarian Split Squat", sets: "3 x 10/lato", rest: "60 sec", note: "Busto leggermente avanti", done: false },
+            { name: "Abductor Machine", sets: "3 x 15", rest: "45 sec", note: "Controllo del ritorno", done: false },
+            { name: "Plank + Crunch inverso", sets: "3 x 40'' + 15", rest: "45 sec", note: "Core attivo", done: false }
+          ]
+        },
+        "Funzionale": {
+          title: "Circuito Metabolico Total Body",
+          focus: "Focus: Resistenza & Tono",
+          duration: "40 min",
+          kcal: "380 kcal",
+          exercises: [
+            { name: "Kettlebell Swing", sets: "4 x 40''", rest: "20 sec", note: "Spinta d'anca esplosiva", done: false },
+            { name: "Goblet Squat + Press", sets: "4 x 12", rest: "45 sec", note: "Movimento fluido", done: false },
+            { name: "Push-up sulle ginocchia o classici", sets: "4 x 10", rest: "45 sec", note: "Gomiti a 45°", done: false },
+            { name: "Mountain Climber", sets: "4 x 35''", rest: "25 sec", note: "Ritmo costante", done: false },
+            { name: "Affondi alternati indietro", sets: "3 x 16 tot", rest: "45 sec", note: "Ginocchio stabile", done: false }
+          ]
+        },
+        "Corsa": {
+          title: "Cardio & Variazioni di Ritmo",
+          focus: "Focus: Resistenza Aerobica",
+          duration: "35 min",
+          kcal: "310 kcal",
+          exercises: [
+            { name: "Camminata veloce di attivazione", sets: "5 min", rest: "-", note: "Ritmo leggero", done: false },
+            { name: "Corsa blanda / Fondo lento", sets: "10 min", rest: "-", note: "Respirazione facile", done: false },
+            { name: "Fartlek: 1' veloce + 1' recupero", sets: "8 giri", rest: "60 sec attivo", note: "Non partire al massimo", done: false },
+            { name: "Defaticamento camminato", sets: "4 min", rest: "-", note: "Abbassa i battiti", done: false }
+          ]
+        },
+        "Mobilità": {
+          title: "Mobilità Articolare & Scarico",
+          focus: "Focus: Anche, Schiena & Respirazione",
+          duration: "25 min",
+          kcal: "110 kcal",
+          exercises: [
+            { name: "Cat-Cow (Gatto-Mucca)", sets: "2 x 10", rest: "20 sec", note: "Segui il respiro", done: false },
+            { name: "90/90 Hip Switch", sets: "3 x 8/lato", rest: "30 sec", note: "Apertura anche", done: false },
+            { name: "World's Greatest Stretch", sets: "3 x 6/lato", rest: "30 sec", note: "Rotazione toracica", done: false },
+            { name: "Child's Pose con respirazione", sets: "2 x 45''", rest: "15 sec", note: "Rilassa le spalle", done: false }
+          ]
+        }
+      };
 
-    let state = {
-      role: 'client',
-      userName: 'Cliente',
-      currentCat: 'Sala Pesi',
-      workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUTS)),
-      sessionsDone: 0,
-      checkins: []
-    };
+      let state = {
+        role: 'client',
+        userName: 'Cliente',
+        currentCat: 'Sala Pesi',
+        workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUTS)),
+        sessionsDone: 0,
+        checkins: []
+      };
 
-    function loadState() {
-      const saved = localStorage.getItem('fg_bodylab_full_v1');
-      if (saved) {
+      let selectedLoginRole = 'client';
+
+      function loadState() {
         try {
-          const parsed = JSON.parse(saved);
-          state = { ...state, ...parsed };
+          const saved = localStorage.getItem('fg_bodylab_full_v1');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            state = {
+              ...state,
+              ...parsed,
+              workouts: parsed.workouts && parsed.workouts["Sala Pesi"]
+                ? parsed.workouts
+                : JSON.parse(JSON.stringify(DEFAULT_WORKOUTS)),
+              checkins: Array.isArray(parsed.checkins) ? parsed.checkins : []
+            };
+          }
         } catch (e) {}
       }
-    }
 
-    function saveState() {
-      localStorage.setItem('fg_bodylab_full_v1', JSON.stringify(state));
-    }
-
-    let selectedLoginRole = 'client';
-    function selectRole(r) {
-      selectedLoginRole = r;
-      const cBtn = document.getElementById('role-client-btn');
-      const mBtn = document.getElementById('role-coach-btn');
-      const cFields = document.getElementById('client-login-fields');
-      const mFields = document.getElementById('coach-login-fields');
-      document.getElementById('login-error').classList.add('hidden');
-
-      if (r === 'client') {
-        cBtn.className = "py-2.5 px-3 rounded-xl border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold text-sm transition cursor-pointer";
-        mBtn.className = "py-2.5 px-3 rounded-xl border border-zinc-200 bg-white text-zinc-600 font-semibold text-sm transition cursor-pointer";
-        cFields.classList.remove('hidden');
-        mFields.classList.add('hidden');
-      } else {
-        mBtn.className = "py-2.5 px-3 rounded-xl border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold text-sm transition cursor-pointer";
-        cBtn.className = "py-2.5 px-3 rounded-xl border border-zinc-200 bg-white text-zinc-600 font-semibold text-sm transition cursor-pointer";
-        mFields.classList.remove('hidden');
-        cFields.classList.add('hidden');
-      }
-    }
-
-    function handleLogin() {
-      const err = document.getElementById('login-error');
-      err.classList.add('hidden');
-
-      if (selectedLoginRole === 'client') {
-        const name = document.getElementById('login-name').value.trim() || 'Cliente';
-        const pin = document.getElementById('login-client-pin').value.trim();
-        if (pin !== '1234' && pin !== '') {
-          err.textContent = "PIN Cliente non valido (usa 1234).";
-          err.classList.remove('hidden');
-          return;
-        }
-        state.role = 'client';
-        state.userName = name;
-      } else {
-        const pin = document.getElementById('login-coach-pin').value.trim();
-        if (pin !== '0000') {
-          err.textContent = "PIN Coach non valido (usa 0000).";
-          err.classList.remove('hidden');
-          return;
-        }
-        state.role = 'coach';
-        state.userName = 'Francesca (Coach)';
+      function saveState() {
+        try {
+          localStorage.setItem('fg_bodylab_full_v1', JSON.stringify(state));
+        } catch (e) {}
       }
 
-      saveState();
-      enterApp();
-    }
+      window.selectRole = function (r) {
+        selectedLoginRole = r;
+        const cBtn = document.getElementById('role-client-btn');
+        const mBtn = document.getElementById('role-coach-btn');
+        const cFields = document.getElementById('client-login-fields');
+        const mFields = document.getElementById('coach-login-fields');
+        const err = document.getElementById('login-error');
+        if (err) err.classList.add('hidden');
 
-    function enterApp() {
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      document.getElementById('role-badge').textContent = state.role === 'coach' ? 'Coach' : 'Cliente';
-      document.getElementById('welcome-subtitle').textContent = `Ciao ${state.userName}! Pronto a dare il massimo`;
-
-      const navCoach = document.getElementById('nav-coach');
-      const bottomNav = document.getElementById('bottom-nav');
-      if (state.role === 'coach') {
-        navCoach.classList.remove('hidden');
-        bottomNav.classList.replace('grid-cols-3', 'grid-cols-4');
-      } else {
-        navCoach.classList.add('hidden');
-        bottomNav.classList.replace('grid-cols-4', 'grid-cols-3');
-      }
-
-      renderWorkouts();
-      calculateNutrition();
-      renderProgress();
-      loadCoachEditor();
-    }
-
-    function logout() {
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-    }
-
-    function switchTab(tabName) {
-      ['workouts', 'nutrition', 'progress', 'coach'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
-        const btn = document.getElementById('nav-' + t);
-        if (btn) {
-          if (t === tabName) {
-            btn.classList.add('active');
-            btn.classList.remove('text-zinc-500');
-          } else {
-            btn.classList.remove('active');
-            btn.classList.add('text-zinc-500');
-          }
-        }
-      });
-    }
-
-    function filterCategory(cat) {
-      state.currentCat = cat;
-      saveState();
-      document.querySelectorAll('.cat-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.cat === cat);
-      });
-      renderWorkouts();
-    }
-
-    function renderWorkouts() {
-      const w = state.workouts[state.currentCat];
-      if (!w) return;
-      document.getElementById('workout-focus-badge').textContent = w.focus;
-      document.getElementById('workout-title').textContent = w.title;
-      document.getElementById('workout-duration').textContent = w.duration;
-      document.getElementById('workout-kcal').textContent = w.kcal;
-
-      const list = document.getElementById('exercise-list');
-      list.innerHTML = '';
-      let doneCount = 0;
-
-      w.exercises.forEach((ex, idx) => {
-        if (ex.done) doneCount++;
-        const card = document.createElement('div');
-        card.className = `glass-card rounded-2xl p-3.5 flex items-start gap-3 transition ${ex.done ? 'opacity-65 bg-emerald-50/50' : ''}`;
-        card.innerHTML = `
-          <button type="button" onclick="toggleExercise(${idx})"
-            class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${ex.done ? 'bg-pink-500 border-pink-500 text-white' : 'border-zinc-300 bg-white'}">
-            ${ex.done ? '✓' : ''}
-          </button>
-          <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-1">
-              <h4 class="font-bold text-sm text-zinc-900 ${ex.done ? 'line-through' : ''}">${idx + 1}. ${ex.name}</h4>
-              <span class="text-xs font-extrabold text-pink-600 bg-pink-50 px-2.5 py-0.5 rounded-lg">${ex.sets}</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 mt-1.5 text-[11px] text-zinc-500">
-              <span>⏱️ Rec: <strong class="text-zinc-700">${ex.rest}</strong></span>
-              ${ex.note ? `<span>📝 ${ex.note}</span>` : ''}
-            </div>
-          </div>
-        `;
-        list.appendChild(card);
-      });
-
-      const pct = w.exercises.length ? Math.round((doneCount / w.exercises.length) * 100) : 0;
-      document.getElementById('workout-progress-text').textContent = pct + '%';
-      document.getElementById('workout-progress-bar').style.width = pct + '%';
-    }
-
-    function toggleExercise(idx) {
-      const w = state.workouts[state.currentCat];
-      w.exercises[idx].done = !w.exercises[idx].done;
-      saveState();
-      renderWorkouts();
-    }
-
-    function completeWorkoutSession() {
-      const w = state.workouts[state.currentCat];
-      w.exercises.forEach(e => e.done = false);
-      state.sessionsDone = (state.sessionsDone || 0) + 1;
-      saveState();
-      renderWorkouts();
-      renderProgress();
-      alert('Grande! Allenamento registrato nei tuoi progressi 💪');
-    }
-
-    function calculateNutrition() {
-      const w = parseFloat(document.getElementById('calc-weight').value) || 60;
-      const h = parseFloat(document.getElementById('calc-height').value) || 165;
-      const a = parseFloat(document.getElementById('calc-age').value) || 28;
-      const sex = document.getElementById('calc-sex').value;
-      const act = parseFloat(document.getElementById('calc-activity').value) || 1.45;
-      const goal = parseInt(document.getElementById('calc-goal').value, 10) || 0;
-
-      const bmr = Math.round((10 * w) + (6.25 * h) - (5 * a) + (sex === 'F' ? -161 : 5));
-      const kcal = Math.max(1200, Math.round(bmr * act + goal));
-      const pro = Math.round(w * 1.9);
-      const fat = Math.round((kcal * 0.28) / 9);
-      const carb = Math.max(50, Math.round((kcal - (pro * 4) - (fat * 9)) / 4));
-
-      document.getElementById('nutri-bmr').textContent = bmr.toLocaleString('it-IT') + ' kcal';
-      document.getElementById('nutri-kcal').textContent = kcal.toLocaleString('it-IT') + ' kcal';
-      document.getElementById('nutri-pro').textContent = pro + ' g';
-      document.getElementById('nutri-carb').textContent = carb + ' g';
-      document.getElementById('nutri-fat').textContent = fat + ' g';
-    }
-
-    function addCheckin() {
-      const w = parseFloat(document.getElementById('checkin-weight').value);
-      const mood = document.getElementById('checkin-mood').value;
-      const note = document.getElementById('checkin-note').value.trim();
-      if (!w) return;
-
-      const today = new Date().toLocaleDateString('it-IT');
-      state.checkins.unshift({ date: today, weight: w, mood, note });
-      document.getElementById('checkin-weight').value = '';
-      document.getElementById('checkin-note').value = '';
-      saveState();
-      renderProgress();
-    }
-
-    function renderProgress() {
-      document.getElementById('stat-sessions').textContent = state.sessionsDone || 0;
-      const hist = document.getElementById('checkin-history');
-      if (!state.checkins || state.checkins.length === 0) {
-        document.getElementById('stat-last-weight').textContent = '-- kg';
-        document.getElementById('stat-diff-weight').textContent = '0.0 kg';
-        hist.innerHTML = '<p class="text-zinc-400">Nessun check-in ancora registrato.</p>';
-        return;
-      }
-
-      const latest = state.checkins[0].weight;
-      const first = state.checkins[state.checkins.length - 1].weight;
-      const diff = (latest - first).toFixed(1);
-      document.getElementById('stat-last-weight').textContent = latest + ' kg';
-      document.getElementById('stat-diff-weight').textContent = (diff > 0 ? '+' : '') + diff + ' kg';
-
-      hist.innerHTML = state.checkins.map(c => `
-        <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-between gap-2">
-          <div>
-            <strong class="text-zinc-800">${c.date}</strong> • <span class="font-bold text-pink-600">${c.weight} kg</span>
-            ${c.note ? `<p class="text-[11px] text-zinc-500 mt-0.5">${c.note}</p>` : ''}
-          </div>
-          <span class="text-xs font-semibold">${c.mood}</span>
-        </div>
-      `).join('');
-    }
-
-    function loadCoachEditor() {
-      const cat = document.getElementById('coach-cat-select').value;
-      const w = state.workouts[cat];
-      if (!w) return;
-      document.getElementById('coach-focus-input').value = w.title;
-      document.getElementById('coach-duration-input').value = w.duration;
-      document.getElementById('coach-kcal-input').value = w.kcal;
-      document.getElementById('coach-exercises-input').value = w.exercises
-        .map(e => `${e.name} | ${e.sets} | ${e.rest} | ${e.note || ''}`)
-        .join('
-');
-    }
-
-    function saveCoachEdits() {
-      const cat = document.getElementById('coach-cat-select').value;
-      const lines = document.getElementById('coach-exercises-input').value.split('
-').filter(l => l.trim());
-      const parsedEx = lines.map(line => {
-        const parts = line.split('|').map(p => p.trim());
-        return {
-          name: parts[0] || 'Esercizio',
-          sets: parts[1] || '3 x 12',
-          rest: parts[2] || '60 sec',
-          note: parts[3] || '',
-          done: false
-        };
-      });
-
-      state.workouts[cat].title = document.getElementById('coach-focus-input').value.trim() || state.workouts[cat].title;
-      state.workouts[cat].duration = document.getElementById('coach-duration-input').value.trim() || '45 min';
-      state.workouts[cat].kcal = document.getElementById('coach-kcal-input').value.trim() || '300 kcal';
-      state.workouts[cat].exercises = parsedEx;
-      saveState();
-      renderWorkouts();
-
-      const msg = document.getElementById('coach-save-msg');
-      msg.classList.remove('hidden');
-      setTimeout(() => msg.classList.add('hidden'), 2500);
-    }
-
-    function openImportExportModal() {
-      const modal = document.getElementById('code-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('modal-feedback').classList.add('hidden');
-      const payload = btoa(unescape(encodeURIComponent(JSON.stringify(state.workouts))));
-      document.getElementById('share-code-box').value = payload;
-    }
-
-    function closeImportExportModal() {
-      const modal = document.getElementById('code-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function copyShareCode() {
-      const box = document.getElementById('share-code-box');
-      box.select();
-      navigator.clipboard?.writeText(box.value);
-      const fb = document.getElementById('modal-feedback');
-      fb.textContent = 'Codice copiato! Incollalo su WhatsApp per la cliente.';
-      fb.classList.remove('hidden');
-    }
-
-    function importShareCode() {
-      const raw = document.getElementById('share-code-box').value.trim();
-      const fb = document.getElementById('modal-feedback');
-      try {
-        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
-        if (decoded && decoded["Sala Pesi"]) {
-          state.workouts = decoded;
-          saveState();
-          renderWorkouts();
-          loadCoachEditor();
-          fb.textContent = 'Nuova scheda caricata con successo!';
-          fb.classList.remove('hidden');
+        if (r === 'client') {
+          cBtn.className = "py-2.5 px-3 rounded-xl border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold text-sm transition cursor-pointer";
+          mBtn.className = "py-2.5 px-3 rounded-xl border border-zinc-200 bg-white text-zinc-600 font-semibold text-sm transition cursor-pointer";
+          cFields.classList.remove('hidden');
+          mFields.classList.add('hidden');
         } else {
-          throw new Error();
+          mBtn.className = "py-2.5 px-3 rounded-xl border-2 border-pink-500 bg-pink-50 text-pink-700 font-bold text-sm transition cursor-pointer";
+          cBtn.className = "py-2.5 px-3 rounded-xl border border-zinc-200 bg-white text-zinc-600 font-semibold text-sm transition cursor-pointer";
+          mFields.classList.remove('hidden');
+          cFields.classList.add('hidden');
+          const pinInput = document.getElementById('login-coach-pin');
+          if (pinInput && !pinInput.value.trim()) pinInput.value = '0000';
         }
-      } catch (e) {
-        fb.textContent = 'Codice non valido, controlla di averlo copiato tutto.';
-        fb.classList.remove('hidden');
-      }
-    }
+      };
 
-    loadState();
+      window.handleLogin = function () {
+        const err = document.getElementById('login-error');
+        if (err) err.classList.add('hidden');
+
+        if (selectedLoginRole === 'client') {
+          const nameInput = document.getElementById('login-name');
+          const pinInput = document.getElementById('login-client-pin');
+          const name = (nameInput ? nameInput.value : '').trim() || 'Cliente';
+          const pin = (pinInput ? pinInput.value : '').trim();
+
+          if (pin !== '1234' && pin !== '') {
+            if (err) {
+              err.textContent = "PIN Cliente non valido (usa 1234).";
+              err.classList.remove('hidden');
+            }
+            return;
+          }
+          state.role = 'client';
+          state.userName = name;
+        } else {
+          const pinInput = document.getElementById('login-coach-pin');
+          const pin = (pinInput ? pinInput.value : '').trim();
+
+          if (pin !== '0000') {
+            if (err) {
+              err.textContent = "PIN Coach non valido (usa 0000).";
+              err.classList.remove('hidden');
+            }
+            return;
+          }
+          state.role = 'coach';
+          state.userName = 'Francesca (Coach)';
+        }
+
+        saveState();
+        enterApp();
+      };
+
+      function enterApp() {
+        const loginScreen = document.getElementById('login-screen');
+        const appShell = document.getElementById('app-shell');
+        if (loginScreen) loginScreen.classList.add('hidden');
+        if (appShell) appShell.classList.remove('hidden');
+
+        document.getElementById('role-badge').textContent = state.role === 'coach' ? 'Coach' : 'Cliente';
+        document.getElementById('welcome-subtitle').textContent = `Ciao ${state.userName}! Pronto a dare il massimo`;
+
+        const navCoach = document.getElementById('nav-coach');
+        const bottomNav = document.getElementById('bottom-nav');
+        if (state.role === 'coach') {
+          navCoach.classList.remove('hidden');
+          bottomNav.classList.remove('grid-cols-3');
+          bottomNav.classList.add('grid-cols-4');
+        } else {
+          navCoach.classList.add('hidden');
+          bottomNav.classList.remove('grid-cols-4');
+          bottomNav.classList.add('grid-cols-3');
+        }
+
+        renderWorkouts();
+        window.calculateNutrition();
+        renderProgress();
+        window.loadCoachEditor();
+        window.switchTab(state.role === 'coach' ? 'coach' : 'workouts');
+      }
+
+      window.logout = function () {
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+      };
+
+      window.switchTab = function (tabName) {
+        ['workouts', 'nutrition', 'progress', 'coach'].forEach(t => {
+          const sec = document.getElementById('tab-' + t);
+          if (sec) sec.classList.toggle('hidden', t !== tabName);
+          const btn = document.getElementById('nav-' + t);
+          if (btn) {
+            if (t === tabName) {
+              btn.classList.add('active');
+              btn.classList.remove('text-zinc-500');
+            } else {
+              btn.classList.remove('active');
+              btn.classList.add('text-zinc-500');
+            }
+          }
+        });
+      };
+
+      window.filterCategory = function (cat) {
+        state.currentCat = cat;
+        saveState();
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.cat === cat);
+        });
+        renderWorkouts();
+      };
+
+      function renderWorkouts() {
+        const w = state.workouts[state.currentCat] || state.workouts["Sala Pesi"];
+        if (!w) return;
+        document.getElementById('workout-focus-badge').textContent = w.focus;
+        document.getElementById('workout-title').textContent = w.title;
+        document.getElementById('workout-duration').textContent = w.duration;
+        document.getElementById('workout-kcal').textContent = w.kcal;
+
+        const list = document.getElementById('exercise-list');
+        list.innerHTML = '';
+        let doneCount = 0;
+
+        w.exercises.forEach((ex, idx) => {
+          if (ex.done) doneCount++;
+          const card = document.createElement('div');
+          card.className = `glass-card rounded-2xl p-3.5 flex items-start gap-3 transition ${ex.done ? 'opacity-65 bg-emerald-50/50' : ''}`;
+          card.innerHTML = `
+            <button type="button" onclick="window.toggleExercise(${idx})"
+              class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${ex.done ? 'bg-pink-500 border-pink-500 text-white' : 'border-zinc-300 bg-white'}">
+              ${ex.done ? '✓' : ''}
+            </button>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h4 class="font-bold text-sm text-zinc-900 ${ex.done ? 'line-through' : ''}">${idx + 1}. ${ex.name}</h4>
+                <span class="text-xs font-extrabold text-pink-600 bg-pink-50 px-2.5 py-0.5 rounded-lg">${ex.sets}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 mt-1.5 text-[11px] text-zinc-500">
+                <span>⏱️ Rec: <strong class="text-zinc-700">${ex.rest}</strong></span>
+                ${ex.note ? `<span>📝 ${ex.note}</span>` : ''}
+              </div>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        const pct = w.exercises.length ? Math.round((doneCount / w.exercises.length) * 100) : 0;
+        document.getElementById('workout-progress-text').textContent = pct + '%';
+        document.getElementById('workout-progress-bar').style.width = pct + '%';
+      }
+
+      window.toggleExercise = function (idx) {
+        const w = state.workouts[state.currentCat];
+        if (!w || !w.exercises[idx]) return;
+        w.exercises[idx].done = !w.exercises[idx].done;
+        saveState();
+        renderWorkouts();
+      };
+
+      window.completeWorkoutSession = function () {
+        const w = state.workouts[state.currentCat];
+        if (!w) return;
+        w.exercises.forEach(e => e.done = false);
+        state.sessionsDone = (state.sessionsDone || 0) + 1;
+        saveState();
+        renderWorkouts();
+        renderProgress();
+        alert('Grande! Allenamento registrato nei tuoi progressi 💪');
+      };
+
+      window.calculateNutrition = function () {
+        const w = parseFloat(document.getElementById('calc-weight').value) || 60;
+        const h = parseFloat(document.getElementById('calc-height').value) || 165;
+        const a = parseFloat(document.getElementById('calc-age').value) || 28;
+        const sex = document.getElementById('calc-sex').value;
+        const act = parseFloat(document.getElementById('calc-activity').value) || 1.45;
+        const goal = parseInt(document.getElementById('calc-goal').value, 10) || 0;
+
+        const bmr = Math.round((10 * w) + (6.25 * h) - (5 * a) + (sex === 'F' ? -161 : 5));
+        const kcal = Math.max(1200, Math.round(bmr * act + goal));
+        const pro = Math.round(w * 1.9);
+        const fat = Math.round((kcal * 0.28) / 9);
+        const carb = Math.max(50, Math.round((kcal - (pro * 4) - (fat * 9)) / 4));
+
+        document.getElementById('nutri-bmr').textContent = bmr.toLocaleString('it-IT') + ' kcal';
+        document.getElementById('nutri-kcal').textContent = kcal.toLocaleString('it-IT') + ' kcal';
+        document.getElementById('nutri-pro').textContent = pro + ' g';
+        document.getElementById('nutri-carb').textContent = carb + ' g';
+        document.getElementById('nutri-fat').textContent = fat + ' g';
+      };
+
+      window.addCheckin = function () {
+        const w = parseFloat(document.getElementById('checkin-weight').value);
+        const mood = document.getElementById('checkin-mood').value;
+        const note = document.getElementById('checkin-note').value.trim();
+        if (!w) return;
+
+        const today = new Date().toLocaleDateString('it-IT');
+        state.checkins.unshift({ date: today, weight: w, mood, note });
+        document.getElementById('checkin-weight').value = '';
+        document.getElementById('checkin-note').value = '';
+        saveState();
+        renderProgress();
+      };
+
+      function renderProgress() {
+        document.getElementById('stat-sessions').textContent = state.sessionsDone || 0;
+        const hist = document.getElementById('checkin-history');
+        if (!state.checkins || state.checkins.length === 0) {
+          document.getElementById('stat-last-weight').textContent = '-- kg';
+          document.getElementById('stat-diff-weight').textContent = '0.0 kg';
+          hist.innerHTML = '<p class="text-zinc-400">Nessun check-in ancora registrato.</p>';
+          return;
+        }
+
+        const latest = state.checkins[0].weight;
+        const first = state.checkins[state.checkins.length - 1].weight;
+        const diff = (latest - first).toFixed(1);
+        document.getElementById('stat-last-weight').textContent = latest + ' kg';
+        document.getElementById('stat-diff-weight').textContent = (diff > 0 ? '+' : '') + diff + ' kg';
+
+        hist.innerHTML = state.checkins.map(c => `
+          <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-between gap-2">
+            <div>
+              <strong class="text-zinc-800">${c.date}</strong> • <span class="font-bold text-pink-600">${c.weight} kg</span>
+              ${c.note ? `<p class="text-[11px] text-zinc-500 mt-0.5">${c.note}</p>` : ''}
+            </div>
+            <span class="text-xs font-semibold">${c.mood}</span>
+          </div>
+        `).join('');
+      }
+
+      window.loadCoachEditor = function () {
+        const cat = document.getElementById('coach-cat-select').value;
+        const w = state.workouts[cat];
+        if (!w) return;
+        document.getElementById('coach-focus-input').value = w.title;
+        document.getElementById('coach-duration-input').value = w.duration;
+        document.getElementById('coach-kcal-input').value = w.kcal;
+        document.getElementById('coach-exercises-input').value = w.exercises
+          .map(e => `${e.name} | ${e.sets} | ${e.rest} | ${e.note || ''}`)
+          .join('
+');
+      };
+
+      window.saveCoachEdits = function () {
+        const cat = document.getElementById('coach-cat-select').value;
+        const lines = document.getElementById('coach-exercises-input').value.split('
+').filter(l => l.trim());
+        const parsedEx = lines.map(line => {
+          const parts = line.split('|').map(p => p.trim());
+          return {
+            name: parts[0] || 'Esercizio',
+            sets: parts[1] || '3 x 12',
+            rest: parts[2] || '60 sec',
+            note: parts[3] || '',
+            done: false
+          };
+        });
+
+        state.workouts[cat].title = document.getElementById('coach-focus-input').value.trim() || state.workouts[cat].title;
+        state.workouts[cat].duration = document.getElementById('coach-duration-input').value.trim() || '45 min';
+        state.workouts[cat].kcal = document.getElementById('coach-kcal-input').value.trim() || '300 kcal';
+        state.workouts[cat].exercises = parsedEx;
+        saveState();
+        renderWorkouts();
+
+        const msg = document.getElementById('coach-save-msg');
+        msg.classList.remove('hidden');
+        setTimeout(() => msg.classList.add('hidden'), 2500);
+      };
+
+      window.openImportExportModal = function () {
+        const modal = document.getElementById('code-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('modal-feedback').classList.add('hidden');
+        const payload = btoa(unescape(encodeURIComponent(JSON.stringify(state.workouts))));
+        document.getElementById('share-code-box').value = payload;
+      };
+
+      window.closeImportExportModal = function () {
+        const modal = document.getElementById('code-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      window.copyShareCode = function () {
+        const box = document.getElementById('share-code-box');
+        box.select();
+        navigator.clipboard?.writeText(box.value);
+        const fb = document.getElementById('modal-feedback');
+        fb.textContent = 'Codice copiato! Incollalo su WhatsApp per la cliente.';
+        fb.classList.remove('hidden');
+      };
+
+      window.importShareCode = function () {
+        const raw = document.getElementById('share-code-box').value.trim();
+        const fb = document.getElementById('modal-feedback');
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+          if (decoded && decoded["Sala Pesi"]) {
+            state.workouts = decoded;
+            saveState();
+            renderWorkouts();
+            window.loadCoachEditor();
+            fb.textContent = 'Nuova scheda caricata con successo!';
+            fb.classList.remove('hidden');
+          } else {
+            throw new Error();
+          }
+        } catch (e) {
+          fb.textContent = 'Codice non valido, controlla di averlo copiato tutto.';
+          fb.classList.remove('hidden');
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        const submitBtn = document.getElementById('login-submit-btn');
+        if (submitBtn) {
+          submitBtn.addEventListener('click', window.handleLogin);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
