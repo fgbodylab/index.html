@@ -3,285 +3,2705 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FG-BODY LAB — Personal Trainer & Client App</title>
+  <title>FG-BODY LAB — Personal Training &amp; Fitness Coaching</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 0 0 84px 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: linear-gradient(160deg, #fff5f8 0%, #f8f7ff 55%, #f0f9ff 100%); color: #18181b; min-height: 100vh; }
-    .hidden { display: none !important; }
-    .container { max-width: 860px; margin: 0 auto; padding: 16px; }
-    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .card { background: rgba(255, 255, 255, 0.95); border: 1px solid #fbcfe8; border-radius: 24px; padding: 24px; box-shadow: 0 10px 28px -12px rgba(219, 39, 119, 0.18); }
-    .login-card { width: 100%; max-width: 420px; text-align: center; }
-    .avatar { width: 72px; height: 72px; border-radius: 999px; margin: 0 auto 12px; background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; font-weight: 900; font-size: 24px; display: flex; align-items: center; justify-content: center; }
-    .badge { display: inline-block; background: #fce7f3; color: #be185d; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-    h1 { margin: 8px 0 4px; font-size: 24px; font-weight: 900; }
-    h2 { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
-    h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
-    p.sub { margin: 0 0 18px; font-size: 13px; color: #71717a; }
-    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .role-btn { padding: 11px 12px; border-radius: 14px; font-size: 13px; font-weight: 700; border: 1px solid #e4e4e7; background: #fff; color: #52525b; cursor: pointer; }
-    .role-btn.active { border: 2px solid #ec4899; background: #fdf2f8; color: #be185d; }
-    .field { text-align: left; margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #3f3f46; margin-bottom: 4px; }
-    .field input, .field select, .field textarea, textarea.codebox { width: 100%; border: 1px solid #d4d4d8; border-radius: 12px; padding: 10px 12px; font-size: 14px; background: #fff; color: #18181b; }
-    .btn-primary { width: 100%; padding: 13px 16px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 6px; }
-    .btn-dark { padding: 10px 14px; border: 0; border-radius: 12px; background: #18181b; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn-pink { padding: 10px 14px; border: 0; border-radius: 12px; background: #ec4899; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn-soft { padding: 8px 12px; border-radius: 12px; border: 1px solid #fbcfe8; background: #fdf2f8; color: #be185d; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .error-msg { color: #e11d48; font-size: 12px; font-weight: 700; margin-top: 8px; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); border-bottom: 1px solid #fbcfe8; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .header-left { display: flex; align-items: center; gap: 10px; }
-    .mini-avatar { width: 38px; height: 38px; border-radius: 999px; background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin: 12px 0; }
-    .cat-btn { white-space: nowrap; padding: 8px 14px; border-radius: 12px; border: 1px solid #e4e4e7; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .cat-btn.active { background: #18181b; color: #fff; border-color: #18181b; }
-    .ex-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 16px; background: #fff; border: 1px solid #f4f4f5; margin-bottom: 8px; }
-    .check-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #d4d4d8; background: #fff; color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    .check-box.done { background: #ec4899; border-color: #ec4899; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
-    .kpi-box { text-align: center; padding: 12px 8px; border-radius: 16px; background: #fff; border: 1px solid #fbcfe8; }
-    .kpi-val { font-size: 18px; font-weight: 900; display: block; margin-top: 4px; }
-    .nutri-banner { border-radius: 18px; padding: 18px; color: #fff; background: linear-gradient(135deg, #ec4899, #f43f5e); margin-top: 12px; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #fff; border-top: 1px solid #fbcfe8; padding: 8px 10px; }
-    .nav-inner { max-width: 860px; margin: 0 auto; display: flex; gap: 6px; }
-    .nav-btn { flex: 1; padding: 8px 4px; border-radius: 12px; border: 0; background: transparent; color: #71717a; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .nav-btn.active { background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; }
-    .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { background: #fff; border-radius: 22px; width: 100%; max-width: 420px; padding: 20px; }
+    /* =====================================================================
+       VARIABILI TEMA ROSA PALLIDO / PASTELLO / ROSA NEON & ANTRACITE
+       ===================================================================== */
+    :root {
+      --bg-pearl-50: #FFF6F9;
+      --bg-pearl-100: #FFF0F5;
+      --bg-pearl-200: #FCE4EC;
+      --border-pastel: #F5C6DB;
+      --border-pastel-light: #FCE7F3;
+      --pastel-100: #FCE7F3;
+      --pastel-200: #FBCFE8;
+      --pastel-300: #F9A8D4;
+      --pastel-400: #F472B6;
+      --neon-400: #F472B6;
+      --neon-500: #EC4899;
+      --neon-600: #DB2777;
+      --neon-700: #BE185D;
+      --anthracite-950: #181B1F;
+      --anthracite-900: #252A2E;
+      --anthracite-800: #373E44;
+      --anthracite-700: #4B5563;
+      --muted: #6E6570;
+      --white: #FFFFFF;
+      --surface-card: #FFFDFD;
+      --font-display: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-body: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-body);
+      background: linear-gradient(165deg, var(--bg-pearl-50) 0%, var(--bg-pearl-100) 54%, var(--bg-pearl-200) 100%);
+      color: var(--anthracite-900);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       SUPERFICI, OMBRE, BOTTONI & INPUT
+       ===================================================================== */
+    .app-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-pastel);
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.08);
+    }
+
+    .pastel-surface {
+      background: linear-gradient(135deg, #FFF9FB 0%, var(--pastel-100) 100%);
+    }
+
+    .neon-gradient {
+      background: linear-gradient(135deg, var(--neon-500) 0%, var(--neon-600) 100%);
+      color: var(--white);
+    }
+
+    .neon-glow {
+      box-shadow: 0 4px 20px rgba(236, 72, 153, 0.22);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      font-family: var(--font-body);
+      transition: transform 0.14s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-500) 0%, var(--neon-600) 100%);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(236, 72, 153, 0.25);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+    }
+
+    .btn-pastel {
+      background: var(--pastel-100);
+      color: var(--neon-600);
+      border: 1px solid var(--border-pastel);
+    }
+
+    .btn-pastel:hover {
+      background: var(--pastel-200);
+    }
+
+    .btn-dark {
+      background: var(--anthracite-900);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: var(--anthracite-800);
+    }
+
+    .input-field {
+      width: 100%;
+      background: #FFF9FB;
+      border: 1px solid var(--border-pastel);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--anthracite-900);
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--neon-500);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.14);
+      background: var(--white);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--anthracite-800);
+      margin-bottom: 5px;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pastel-100);
+      color: var(--neon-600);
+      border: 1px solid var(--border-pastel);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .banner-float {
+      animation: softFloat 3.6s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       TOAST & TIMER FLOTTANTE
+       ===================================================================== */
+    #toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: 92%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: var(--white);
+      color: var(--anthracite-900);
+      border: 2px solid var(--neon-500);
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 6px 24px rgba(236, 72, 153, 0.24);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .toast-item.toast-error {
+      background: var(--anthracite-900);
+      color: var(--white);
+      border-color: var(--neon-500);
+    }
+
+    #rest-timer-bar {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      width: 94%;
+      max-width: 460px;
+      background: var(--white);
+      border: 2px solid var(--neon-500);
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 28px rgba(236, 72, 153, 0.28);
+    }
+
+    /* =====================================================================
+       SCHERMATA DI ACCESSO (LOGIN) & MEDAGLIONE LIBERO SENZA RIQUADRI
+       ===================================================================== */
+    #login-view {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+
+    .login-stack {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .login-card {
+      padding: 22px 20px;
+    }
+
+    @media (min-width: 640px) {
+      .login-card {
+        padding: 26px 26px;
+      }
+    }
+
+    .logo-stage {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .logo-medallion-login {
+      width: 192px;
+      height: 192px;
+      overflow: visible;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .logo-medallion-login {
+        width: 210px;
+        height: 210px;
+      }
+    }
+
+    .header-logo-badge {
+      width: 60px;
+      height: 60px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .coach-logo-badge {
+      width: 102px;
+      height: 102px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--bg-pearl-100);
+      border: 1px solid var(--border-pastel);
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--anthracite-800);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--neon-500) 0%, var(--neon-600) 100%);
+      color: var(--white);
+      box-shadow: 0 2px 10px rgba(236, 72, 153, 0.25);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .login-error-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(236, 72, 153, 0.12);
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      color: var(--neon-700);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .wa-banner {
+      border-radius: 24px;
+      padding: 18px;
+      border: 2px solid var(--neon-400);
+      box-shadow: 0 8px 26px rgba(236, 72, 153, 0.18);
+    }
+
+    .wa-banner-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .wa-heart-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .wa-cta-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    /* =====================================================================
+       APP SHELL, HEADER & BOTTOM NAV
+       ===================================================================== */
+    #app-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 88px;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 246, 249, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-pastel);
+      padding: 10px 14px;
+    }
+
+    .top-header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .main-container {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 248, 251, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-pastel);
+      padding: 8px 10px;
+      box-shadow: 0 -4px 18px rgba(236, 72, 153, 0.09);
+    }
+
+    .bottom-nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 6px;
+    }
+
+    .bnav-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .bnav-btn.active {
+      background: var(--pastel-100);
+      color: var(--neon-600);
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       GRIGLIE & COMPONENTI INTERNI
+       ===================================================================== */
+    .days-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-2-resp {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2-resp {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .coach-client-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      background: var(--bg-pearl-50);
+      border: 1px solid var(--bg-pearl-200);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .coach-client-grid {
+        grid-template-columns: 5fr 4fr 3fr;
+        align-items: end;
+      }
+    }
+
+    .coach-day-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      background: var(--bg-pearl-50);
+      border: 1px solid var(--border-pastel);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .coach-day-meta-grid {
+        grid-template-columns: 3fr 5fr 4fr;
+      }
+    }
+
+    .ex-params-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .ex-params-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .progress-track {
+      margin-top: 14px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--pastel-100);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(135deg, var(--neon-500) 0%, var(--neon-600) 100%);
+      transition: width 0.28s ease;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(37, 42, 46, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
   </style>
 </head>
 <body>
-  <div id="login-screen" class="login-wrap">
-    <div class="card login-card">
-      <div class="avatar">FG</div>
-      <span class="badge">FG-BODY LAB</span>
-      <h1>Area Riservata</h1>
-      <p class="sub">Tocca il ruolo e poi "Entra in FG-BODY LAB"</p>
-      <div class="role-grid">
-        <button type="button" id="btn-role-client" class="role-btn active" onclick="appSelectRole('client')">Accesso Cliente</button>
-        <button type="button" id="btn-role-coach" class="role-btn" onclick="appSelectRole('coach')">Area Coach</button>
+
+  <!-- CONTENITORE NOTIFICHE TOAST -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- BARRA FLOTTANTE TIMER RECUPERO -->
+  <div id="rest-timer-bar" class="hidden">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="wa-heart-icon neon-gradient" style="font-size:18px;">⏱️</div>
+      <div>
+        <div id="timer-ex-label" style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--neon-600);">Recupero in corso</div>
+        <div id="timer-display" style="font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--anthracite-900);">01:30</div>
       </div>
-      <div id="form-client">
-        <div class="field"><label for="inp-name">Il tuo Nome</label><input id="inp-name" type="text" placeholder="Es. Giulia" /></div>
-        <div class="field"><label for="inp-client-pin">PIN Cliente (1234)</label><input id="inp-client-pin" type="text" inputmode="numeric" value="1234" /></div>
-      </div>
-      <div id="form-coach" class="hidden">
-        <div class="field"><label for="inp-coach-pin">PIN Coach (0000)</label><input id="inp-coach-pin" type="text" inputmode="numeric" value="0000" /></div>
-      </div>
-      <div id="login-err" class="error-msg hidden"></div>
-      <button type="button" id="btn-enter" class="btn-primary" onclick="appLogin()">Entra in FG-BODY LAB</button>
-      <p style="font-size:11px;color:#a1a1aa;margin-top:16px;margin-bottom:0;">@francescagagliardi_fitness</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button type="button" id="btn-timer-plus" class="btn btn-pastel" style="padding:8px 11px;border-radius:12px;font-size:12px;">+15s</button>
+      <button type="button" id="btn-timer-stop" class="btn btn-dark" style="padding:8px 13px;border-radius:12px;font-size:12px;">Stop</button>
     </div>
   </div>
-  <div id="app-screen" class="hidden">
-    <header>
-      <div class="header-left">
-        <div class="mini-avatar">FG</div>
-        <div>
-          <div style="display:flex;align-items:center;gap:6px;"><strong style="font-size:15px;">FG-BODY LAB</strong><span id="hdr-badge" class="badge" style="font-size:10px;padding:2px 8px;">Cliente</span></div>
-          <div id="hdr-sub" style="font-size:12px;color:#71717a;">Ciao!</div>
+
+  <!-- =====================================================================
+       SCHERMATA DI ACCESSO (CLIENTI, ACCESSO COACH 090122 & WHATSAPP)
+       ===================================================================== -->
+  <main id="login-view">
+    <div class="login-stack">
+      <div class="app-card login-card">
+
+        <!-- 1/3 LOGO A MEDAGLIONE CIRCOLARE LIBERO SENZA RIQUADRI (LOGIN) -->
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:18px;">
+          <div class="logo-stage">
+            <svg viewBox="0 0 340 340" class="logo-medallion-login" role="img" aria-label="FG-BODY LAB Medaglione Ufficiale">
+              <defs>
+                <filter id="loginMedallionAura" x="-35%" y="-35%" width="170%" height="170%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="12" flood-color="#EC4899" flood-opacity="0.28" />
+                  <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#F472B6" flood-opacity="0.42" />
+                </filter>
+                <filter id="loginFgGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur1" />
+                  <feGaussianBlur stdDeviation="7.5" result="blur2" />
+                  <feMerge>
+                    <feMergeNode in="blur2" />
+                    <feMergeNode in="blur1" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <linearGradient id="loginEcgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E56BB0" />
+                  <stop offset="50%" stop-color="#D84B9E" />
+                  <stop offset="100%" stop-color="#B83280" />
+                </linearGradient>
+                <linearGradient id="loginFgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF5FA" />
+                  <stop offset="52%" stop-color="#FBCFE8" />
+                  <stop offset="100%" stop-color="#F472B6" />
+                </linearGradient>
+                <linearGradient id="loginPlateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#343A3F" />
+                  <stop offset="45%" stop-color="#252A2E" />
+                  <stop offset="100%" stop-color="#16191D" />
+                </linearGradient>
+              </defs>
+
+              <!-- Medaglione circolare bianco/perla con alone rosa neon -->
+              <circle cx="170" cy="170" r="144" fill="#FDF8FB" stroke="#FCE7F3" stroke-width="2.5" filter="url(#loginMedallionAura)" />
+              <circle cx="170" cy="170" r="139" fill="none" stroke="#FFF7FA" stroke-width="2" />
+
+              <!-- Bilanciere antracite a 4 dischi per lato -->
+              <g>
+                <rect x="44" y="166.5" width="252" height="7" rx="3.5" fill="#252A2E" />
+                <rect x="40" y="164.5" width="7" height="11" rx="3.5" fill="#252A2E" />
+                <rect x="46" y="149" width="9" height="42" rx="4.5" fill="url(#loginPlateGrad)" stroke="#16191D" stroke-width="0.8" />
+                <rect x="53" y="140" width="11" height="60" rx="5.5" fill="url(#loginPlateGrad)" stroke="#16191D" stroke-width="0.8" />
+                <rect x="62" y="133" width="13" height="74" rx="6.5" fill="url(#loginPlateGrad)" stroke="#16191D" stroke-width="0.8" />
+                <rect x="73" y="128" width="38" height="84" rx="18" fill="url(#loginPlateGrad)" stroke="#16191D" stroke-width="0.8" />
+                <path d="M 81 136 C 77 148, 77 192, 81 204" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.58" />
+                <ellipse cx="101" cy="170" rx="5.5" ry="13" fill="#FFFFFF" stroke="#16191D" stroke-width="1.2" />
+                <ellipse cx="102.5" cy="170" rx="3.2" ry="9" fill="#252A2E" />
+
+                <rect x="293" y="164.5" width="7" height="11" rx="3.5" fill="#252A2E" />
+                <rect x="285" y="149" width="9" height="42" rx="4.5" fill="url(#loginPlateGrad)" stroke="#16191D" stroke-width="0.8" />
+                <rect x="276" y="140" width="11" height="60" rx="5.5" fill="url(#loginPlateGrad)" stroke="#16191D" stroke-width="0.8" />
+                <rect x="265" y="133" width="13" height="74" rx="6.5" fill="url(#loginPlateGrad)" stroke="#16191D" stroke-width="0.8" />
+                <rect x="229" y="128" width="38" height="84" rx="18" fill="url(#loginPlateGrad)" stroke="#16191D" stroke-width="0.8" />
+                <path d="M 259 136 C 263 148, 263 192, 259 204" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.58" />
+                <ellipse cx="239" cy="170" rx="5.5" ry="13" fill="#FFFFFF" stroke="#16191D" stroke-width="1.2" />
+                <ellipse cx="237.5" cy="170" rx="3.2" ry="9" fill="#252A2E" />
+              </g>
+
+              <!-- Battito 'V' rosa fucsia-malva -->
+              <g filter="url(#loginFgGlow)">
+                <path d="M 122 170 L 134 170 L 146 130 L 171 217 L 194 138 L 204 170 L 218 170"
+                      fill="none" stroke="url(#loginEcgGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Monogramma calligrafico maiuscolo compatto 'FG' in rosa perla senza contorni neri/scuri (tratto sotto la 'G' allineato alla 'V' elettrica) -->
+              <g transform="translate(170, 168) scale(0.76) translate(-170, -168)" filter="url(#loginFgGlow)">
+                <g fill="none" stroke="url(#loginFgGrad)" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 118 133 C 99 113, 154 101, 177 110 C 189 115, 179 131, 162 140" stroke-width="7.2" />
+                  <path d="M 155 113 C 147 141, 135 178, 127 202 C 124 211, 132 210, 143 194 C 151 182, 157 168, 161 157" stroke-width="7.0" />
+                  <path d="M 119 156 C 142 152, 173 148, 195 145 C 203 144, 203 149, 190 153" stroke-width="6.5" />
+                  <path d="M 207 135 C 202 120, 181 121, 169 133 C 156 146, 152 168, 162 175 C 172 182, 188 168, 198 146 C 190 171, 178 193, 165 213 C 159 221, 155 223, 164 215 C 179 199, 198 176, 216 157" stroke-width="7.0" />
+                </g>
+                <g fill="none" stroke="#FFF5FA" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+                  <path d="M 118 133 C 99 113, 154 101, 177 110 C 189 115, 179 131, 162 140" stroke-width="2.2" />
+                  <path d="M 207 135 C 202 120, 181 121, 169 133 C 156 146, 152 168, 162 175 C 172 182, 188 168, 198 146 C 190 171, 178 193, 165 213 C 159 221, 155 223, 164 215 C 179 199, 198 176, 216 157" stroke-width="2.2" />
+                </g>
+              </g>
+
+              <!-- Scritta BODY LAB spazieggiata -->
+              <text x="170" y="241" text-anchor="middle" fill="#252A2E"
+                    font-family='"Trebuchet MS", "Segoe UI", system-ui, sans-serif'
+                    font-size="11" font-weight="800" letter-spacing="5.5">BODY LAB</text>
+            </svg>
+          </div>
+          <p style="margin:8px 0 0;font-size:12px;font-weight:800;color:var(--neon-600);">@francescagagliardi_fitness</p>
+        </div>
+
+        <!-- Selettore Accesso Cliente / Coach -->
+        <div class="mode-switch">
+          <button type="button" id="tab-btn-client" class="btn mode-tab active">Accesso Cliente</button>
+          <button type="button" id="tab-btn-coach" class="btn mode-tab">Accesso Coach</button>
+        </div>
+
+        <!-- Form Cliente -->
+        <form id="client-login-form" class="form-stack">
+          <div>
+            <label for="client-name-input" class="field-label">Il tuo Nome <span style="color:var(--muted);font-weight:500;">(opzionale)</span></label>
+            <input id="client-name-input" type="text" class="input-field" placeholder="Es. Giulia" />
+          </div>
+          <div>
+            <label for="client-pin-input" class="field-label">PIN Cliente (6 cifre)</label>
+            <input id="client-pin-input" type="text" inputmode="numeric" maxlength="8" class="input-field"
+                   style="text-align:center;font-size:18px;font-weight:900;letter-spacing:0.18em;" placeholder="123456" />
+          </div>
+          <button type="submit" id="btn-submit-client" class="btn btn-primary" style="width:100%;padding:13px 16px;border-radius:14px;font-size:14px;">
+            Accedi al tuo Programma →
+          </button>
+          <button type="button" id="btn-demo-client" class="btn btn-pastel" style="width:100%;padding:10px 12px;border-radius:14px;font-size:12px;">
+            ✨ Entra con Demo Cliente (PIN 123456)
+          </button>
+          <button type="button" id="btn-toggle-sync-box" class="btn" style="background:none;color:var(--anthracite-700);font-size:12px;text-decoration:underline;padding-top:4px;">
+            🔑 Hai ricevuto un Codice Scheda dal Coach?
+          </button>
+
+          <div id="login-sync-box" class="hidden" style="padding-top:10px;border-top:1px solid var(--bg-pearl-200);display:flex;flex-direction:column;gap:8px;">
+            <label for="login-sync-textarea" class="field-label" style="font-size:11px;">Incolla il Codice Scheda inviato dalla Coach:</label>
+            <textarea id="login-sync-textarea" rows="3" class="input-field" style="font-family:monospace;font-size:12px;" placeholder="Incolla qui il codice..."></textarea>
+            <button type="button" id="btn-import-login-code" class="btn btn-dark" style="width:100%;padding:10px 12px;border-radius:12px;font-size:12px;">
+              📥 Carica &amp; Apri la mia Scheda
+            </button>
+          </div>
+        </form>
+
+        <!-- Form Coach (PIN 090122) -->
+        <form id="coach-login-form" class="form-stack hidden">
+          <div class="btn-pastel" style="padding:11px 12px;border-radius:14px;font-size:12px;display:flex;justify-content:space-between;align-items:center;color:var(--anthracite-900);">
+            <span>🔐 <strong>Area Privata Coach Francesca</strong></span>
+            <span style="font-size:11px;font-weight:800;color:var(--neon-600);">Accesso Riservato</span>
+          </div>
+          <div>
+            <label for="coach-pin-input" class="field-label">Inserisci PIN Coach</label>
+            <input id="coach-pin-input" type="password" inputmode="numeric" maxlength="10" class="input-field"
+                   style="text-align:center;font-size:18px;font-weight:900;letter-spacing:0.22em;" placeholder="••••••" />
+          </div>
+          <button type="submit" id="btn-submit-coach" class="btn btn-primary" style="width:100%;padding:13px 16px;border-radius:14px;font-size:14px;">
+            Entra nel Pannello Coach →
+          </button>
+        </form>
+
+        <div id="login-error" class="login-error-box hidden"></div>
+      </div>
+
+      <!-- BANNER NUOVI CLIENTI WHATSAPP (348 3440373) -->
+      <div id="new-client-banner" class="wa-banner pastel-surface banner-float">
+        <div class="wa-banner-inner">
+          <div class="wa-heart-icon neon-gradient">💗</div>
+          <div style="flex:1;">
+            <a href="https://wa.me/393483440373?text=Ciao!%20Vorrei%20richiedere%20un%20programma%20personalizzato%20o%20una%20consulenza%20dal%20vivo%20gratuita%20con%20FG-BODY%20LAB"
+               target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:var(--anthracite-900);display:block;">
+              <p style="margin:0;font-size:14px;font-weight:900;line-height:1.35;">
+                Sei nuova/o? Richiedi un programma personalizzato o una consulenza dal vivo gratuita!
+              </p>
+              <span class="btn btn-primary wa-cta-btn">
+                Scrivimi su WhatsApp • 348 3440373
+              </span>
+            </a>
+          </div>
         </div>
       </div>
-      <button type="button" class="btn-soft" onclick="appLogout()">Esci</button>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       APPLICAZIONE PRINCIPALE (AREA CLIENTE & CONSOLE COACH)
+       ===================================================================== -->
+  <div id="app-shell" class="hidden">
+
+    <!-- 2/3 LOGO A MEDAGLIONE CIRCOLARE LIBERO SENZA RIQUADRI (HEADER) -->
+    <header class="top-header">
+      <div class="top-header-inner">
+        <div class="header-brand">
+          <div class="header-logo-badge">
+            <svg viewBox="0 0 340 340" style="width:100%;height:100%;overflow:visible;" aria-hidden="true">
+              <defs>
+                <filter id="headerMedallionAura" x="-35%" y="-35%" width="170%" height="170%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="10" flood-color="#EC4899" flood-opacity="0.26" />
+                  <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#F472B6" flood-opacity="0.38" />
+                </filter>
+                <linearGradient id="headerFgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF5FA" />
+                  <stop offset="52%" stop-color="#FBCFE8" />
+                  <stop offset="100%" stop-color="#F472B6" />
+                </linearGradient>
+              </defs>
+              <circle cx="170" cy="170" r="146" fill="#FDF8FB" stroke="#FCE7F3" stroke-width="3" filter="url(#headerMedallionAura)" />
+              <g>
+                <rect x="44" y="166.5" width="252" height="7" rx="3.5" fill="#252A2E" />
+                <rect x="40" y="164.5" width="7" height="11" rx="3.5" fill="#252A2E" />
+                <rect x="46" y="149" width="9" height="42" rx="4.5" fill="#252A2E" />
+                <rect x="53" y="140" width="11" height="60" rx="5.5" fill="#252A2E" />
+                <rect x="62" y="133" width="13" height="74" rx="6.5" fill="#252A2E" />
+                <rect x="73" y="128" width="38" height="84" rx="18" fill="#252A2E" />
+                <path d="M 81 136 C 77 148, 77 192, 81 204" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
+                <ellipse cx="101" cy="170" rx="5.5" ry="13" fill="#FFFFFF" />
+                <ellipse cx="102.5" cy="170" rx="3.2" ry="9" fill="#252A2E" />
+
+                <rect x="293" y="164.5" width="7" height="11" rx="3.5" fill="#252A2E" />
+                <rect x="285" y="149" width="9" height="42" rx="4.5" fill="#252A2E" />
+                <rect x="276" y="140" width="11" height="60" rx="5.5" fill="#252A2E" />
+                <rect x="265" y="133" width="13" height="74" rx="6.5" fill="#252A2E" />
+                <rect x="229" y="128" width="38" height="84" rx="18" fill="#252A2E" />
+                <path d="M 259 136 C 263 148, 263 192, 259 204" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
+                <ellipse cx="239" cy="170" rx="5.5" ry="13" fill="#FFFFFF" />
+                <ellipse cx="237.5" cy="170" rx="3.2" ry="9" fill="#252A2E" />
+              </g>
+              <path d="M 122 170 L 134 170 L 146 130 L 171 217 L 194 138 L 204 170 L 218 170"
+                    fill="none" stroke="#D84B9E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Monogramma calligrafico maiuscolo compatto 'FG' in rosa perla senza contorni neri/scuri (tratto sotto la 'G' allineato alla 'V' elettrica) -->
+              <g transform="translate(170, 168) scale(0.76) translate(-170, -168)">
+                <g fill="none" stroke="url(#headerFgGrad)" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 118 133 C 99 113, 154 101, 177 110 C 189 115, 179 131, 162 140" stroke-width="7.4" />
+                  <path d="M 155 113 C 147 141, 135 178, 127 202 C 124 211, 132 210, 143 194 C 151 182, 157 168, 161 157" stroke-width="7.2" />
+                  <path d="M 119 156 C 142 152, 173 148, 195 145 C 203 144, 203 149, 190 153" stroke-width="6.7" />
+                  <path d="M 207 135 C 202 120, 181 121, 169 133 C 156 146, 152 168, 162 175 C 172 182, 188 168, 198 146 C 190 171, 178 193, 165 213 C 159 221, 155 223, 164 215 C 179 199, 198 176, 216 157" stroke-width="7.2" />
+                </g>
+                <g fill="none" stroke="#FFF5FA" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+                  <path d="M 118 133 C 99 113, 154 101, 177 110 C 189 115, 179 131, 162 140" stroke-width="2.2" />
+                  <path d="M 207 135 C 202 120, 181 121, 169 133 C 156 146, 152 168, 162 175 C 172 182, 188 168, 198 146 C 190 171, 178 193, 165 213 C 159 221, 155 223, 164 215 C 179 199, 198 176, 216 157" stroke-width="2.2" />
+                </g>
+              </g>
+              <text x="170" y="241" text-anchor="middle" fill="#252A2E"
+                    font-family='"Trebuchet MS", "Segoe UI", system-ui, sans-serif'
+                    font-size="11.5" font-weight="800" letter-spacing="5.2">BODY LAB</text>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-family:var(--font-display);font-weight:900;font-size:15px;color:var(--anthracite-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FG-BODY LAB</span>
+              <span id="role-pill" class="pill-tag">Cliente</span>
+            </div>
+            <p id="welcome-subtitle" style="margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ciao, Giulia!</p>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button type="button" id="btn-header-code" class="btn btn-pastel" style="padding:8px 11px;border-radius:12px;font-size:12px;">🔑 Codice</button>
+          <button type="button" id="btn-header-logout" class="btn btn-dark" style="padding:8px 11px;border-radius:12px;font-size:12px;">Esci</button>
+        </div>
+      </div>
     </header>
-    <div class="container">
-      <section id="sec-workouts">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <div><h2>Le tue Schede</h2><div style="font-size:12px;color:#71717a;">Spunta gli esercizi completati</div></div>
-          <button type="button" class="btn-soft" onclick="appOpenCode()">Codice Scheda</button>
+
+    <div class="main-container">
+
+      <!-- VISTA 1: AREA CLIENTE — LA MIA SCHEDA -->
+      <section id="view-client-workout" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:20px;font-weight:900;">La Mia Scheda</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:500;">Spunta le serie completate, aggiorna i kg/RPE usati e avvia il timer di recupero</p>
+          </div>
+          <span class="pill-tag" style="background:var(--white);font-size:11px;padding:6px 12px;">Programma Personalizzato</span>
         </div>
-        <div class="cats">
-          <button type="button" class="cat-btn active" data-c="Sala Pesi" onclick="appSetCat('Sala Pesi')">Sala Pesi</button>
-          <button type="button" class="cat-btn" data-c="Funzionale" onclick="appSetCat('Funzionale')">Funzionale</button>
-          <button type="button" class="cat-btn" data-c="Corsa" onclick="appSetCat('Corsa')">Corsa</button>
-          <button type="button" class="cat-btn" data-c="Mobilità" onclick="appSetCat('Mobilità')">Mobilità</button>
+
+        <div id="client-days-tabs" class="days-strip"></div>
+
+        <div class="app-card" style="padding:20px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <span id="c-day-badge" class="btn-primary" style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:6px;">Giorno A</span>
+              <h2 id="c-day-title" style="margin:0;font-size:18px;font-weight:900;">Glutei &amp; Gambe</h2>
+              <p id="c-day-notes" style="margin:4px 0 0;font-size:12px;color:var(--muted);font-weight:500;">Focus ipertrofia e controllo eccentrico</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;background:var(--bg-pearl-50);border:1px solid var(--border-pastel);border-radius:16px;padding:10px 16px;">
+              <div style="text-align:center;">
+                <div style="font-size:10px;text-transform:uppercase;font-weight:700;color:var(--muted);">Completato</div>
+                <div id="c-day-progress-text" style="font-size:18px;font-weight:900;color:var(--neon-500);">0%</div>
+              </div>
+              <div style="width:1px;height:28px;background:var(--border-pastel);"></div>
+              <div style="text-align:center;">
+                <div style="font-size:10px;text-transform:uppercase;font-weight:700;color:var(--muted);">Esercizi</div>
+                <div id="c-day-ex-count" style="font-size:18px;font-weight:900;color:var(--anthracite-900);">0</div>
+              </div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="c-day-progress-bar" class="progress-fill"></div>
+          </div>
         </div>
-        <div class="card" style="padding:16px;margin-bottom:12px;">
-          <div id="w-focus" style="font-size:11px;font-weight:800;color:#db2777;text-transform:uppercase;"></div>
-          <h3 id="w-title" style="margin-top:4px;"></h3>
-          <div style="display:flex;gap:12px;font-size:12px;color:#52525b;"><span>Durata: <strong id="w-dur"></strong></span><span>Stima: <strong id="w-kcal" style="color:#db2777;"></strong></span></div>
-        </div>
-        <div id="ex-container"></div>
-        <div class="card" style="padding:16px;margin-top:12px;">
-          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;"><span>Completamento seduta</span><span id="w-pct" style="color:#db2777;">0%</span></div>
-          <div style="height:8px;background:#f4f4f5;border-radius:999px;overflow:hidden;"><div id="w-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#ec4899,#f43f5e);"></div></div>
-          <div style="margin-top:12px;text-align:right;"><button type="button" class="btn-dark" onclick="appCompleteSession()">Segna Allenamento Completato</button></div>
+
+        <div id="client-exercises-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+        <div class="app-card" style="padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--anthracite-800);">
+            Hai terminato gli esercizi di oggi? Registra la seduta nei tuoi progressi!
+          </div>
+          <button type="button" id="btn-complete-workout" class="btn btn-primary" style="padding:12px 18px;border-radius:14px;font-size:13px;">
+            ✓ Registra Allenamento Completato
+          </button>
         </div>
       </section>
-      <section id="sec-nutrition" class="hidden">
-        <h2>Fabbisogno Giornaliero</h2>
-        <div style="font-size:12px;color:#71717a;margin-bottom:12px;">Calcolo orientativo calorie e macro</div>
-        <div class="card" style="padding:18px;">
-          <div class="grid-4">
-            <div class="field"><label>Peso (kg)</label><input id="n-w" type="number" value="60" oninput="appCalcNutri()" /></div>
-            <div class="field"><label>Altezza (cm)</label><input id="n-h" type="number" value="165" oninput="appCalcNutri()" /></div>
-            <div class="field"><label>Età</label><input id="n-a" type="number" value="28" oninput="appCalcNutri()" /></div>
-            <div class="field"><label>Sesso</label><select id="n-s" onchange="appCalcNutri()"><option value="F" selected>Donna</option><option value="M">Uomo</option></select></div>
+
+      <!-- VISTA 2: AREA CLIENTE — PROGRESSI & GRAFICI SVG -->
+      <section id="view-client-progress" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <h1 style="margin:0;font-size:20px;font-weight:900;">Progressi &amp; Grafici</h1>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:500;">Progressione carichi (kg), frequenza settimanale e diario sessioni</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="app-card" style="padding:14px;text-align:center;">
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted);">Sedute Totali</div>
+            <div id="kpi-sessions" style="font-size:22px;font-weight:900;color:var(--neon-500);margin-top:4px;">0</div>
           </div>
-          <div class="grid-2">
-            <div class="field"><label>Attività</label><select id="n-act" onchange="appCalcNutri()"><option value="1.3">1-2 sedute</option><option value="1.45" selected>3-4 sedute</option><option value="1.6">5+ sedute</option></select></div>
-            <div class="field"><label>Obiettivo</label><select id="n-goal" onchange="appCalcNutri()"><option value="-300">Definizione (-300 kcal)</option><option value="0" selected>Mantenimento</option><option value="250">Crescita (+250 kcal)</option></select></div>
+          <div class="app-card" style="padding:14px;text-align:center;">
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted);">Media Sett.</div>
+            <div id="kpi-weekly-avg" style="font-size:22px;font-weight:900;color:var(--anthracite-900);margin-top:4px;">0.0</div>
           </div>
-          <div class="nutri-banner">
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;opacity:0.9;">Target Giornaliero</div>
-            <div id="out-kcal" style="font-size:28px;font-weight:900;margin:2px 0;">1.920 kcal</div>
-            <div style="font-size:12px;opacity:0.95;">BMR: <strong id="out-bmr">1.325 kcal</strong></div>
-            <div class="grid-3" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.25);">
-              <div><small>Proteine</small><div id="out-p" style="font-weight:800;">115 g</div></div>
-              <div><small>Carboidrati</small><div id="out-c" style="font-weight:800;">230 g</div></div>
-              <div><small>Grassi</small><div id="out-f" style="font-weight:800;">60 g</div></div>
+          <div class="app-card" style="padding:14px;text-align:center;">
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted);">Record Carico</div>
+            <div id="kpi-max-load" style="font-size:22px;font-weight:900;color:var(--neon-600);margin-top:4px;">-- kg</div>
+          </div>
+        </div>
+
+        <div class="app-card" style="padding:20px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--neon-500);">Progressione Carichi</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:900;">Andamento Carichi (kg)</h3>
+            </div>
+            <select id="chart-exercise-select" class="input-field" style="width:auto;padding:8px 12px;font-size:12px;font-weight:800;"></select>
+          </div>
+
+          <div id="chart-load-container" style="background:var(--bg-pearl-50);border:1px solid var(--bg-pearl-200);border-radius:16px;padding:12px;"></div>
+
+          <div style="padding-top:10px;border-top:1px solid var(--bg-pearl-200);display:flex;flex-wrap:wrap;gap:8px;">
+            <input id="manual-load-ex" type="text" list="exercise-suggestions" class="input-field" style="flex:1;min-width:140px;padding:9px 12px;font-size:12px;" placeholder="Esercizio (es. Hip Thrust)" />
+            <input id="manual-load-kg" type="number" step="0.5" class="input-field" style="width:96px;padding:9px 12px;font-size:12px;font-weight:800;" placeholder="Kg" />
+            <button type="button" id="btn-add-manual-load" class="btn btn-primary" style="padding:9px 14px;border-radius:12px;font-size:12px;">+ Registra Kg</button>
+          </div>
+        </div>
+
+        <div class="app-card" style="padding:20px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--neon-600);">Frequenza</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:900;">Allenamenti Completati (Ultime 6 Settimane)</h3>
+            </div>
+            <span class="pill-tag">Target: 3-4 sedute/sett</span>
+          </div>
+          <div id="chart-freq-container" style="background:var(--bg-pearl-50);border:1px solid var(--bg-pearl-200);border-radius:16px;padding:12px;"></div>
+        </div>
+
+        <div class="app-card" style="padding:20px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--neon-500);">Storico Allenamenti</span>
+            <h3 style="margin:2px 0 0;font-size:16px;font-weight:900;">Diario Sessioni Completate</h3>
+          </div>
+          <div id="session-log-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 3: AREA CLIENTE — CONTATTA COACH WHATSAPP -->
+      <section id="view-client-contact" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <h1 style="margin:0;font-size:20px;font-weight:900;">Contatta Coach Francesca</h1>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:500;">Invia il report della seduta, richiedi aggiornamenti o prenota un check</p>
+        </div>
+
+        <div class="app-card" style="padding:22px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="wa-heart-icon neon-gradient neon-glow">💬</div>
+            <div>
+              <h2 style="margin:0;font-size:16px;font-weight:900;">Supporto Diretto WhatsApp</h2>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:600;">@francescagagliardi_fitness • 348 3440373</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="client-message-notes" class="field-label">Scrivi il tuo feedback o la tua domanda:</label>
+            <textarea id="client-message-notes" rows="3" class="input-field" placeholder="Es. Ciao Francesca! Ho completato il Giorno A, Hip Thrust 60 kg RPE 8..."></textarea>
+          </div>
+
+          <div class="grid-2-resp">
+            <button type="button" id="btn-send-client-wa" class="btn btn-primary" style="padding:13px 16px;border-radius:14px;font-size:13px;">
+              📲 Invia Messaggio su WhatsApp
+            </button>
+            <a href="https://wa.me/393483440373?text=Ciao!%20Vorrei%20prenotare%20il%20mio%20check%20settimanale%20con%20FG-BODY%20LAB."
+               target="_blank" rel="noopener noreferrer" class="btn btn-pastel" style="padding:13px 16px;border-radius:14px;font-size:13px;">
+              📅 Prenota Check-In / Consulenza
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 4: CONSOLE COACH (PIN 090122) -->
+      <section id="view-coach-panel" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+
+        <!-- 3/3 LOGO A MEDAGLIONE CIRCOLARE LIBERO SENZA RIQUADRI (CONSOLE COACH) -->
+        <div class="app-card" style="padding:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="coach-logo-badge">
+              <svg viewBox="0 0 340 340" style="width:100%;height:100%;overflow:visible;" aria-hidden="true">
+                <defs>
+                  <filter id="coachMedallionAura" x="-35%" y="-35%" width="170%" height="170%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="11" flood-color="#EC4899" flood-opacity="0.28" />
+                    <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#F472B6" flood-opacity="0.4" />
+                  </filter>
+                  <linearGradient id="coachFgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF5FA" />
+                    <stop offset="52%" stop-color="#FBCFE8" />
+                    <stop offset="100%" stop-color="#F472B6" />
+                  </linearGradient>
+                </defs>
+                <circle cx="170" cy="170" r="150" fill="#FDF8FB" stroke="#FCE7F3" stroke-width="3" filter="url(#coachMedallionAura)" />
+                <g>
+                  <rect x="44" y="166.5" width="252" height="7" rx="3.5" fill="#252A2E" />
+                  <rect x="40" y="164.5" width="7" height="11" rx="3.5" fill="#252A2E" />
+                  <rect x="46" y="149" width="9" height="42" rx="4.5" fill="#252A2E" />
+                  <rect x="53" y="140" width="11" height="60" rx="5.5" fill="#252A2E" />
+                  <rect x="62" y="133" width="13" height="74" rx="6.5" fill="#252A2E" />
+                  <rect x="73" y="128" width="38" height="84" rx="18" fill="#252A2E" />
+                  <path d="M 81 136 C 77 148, 77 192, 81 204" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.55" />
+                  <ellipse cx="101" cy="170" rx="5.5" ry="13" fill="#FFFFFF" stroke="#16191D" stroke-width="1.2" />
+                  <ellipse cx="102.5" cy="170" rx="3.2" ry="9" fill="#252A2E" />
+
+                  <rect x="293" y="164.5" width="7" height="11" rx="3.5" fill="#252A2E" />
+                  <rect x="285" y="149" width="9" height="42" rx="4.5" fill="#252A2E" />
+                  <rect x="276" y="140" width="11" height="60" rx="5.5" fill="#252A2E" />
+                  <rect x="265" y="133" width="13" height="74" rx="6.5" fill="#252A2E" />
+                  <rect x="229" y="128" width="38" height="84" rx="18" fill="#252A2E" />
+                  <path d="M 259 136 C 263 148, 263 192, 259 204" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.55" />
+                  <ellipse cx="239" cy="170" rx="5.5" ry="13" fill="#FFFFFF" stroke="#16191D" stroke-width="1.2" />
+                  <ellipse cx="237.5" cy="170" rx="3.2" ry="9" fill="#252A2E" />
+                </g>
+                <path d="M 122 170 L 134 170 L 146 130 L 171 217 L 194 138 L 204 170 L 218 170"
+                      fill="none" stroke="#D84B9E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Monogramma calligrafico maiuscolo compatto 'FG' in rosa perla senza contorni neri/scuri (tratto sotto la 'G' allineato alla 'V' elettrica) -->
+                <g transform="translate(170, 168) scale(0.76) translate(-170, -168)">
+                  <g fill="none" stroke="url(#coachFgGrad)" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 118 133 C 99 113, 154 101, 177 110 C 189 115, 179 131, 162 140" stroke-width="7.2" />
+                    <path d="M 155 113 C 147 141, 135 178, 127 202 C 124 211, 132 210, 143 194 C 151 182, 157 168, 161 157" stroke-width="7.0" />
+                    <path d="M 119 156 C 142 152, 173 148, 195 145 C 203 144, 203 149, 190 153" stroke-width="6.5" />
+                    <path d="M 207 135 C 202 120, 181 121, 169 133 C 156 146, 152 168, 162 175 C 172 182, 188 168, 198 146 C 190 171, 178 193, 165 213 C 159 221, 155 223, 164 215 C 179 199, 198 176, 216 157" stroke-width="7.0" />
+                  </g>
+                  <g fill="none" stroke="#FFF5FA" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+                    <path d="M 118 133 C 99 113, 154 101, 177 110 C 189 115, 179 131, 162 140" stroke-width="2.1" />
+                    <path d="M 207 135 C 202 120, 181 121, 169 133 C 156 146, 152 168, 162 175 C 172 182, 188 168, 198 146 C 190 171, 178 193, 165 213 C 159 221, 155 223, 164 215 C 179 199, 198 176, 216 157" stroke-width="2.1" />
+                  </g>
+                </g>
+                <text x="170" y="241" text-anchor="middle" fill="#252A2E"
+                      font-family='"Trebuchet MS", "Segoe UI", system-ui, sans-serif'
+                      font-size="11" font-weight="800" letter-spacing="5.2">BODY LAB</text>
+              </svg>
+            </div>
+            <div>
+              <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--neon-500);">Console Personal Trainer</span>
+              <h2 style="margin:2px 0 0;font-size:18px;font-weight:900;">FG-BODY LAB • Console Coach</h2>
+              <p style="margin:3px 0 0;font-size:12px;color:var(--muted);">Gestisci clienti, genera PIN a 6 cifre e costruisci schede personalizzate.</p>
+            </div>
+          </div>
+          <span class="pill-tag" style="font-size:12px;padding:6px 12px;">PIN Coach: 090122</span>
+        </div>
+
+        <!-- GESTIONE CLIENTI & GENERATORE PIN A 6 CIFRE -->
+        <div class="app-card" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--neon-500);">Anagrafica &amp; Accessi</span>
+            <h2 style="margin:2px 0 0;font-size:18px;font-weight:900;">Gestione Clienti &amp; Generatore PIN</h2>
+          </div>
+
+          <div class="coach-client-grid">
+            <div>
+              <label for="new-client-name" class="field-label" style="font-size:11px;">Nome Cliente</label>
+              <input id="new-client-name" type="text" class="input-field" style="background:var(--white);" placeholder="Es. Martina Verdi" />
+            </div>
+            <div>
+              <label for="new-client-pin" class="field-label" style="font-size:11px;">PIN a 6 Cifre</label>
+              <div style="display:flex;gap:6px;">
+                <input id="new-client-pin" type="text" inputmode="numeric" maxlength="6" class="input-field"
+                       style="background:var(--white);color:var(--neon-600);font-weight:900;letter-spacing:0.16em;text-align:center;" placeholder="482915" />
+                <button type="button" id="btn-gen-pin" class="btn btn-pastel" style="padding:0 12px;border-radius:12px;font-size:12px;flex-shrink:0;">🎲 PIN</button>
+              </div>
+            </div>
+            <div>
+              <button type="button" id="btn-create-client" class="btn btn-primary" style="width:100%;padding:11px 12px;border-radius:14px;font-size:12px;">
+                + Crea Cliente
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;">
+            <div style="flex:1;min-width:210px;">
+              <label for="coach-active-client-select" class="field-label">Seleziona Cliente Attiva dal menu:</label>
+              <select id="coach-active-client-select" class="input-field" style="background:var(--white);border:2px solid var(--neon-500);font-weight:800;"></select>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-copy-pin-info" class="btn btn-pastel" style="padding:10px 14px;border-radius:12px;font-size:12px;">📋 Copia PIN + Codice</button>
+              <button type="button" id="btn-delete-client" class="btn" style="padding:10px 14px;border-radius:12px;font-size:12px;background:#FCE7F3;color:var(--anthracite-800);border:1px solid var(--border-pastel);">Elimina</button>
             </div>
           </div>
         </div>
-      </section>
-      <section id="sec-progress" class="hidden">
-        <h2>I tuoi Progressi</h2>
-        <div style="font-size:12px;color:#71717a;margin-bottom:12px;">Check-in e sedute completate</div>
-        <div class="grid-3" style="margin-bottom:12px;">
-          <div class="kpi-box"><small style="color:#71717a;">Sedute</small><span id="st-ses" class="kpi-val" style="color:#db2777;">0</span></div>
-          <div class="kpi-box"><small style="color:#71717a;">Ultimo Peso</small><span id="st-last" class="kpi-val">-- kg</span></div>
-          <div class="kpi-box"><small style="color:#71717a;">Variazione</small><span id="st-diff" class="kpi-val" style="color:#059669;">0.0 kg</span></div>
+
+        <!-- BUILDER SCHEDE VISUALE -->
+        <div class="app-card" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--bg-pearl-200);">
+            <div>
+              <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--neon-500);">Builder Schede Visuale</span>
+              <h2 style="margin:2px 0 0;font-size:18px;font-weight:900;">Scheda di <span id="coach-editing-client-label" style="color:var(--neon-600);">Giulia</span></h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-preview-client" class="btn btn-pastel" style="padding:9px 12px;border-radius:12px;font-size:12px;">👁️ Anteprima Cliente</button>
+              <button type="button" id="btn-add-day" class="btn btn-dark" style="padding:9px 12px;border-radius:12px;font-size:12px;">+ Giorno</button>
+              <button type="button" id="btn-share-wa" class="btn btn-primary" style="padding:9px 14px;border-radius:12px;font-size:12px;">📲 Invia su WhatsApp</button>
+            </div>
+          </div>
+
+          <div id="coach-days-tabs" class="days-strip"></div>
+
+          <div class="coach-day-meta-grid">
+            <div>
+              <label for="coach-day-label" class="field-label" style="font-size:10px;text-transform:uppercase;color:var(--neon-600);">Giorno</label>
+              <input id="coach-day-label" type="text" class="input-field" style="background:var(--white);padding:9px 12px;font-size:12px;font-weight:800;" placeholder="Es. Giorno A" />
+            </div>
+            <div>
+              <label for="coach-day-title" class="field-label" style="font-size:10px;text-transform:uppercase;color:var(--neon-600);">Titolo / Focus Seduta</label>
+              <input id="coach-day-title" type="text" class="input-field" style="background:var(--white);padding:9px 12px;font-size:12px;font-weight:800;" placeholder="Es. Glutei &amp; Gambe" />
+            </div>
+            <div>
+              <label for="coach-day-notes" class="field-label" style="font-size:10px;text-transform:uppercase;color:var(--neon-600);">Note Giorno</label>
+              <input id="coach-day-notes" type="text" class="input-field" style="background:var(--white);padding:9px 12px;font-size:12px;" placeholder="Es. Riscaldamento 10' + mobilità" />
+            </div>
+          </div>
+
+          <div id="coach-exercises-editor" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;">
+            <button type="button" id="btn-add-exercise" class="btn btn-pastel" style="padding:12px 16px;border-radius:14px;border:2px dashed var(--neon-500);font-size:13px;">
+              + Aggiungi Esercizio al Giorno
+            </button>
+            <button type="button" id="btn-export-client-code" class="btn btn-primary" style="padding:12px 18px;border-radius:14px;font-size:13px;">
+              🔑 Genera Codice Scheda Cliente
+            </button>
+          </div>
         </div>
-        <div class="card" style="padding:16px;margin-bottom:12px;">
-          <h3>Nuovo Check-in</h3>
-          <div class="grid-2">
-            <div class="field"><label>Peso (kg)</label><input id="ck-w" type="number" step="0.1" placeholder="Es. 59.5" /></div>
-            <div class="field"><label>Energia</label><select id="ck-m"><option value="Ottima">Ottima</option><option value="Buona" selected>Buona</option><option value="Stanca">Stanca</option></select></div>
-          </div>
-          <div class="field"><label>Note per Francesca</label><input id="ck-n" type="text" placeholder="Note..." /></div>
-          <button type="button" class="btn-primary" onclick="appAddCheckin()">Salva Check-in</button>
-        </div>
-        <div class="card" style="padding:16px;"><h3>Storico Check-in</h3><div id="ck-list" style="font-size:12px;color:#52525b;"></div></div>
       </section>
-      <section id="sec-coach" class="hidden">
-        <h2>Pannello Coach</h2>
-        <div style="font-size:12px;color:#71717a;margin-bottom:12px;">Modifica le schede e condividi il codice</div>
-        <div class="card" style="padding:16px;">
-          <div class="grid-2">
-            <div class="field"><label>Categoria</label><select id="co-cat" onchange="appLoadCoach()"><option value="Sala Pesi">Sala Pesi</option><option value="Funzionale">Funzionale</option><option value="Corsa">Corsa</option><option value="Mobilità">Mobilità</option></select></div>
-            <div class="field"><label>Titolo Scheda</label><input id="co-title" type="text" /></div>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>Durata</label><input id="co-dur" type="text" /></div>
-            <div class="field"><label>Stima Kcal</label><input id="co-kcal" type="text" /></div>
-          </div>
-          <div class="field"><label>Esercizi (Nome | Serie x Rip | Recupero | Note)</label><textarea id="co-ex" rows="6"></textarea></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn-dark" style="flex:1;" onclick="appSaveCoach()">Salva Scheda</button>
-            <button type="button" class="btn-pink" onclick="appOpenCode()">Esporta Codice</button>
-          </div>
-          <div id="co-msg" class="hidden" style="color:#059669;font-size:12px;font-weight:700;margin-top:8px;">Scheda salvata!</div>
-        </div>
-      </section>
-      <div style="text-align:center;font-size:12px;color:#a1a1aa;margin-top:20px;">FG-BODY LAB • <strong style="color:#ec4899;">@francescagagliardi_fitness</strong></div>
+
     </div>
-    <nav class="bottom-nav">
-      <div class="nav-inner">
-        <button type="button" id="nav-workouts" class="nav-btn active" onclick="appTab('workouts')"><span>Schede</span></button>
-        <button type="button" id="nav-nutrition" class="nav-btn" onclick="appTab('nutrition')"><span>Kcal</span></button>
-        <button type="button" id="nav-progress" class="nav-btn" onclick="appTab('progress')"><span>Progressi</span></button>
-        <button type="button" id="nav-coach" class="nav-btn hidden" onclick="appTab('coach')"><span>Coach</span></button>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav" aria-label="Navigazione principale">
+      <div class="bottom-nav-inner">
+        <button type="button" id="bnav-workout" class="btn bnav-btn active">
+          <span style="font-size:16px;">🏋️‍♀️</span>
+          <span>La Mia Scheda</span>
+        </button>
+        <button type="button" id="bnav-progress" class="btn bnav-btn">
+          <span style="font-size:16px;">📈</span>
+          <span>Progressi</span>
+        </button>
+        <button type="button" id="bnav-contact" class="btn bnav-btn">
+          <span style="font-size:16px;">💬</span>
+          <span>Contatta Coach</span>
+        </button>
+        <button type="button" id="bnav-coach" class="btn bnav-btn hidden">
+          <span style="font-size:16px;">⚙️</span>
+          <span>Console Coach</span>
+        </button>
       </div>
     </nav>
   </div>
-  <div id="code-modal" class="modal-bg hidden">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="margin:0;">Importa / Esporta Scheda</h3><button type="button" onclick="appCloseCode()" style="border:0;background:transparent;font-size:18px;cursor:pointer;">X</button></div>
-      <p class="sub" style="margin-bottom:10px;">Copia il codice per WhatsApp o incolla un codice per aggiornare la scheda.</p>
-      <textarea id="code-area" class="codebox" rows="4"></textarea>
-      <div class="grid-2" style="margin-top:10px;"><button type="button" class="btn-dark" onclick="appCopyCode()">Copia</button><button type="button" class="btn-pink" onclick="appImportCode()">Carica</button></div>
-      <div id="code-fb" class="hidden" style="text-align:center;font-size:12px;font-weight:700;color:#059669;margin-top:8px;"></div>
+
+  <!-- MODALE CODICE SCHEDA -->
+  <div id="code-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+    <div class="app-card" style="width:100%;max-width:440px;padding:22px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+        <div>
+          <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--neon-500);">Sincronizzazione Scheda</span>
+          <h3 id="code-modal-title" style="margin:2px 0 0;font-size:18px;font-weight:900;">Codice Scheda FG-BODY LAB</h3>
+        </div>
+        <button type="button" id="btn-close-code-modal" class="btn btn-pastel" style="width:32px;height:32px;border-radius:999px;font-size:13px;">✕</button>
+      </div>
+      <p id="code-modal-desc" style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">
+        Incolla qui il codice inviato dalla tua coach oppure copia il tuo codice attuale.
+      </p>
+      <textarea id="code-modal-textarea" rows="4" class="input-field" style="font-family:monospace;font-size:12px;" placeholder="Incolla qui il codice..."></textarea>
+      <div class="grid-2-resp">
+        <button type="button" id="btn-copy-modal-code" class="btn btn-pastel" style="padding:11px 14px;border-radius:14px;font-size:12px;">📋 Copia Codice</button>
+        <button type="button" id="btn-import-modal-code" class="btn btn-primary" style="padding:11px 14px;border-radius:14px;font-size:12px;">📥 Carica Scheda</button>
+      </div>
     </div>
   </div>
+
+  <!-- SUGGERIMENTI ESERCIZI -->
+  <datalist id="exercise-suggestions">
+    <option value="Hip Thrust con Bilanciere">
+    <option value="Back Squat">
+    <option value="Romanian Deadlift (Stacco Rumeno)">
+    <option value="Bulgarian Split Squat">
+    <option value="Leg Press 45°">
+    <option value="Abductor Machine">
+    <option value="Slanci Glutei ai Cavi">
+    <option value="Lat Machine Avanti">
+    <option value="Pulley Basso">
+    <option value="Panca Piana Manubri">
+    <option value="Military Press">
+    <option value="Alzate Laterali">
+    <option value="Plank Addominale">
+    <option value="Kettlebell Swing">
+  </datalist>
+
   <script>
-    var DEFAULTS = {
-      "Sala Pesi": { title: "Scheda A — Lower Body & Glutei", focus: "Focus: Glutei & Femorali", duration: "55 min", kcal: "340 kcal", exercises: [
-        { name: "Hip Thrust con bilanciere", sets: "4 x 10", rest: "90 sec", note: "Pausa 2s in alto", done: false },
-        { name: "Squat al multipower o libero", sets: "4 x 8", rest: "90 sec", note: "Discesa controllata", done: false },
-        { name: "Romanian Deadlift", sets: "3 x 10", rest: "75 sec", note: "Schiena neutra", done: false },
-        { name: "Bulgarian Split Squat", sets: "3 x 10/lato", rest: "60 sec", note: "Controllo", done: false },
-        { name: "Abductor Machine", sets: "3 x 15", rest: "45 sec", note: "Contrazione finale", done: false }
-      ]},
-      "Funzionale": { title: "Circuito Total Body", focus: "Focus: Resistenza & Tono", duration: "40 min", kcal: "380 kcal", exercises: [
-        { name: "Kettlebell Swing", sets: "4 x 40s", rest: "20 sec", note: "Spinta d'anca", done: false },
-        { name: "Goblet Squat + Press", sets: "4 x 12", rest: "45 sec", note: "Fluido", done: false },
-        { name: "Push-up", sets: "4 x 10", rest: "45 sec", note: "Gomiti a 45 gradi", done: false },
-        { name: "Mountain Climber", sets: "4 x 35s", rest: "25 sec", note: "Ritmo costante", done: false }
-      ]},
-      "Corsa": { title: "Cardio & Variazioni", focus: "Focus: Resistenza Aerobica", duration: "35 min", kcal: "310 kcal", exercises: [
-        { name: "Camminata attiva", sets: "5 min", rest: "-", note: "Riscaldamento", done: false },
-        { name: "Corsa blanda", sets: "10 min", rest: "-", note: "Ritmo facile", done: false },
-        { name: "Fartlek 1m veloce + 1m lento", sets: "8 giri", rest: "60 sec", note: "Graduale", done: false }
-      ]},
-      "Mobilità": { title: "Mobilità & Scarico", focus: "Focus: Anche & Schiena", duration: "25 min", kcal: "110 kcal", exercises: [
-        { name: "Cat-Cow", sets: "2 x 10", rest: "20 sec", note: "Respiro lento", done: false },
-        { name: "90/90 Hip Switch", sets: "3 x 8/lato", rest: "30 sec", note: "Mobilità anca", done: false },
-        { name: "Child's Pose", sets: "2 x 45s", rest: "15 sec", note: "Rilassamento", done: false }
-      ]}
-    };
-    var ST = { role: "client", userName: "Cliente", cat: "Sala Pesi", workouts: JSON.parse(JSON.stringify(DEFAULTS)), sessions: 0, checkins: [] };
-    var chosenRole = "client";
-    function readStorage() { try { var raw = localStorage.getItem("fg_bodylab_v3"); if (raw) { var p = JSON.parse(raw); if (p && p.workouts && p.workouts["Sala Pesi"]) ST.workouts = p.workouts; if (p && typeof p.sessions === "number") ST.sessions = p.sessions; if (p && Array.isArray(p.checkins)) ST.checkins = p.checkins; if (p && p.userName) ST.userName = p.userName; } } catch (e) {} }
-    function writeStorage() { try { localStorage.setItem("fg_bodylab_v3", JSON.stringify(ST)); } catch (e) {} }
-    function appSelectRole(r) { chosenRole = r; document.getElementById("btn-role-client").className = r === "client" ? "role-btn active" : "role-btn"; document.getElementById("btn-role-coach").className = r === "coach" ? "role-btn active" : "role-btn"; document.getElementById("form-client").classList.toggle("hidden", r !== "client"); document.getElementById("form-coach").classList.toggle("hidden", r !== "coach"); document.getElementById("login-err").classList.add("hidden"); }
-    function appLogin() {
-      var err = document.getElementById("login-err"); err.classList.add("hidden");
-      if (chosenRole === "client") {
-        var nm = (document.getElementById("inp-name").value || "").trim() || "Cliente";
-        var p1 = (document.getElementById("inp-client-pin").value || "").trim();
-        if (p1 !== "1234" && p1 !== "") { err.textContent = "PIN Cliente: usa 1234 (oppure lascialo vuoto)."; err.classList.remove("hidden"); return; }
-        ST.role = "client"; ST.userName = nm;
-      } else {
-        var p2 = (document.getElementById("inp-coach-pin").value || "").trim();
-        if (p2 !== "0000") { err.textContent = "PIN Coach: usa 0000."; err.classList.remove("hidden"); return; }
-        ST.role = "coach"; ST.userName = "Francesca (Coach)";
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         COSTANTI & STATO INIZIALE
+         ===================================================================== */
+      const STORAGE_KEY = "fg_body_lab_state_v11";
+      const COACH_SECRET_PIN = "090122";
+      const COACH_WHATSAPP_NUMBER = "393483440373";
+
+      const TECHNIQUES = [
+        { value: "Normale", label: "Normale", color: "#252A2E", bg: "#FCE8F2", border: "#F3C6DE" },
+        { value: "Superserie", label: "⚡ Superserie", color: "#D84B9E", bg: "#FCE7F3", border: "#F472B6" },
+        { value: "Drop Set", label: "🔥 Drop Set", color: "#BE185D", bg: "#FCE7F3", border: "#EC4899" },
+        { value: "Rest-Pause", label: "⏸️ Rest-Pause", color: "#252A2E", bg: "#FCE7F3", border: "#F3C6DE" },
+        { value: "Stripping", label: "📉 Stripping", color: "#D84B9E", bg: "#FFF7FA", border: "#F9A8D4" },
+        { value: "Piramidale", label: "📐 Piramidale", color: "#252A2E", bg: "#FCE8F2", border: "#F3C6DE" },
+        { value: "Circuito / EMOM", label: "🔄 Circuito / EMOM", color: "#BE185D", bg: "#FBCFE8", border: "#F472B6" },
+        { value: "Isometrica", label: "🧊 Isometrica", color: "#252A2E", bg: "#FFF0F5", border: "#F5C6DB" },
+        { value: "Eccentrica Lenta", label: "🐢 Eccentrica Lenta", color: "#D84B9E", bg: "#FFF7FA", border: "#F3C6DE" }
+      ];
+
+      function createDefaultState() {
+        return {
+          coachSelectedClientPin: "123456",
+          clients: [
+            {
+              pin: "123456",
+              name: "Giulia",
+              days: [
+                {
+                  id: "day-a",
+                  label: "Giorno A",
+                  title: "Glutei & Gambe",
+                  notes: "Riscaldamento 8' camminata + attivazione elastico glutei",
+                  exercises: [
+                    {
+                      id: "ex-1",
+                      name: "Hip Thrust con Bilanciere",
+                      technique: "Piramidale",
+                      sets: "4",
+                      repMode: "Ripetizioni",
+                      reps: "12-10-8-8",
+                      weight: "60 kg • RPE 8",
+                      rest: "90s",
+                      note: "Fermo isometrico 2 secondi in alto, mento allo sterno",
+                      linkedNext: false,
+                      completedSets: [false, false, false, false],
+                      loggedWeight: "60 kg"
+                    },
+                    {
+                      id: "ex-2",
+                      name: "Romanian Deadlift (Stacco Rumeno)",
+                      technique: "Eccentrica Lenta",
+                      sets: "3",
+                      repMode: "Ripetizioni",
+                      reps: "10",
+                      weight: "45 kg • RPE 7.5",
+                      rest: "90s",
+                      note: "Discesa controllata 3 secondi, spingi il bacino indietro",
+                      linkedNext: false,
+                      completedSets: [false, false, false],
+                      loggedWeight: "45 kg"
+                    },
+                    {
+                      id: "ex-3",
+                      name: "Bulgarian Split Squat",
+                      technique: "Superserie",
+                      sets: "3",
+                      repMode: "Ripetizioni",
+                      reps: "10 per gamba",
+                      weight: "14+14 kg • RPE 8",
+                      rest: "0s",
+                      note: "Busto leggermente inclinato in avanti per focus gluteo",
+                      linkedNext: true,
+                      completedSets: [false, false, false],
+                      loggedWeight: "28 kg"
+                    },
+                    {
+                      id: "ex-4",
+                      name: "Abductor Machine",
+                      technique: "Drop Set",
+                      sets: "3",
+                      repMode: "Ripetizioni",
+                      reps: "15 + 12",
+                      weight: "45→30 kg • RPE 9",
+                      rest: "60s",
+                      note: "Subito dopo lo Split Squat, senza pausa tra i due pesi",
+                      linkedNext: false,
+                      completedSets: [false, false, false],
+                      loggedWeight: "45 kg"
+                    }
+                  ]
+                },
+                {
+                  id: "day-b",
+                  label: "Giorno B",
+                  title: "Upper Body & Core",
+                  notes: "Mobilità spalle 5' prima di iniziare",
+                  exercises: [
+                    {
+                      id: "ex-5",
+                      name: "Lat Machine Avanti",
+                      technique: "Normale",
+                      sets: "4",
+                      repMode: "Ripetizioni",
+                      reps: "10-12",
+                      weight: "35 kg • RPE 7.5",
+                      rest: "90s",
+                      note: "Deprimi le scapole prima di tirare la barra al petto",
+                      linkedNext: false,
+                      completedSets: [false, false, false, false],
+                      loggedWeight: "35 kg"
+                    },
+                    {
+                      id: "ex-6",
+                      name: "Panca Piana Manubri",
+                      technique: "Superserie",
+                      sets: "3",
+                      repMode: "Ripetizioni",
+                      reps: "12",
+                      weight: "10+10 kg • RPE 8",
+                      rest: "0s",
+                      note: "Gomiti a 45° rispetto al busto",
+                      linkedNext: true,
+                      completedSets: [false, false, false],
+                      loggedWeight: "20 kg"
+                    },
+                    {
+                      id: "ex-7",
+                      name: "Alzate Laterali",
+                      technique: "Rest-Pause",
+                      sets: "3",
+                      repMode: "Ripetizioni",
+                      reps: "12 + 5 + 5",
+                      weight: "5+5 kg • RPE 8.5",
+                      rest: "60s",
+                      note: "10 secondi di pausa tra i mini-set",
+                      linkedNext: false,
+                      completedSets: [false, false, false],
+                      loggedWeight: "10 kg"
+                    },
+                    {
+                      id: "ex-8",
+                      name: "Plank Addominale",
+                      technique: "Circuito / EMOM",
+                      sets: "3",
+                      repMode: "Giri / Tempo",
+                      reps: "45s tenuta",
+                      weight: "Corpo libero • RPE 7",
+                      rest: "45s",
+                      note: "Retroversione del bacino e glutei attivi",
+                      linkedNext: false,
+                      completedSets: [false, false, false],
+                      loggedWeight: "0 kg"
+                    }
+                  ]
+                }
+              ],
+              progress: {
+                sessionsTotal: 14,
+                weeklyHistory: [
+                  { week: "Sett 1", count: 3 },
+                  { week: "Sett 2", count: 3 },
+                  { week: "Sett 3", count: 4 },
+                  { week: "Sett 4", count: 3 },
+                  { week: "Sett 5", count: 4 },
+                  { week: "Attuale", count: 2 }
+                ],
+                loadHistory: {
+                  "Hip Thrust con Bilanciere": [
+                    { date: "02 Nov", kg: 45 },
+                    { date: "12 Nov", kg: 50 },
+                    { date: "24 Nov", kg: 55 },
+                    { date: "05 Dic", kg: 60 }
+                  ],
+                  "Romanian Deadlift (Stacco Rumeno)": [
+                    { date: "02 Nov", kg: 35 },
+                    { date: "15 Nov", kg: 40 },
+                    { date: "05 Dic", kg: 45 }
+                  ],
+                  "Lat Machine Avanti": [
+                    { date: "04 Nov", kg: 25 },
+                    { date: "20 Nov", kg: 30 },
+                    { date: "06 Dic", kg: 35 }
+                  ]
+                },
+                sessionLogs: [
+                  { date: "06 Dic", dayLabel: "Giorno B — Upper Body & Core" },
+                  { date: "04 Dic", dayLabel: "Giorno A — Glutei & Gambe" },
+                  { date: "30 Nov", dayLabel: "Giorno B — Upper Body & Core" }
+                ]
+              }
+            }
+          ]
+        };
       }
-      writeStorage();
-      document.getElementById("login-screen").classList.add("hidden");
-      document.getElementById("app-screen").classList.remove("hidden");
-      document.getElementById("hdr-badge").textContent = ST.role === "coach" ? "Coach" : "Cliente";
-      document.getElementById("hdr-sub").textContent = "Ciao " + ST.userName + "!";
-      document.getElementById("nav-coach").classList.toggle("hidden", ST.role !== "coach");
-      renderWorkouts(); appCalcNutri(); renderProgress(); appLoadCoach();
-      appTab(ST.role === "coach" ? "coach" : "workouts");
-    }
-    function appLogout() { document.getElementById("app-screen").classList.add("hidden"); document.getElementById("login-screen").classList.remove("hidden"); }
-    function appTab(name) { ["workouts", "nutrition", "progress", "coach"].forEach(function (t) { var sec = document.getElementById("sec-" + t); var btn = document.getElementById("nav-" + t); if (sec) sec.classList.toggle("hidden", t !== name); if (btn) btn.classList.toggle("active", t === name); }); }
-    function appSetCat(c) { ST.cat = c; var btns = document.querySelectorAll(".cat-btn"); for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-c") === c); renderWorkouts(); }
-    function renderWorkouts() {
-      var w = ST.workouts[ST.cat] || ST.workouts["Sala Pesi"];
-      document.getElementById("w-focus").textContent = w.focus; document.getElementById("w-title").textContent = w.title; document.getElementById("w-dur").textContent = w.duration; document.getElementById("w-kcal").textContent = w.kcal;
-      var box = document.getElementById("ex-container"); box.innerHTML = ""; var done = 0;
-      for (var i = 0; i < w.exercises.length; i++) { var ex = w.exercises[i]; if (ex.done) done++; var div = document.createElement("div"); div.className = "ex-item"; div.innerHTML = '<button type="button" class="check-box ' + (ex.done ? "done" : "") + '" onclick="appToggleEx(' + i + ')">' + (ex.done ? "OK" : "") + '</button><div style="flex:1;"><div style="display:flex;justify-content:space-between;gap:8px;"><strong style="font-size:14px;' + (ex.done ? "text-decoration:line-through;color:#71717a;" : "") + '">' + (i + 1) + ". " + ex.name + '</strong><span style="font-size:12px;font-weight:800;color:#db2777;">' + ex.sets + '</span></div><div style="font-size:11px;color:#71717a;margin-top:4px;">Rec: <strong>' + ex.rest + '</strong>' + (ex.note ? " • " + ex.note : "") + '</div></div>'; box.appendChild(div); }
-      var pct = w.exercises.length ? Math.round((done / w.exercises.length) * 100) : 0;
-      document.getElementById("w-pct").textContent = pct + "%"; document.getElementById("w-bar").style.width = pct + "%";
-    }
-    function appToggleEx(i) { var w = ST.workouts[ST.cat]; w.exercises[i].done = !w.exercises[i].done; writeStorage(); renderWorkouts(); }
-    function appCompleteSession() { var w = ST.workouts[ST.cat]; for (var i = 0; i < w.exercises.length; i++) w.exercises[i].done = false; ST.sessions = (ST.sessions || 0) + 1; writeStorage(); renderWorkouts(); renderProgress(); }
-    function appCalcNutri() {
-      var w = parseFloat(document.getElementById("n-w").value) || 60; var h = parseFloat(document.getElementById("n-h").value) || 165; var a = parseFloat(document.getElementById("n-a").value) || 28; var s = document.getElementById("n-s").value; var act = parseFloat(document.getElementById("n-act").value) || 1.45; var goal = parseInt(document.getElementById("n-goal").value, 10) || 0;
-      var bmr = Math.round((10 * w) + (6.25 * h) - (5 * a) + (s === "F" ? -161 : 5)); var kcal = Math.max(1200, Math.round(bmr * act + goal)); var p = Math.round(w * 1.9); var f = Math.round((kcal * 0.28) / 9); var c = Math.max(50, Math.round((kcal - (p * 4) - (f * 9)) / 4));
-      document.getElementById("out-bmr").textContent = bmr.toLocaleString("it-IT") + " kcal"; document.getElementById("out-kcal").textContent = kcal.toLocaleString("it-IT") + " kcal"; document.getElementById("out-p").textContent = p + " g"; document.getElementById("out-c").textContent = c + " g"; document.getElementById("out-f").textContent = f + " g";
-    }
-    function appAddCheckin() { var w = parseFloat(document.getElementById("ck-w").value); var m = document.getElementById("ck-m").value; var n = (document.getElementById("ck-n").value || "").trim(); if (!w) return; ST.checkins.unshift({ d: new Date().toLocaleDateString("it-IT"), w: w, m: m, n: n }); document.getElementById("ck-w").value = ""; document.getElementById("ck-n").value = ""; writeStorage(); renderProgress(); }
-    function renderProgress() {
-      document.getElementById("st-ses").textContent = ST.sessions || 0; var list = document.getElementById("ck-list");
-      if (!ST.checkins || ST.checkins.length === 0) { document.getElementById("st-last").textContent = "-- kg"; document.getElementById("st-diff").textContent = "0.0 kg"; list.innerHTML = '<div style="color:#a1a1aa;">Nessun check-in ancora salvato.</div>'; return; }
-      var last = ST.checkins[0].w; var first = ST.checkins[ST.checkins.length - 1].w; var diff = (last - first).toFixed(1);
-      document.getElementById("st-last").textContent = last + " kg"; document.getElementById("st-diff").textContent = (diff > 0 ? "+" : "") + diff + " kg";
-      var html = ""; for (var i = 0; i < ST.checkins.length; i++) { var item = ST.checkins[i]; html += '<div style="padding:8px 0;border-bottom:1px solid #f4f4f5;display:flex;justify-content:space-between;"><div><strong>' + item.d + '</strong> • <strong style="color:#db2777;">' + item.w + ' kg</strong>' + (item.n ? '<div style="color:#71717a;">' + item.n + '</div>' : '') + '</div><span>' + item.m + '</span></div>'; }
-      list.innerHTML = html;
-    }
-    function appLoadCoach() { var cat = document.getElementById("co-cat").value; var w = ST.workouts[cat]; if (!w) return; document.getElementById("co-title").value = w.title; document.getElementById("co-dur").value = w.duration; document.getElementById("co-kcal").value = w.kcal; var lines = []; for (var i = 0; i < w.exercises.length; i++) { var e = w.exercises[i]; lines.push(e.name + " | " + e.sets + " | " + e.rest + " | " + (e.note || "")); } document.getElementById("co-ex").value = lines.join(String.fromCharCode(10)); }
-    function appSaveCoach() { var cat = document.getElementById("co-cat").value; var rawLines = (document.getElementById("co-ex").value || "").split(String.fromCharCode(10)); var exs = []; for (var i = 0; i < rawLines.length; i++) { var line = rawLines[i].trim(); if (!line) continue; var pts = line.split("|"); exs.push({ name: (pts[0] || "Esercizio").trim(), sets: (pts[1] || "3 x 12").trim(), rest: (pts[2] || "60 sec").trim(), note: (pts[3] || "").trim(), done: false }); } ST.workouts[cat].title = (document.getElementById("co-title").value || "").trim() || ST.workouts[cat].title; ST.workouts[cat].duration = (document.getElementById("co-dur").value || "").trim() || "45 min"; ST.workouts[cat].kcal = (document.getElementById("co-kcal").value || "").trim() || "300 kcal"; ST.workouts[cat].exercises = exs; writeStorage(); renderWorkouts(); var msg = document.getElementById("co-msg"); msg.classList.remove("hidden"); setTimeout(function () { msg.classList.add("hidden"); }, 2000); }
-    function appOpenCode() { document.getElementById("code-modal").classList.remove("hidden"); document.getElementById("code-fb").classList.add("hidden"); document.getElementById("code-area").value = btoa(unescape(encodeURIComponent(JSON.stringify(ST.workouts)))); }
-    function appCloseCode() { document.getElementById("code-modal").classList.add("hidden"); }
-    function appCopyCode() { var ta = document.getElementById("code-area"); ta.select(); try { navigator.clipboard.writeText(ta.value); } catch (e) {} var fb = document.getElementById("code-fb"); fb.textContent = "Codice copiato!"; fb.classList.remove("hidden"); }
-    function appImportCode() { var raw = (document.getElementById("code-area").value || "").trim(); var fb = document.getElementById("code-fb"); try { var dec = JSON.parse(decodeURIComponent(escape(atob(raw)))); if (dec && dec["Sala Pesi"]) { ST.workouts = dec; writeStorage(); renderWorkouts(); appLoadCoach(); fb.textContent = "Scheda caricata!"; fb.classList.remove("hidden"); } } catch (e) { fb.textContent = "Codice non valido."; fb.classList.remove("hidden"); } }
-    readStorage();
+
+      /* =====================================================================
+         SALVATAGGIO SU LOCALSTORAGE CON FALLBACK SICURO IN MEMORIA
+         ===================================================================== */
+      const memoryFallbackStore = Object.create(null);
+      let appState = createDefaultState();
+      const currentSession = {
+        role: null,
+        clientPin: "123456",
+        activeDayIndex: 0
+      };
+
+      function readStorageItem(key) {
+        try {
+          if (typeof window !== "undefined" && window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (err) {
+          // Fallback in memoria se localStorage è bloccato o non disponibile
+        }
+        return Object.prototype.hasOwnProperty.call(memoryFallbackStore, key) ? memoryFallbackStore[key] : null;
+      }
+
+      function writeStorageItem(key, value) {
+        memoryFallbackStore[key] = value;
+        try {
+          if (typeof window !== "undefined" && window.localStorage) {
+            window.localStorage.setItem(key, value);
+          }
+        } catch (err) {
+          // Fallback in memoria già attivo
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = readStorageItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.clients) && parsed.clients.length > 0) {
+              appState = parsed;
+            }
+          }
+        } catch (err) {
+          appState = createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          writeStorageItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          // Fallback in memoria già attivo
+        }
+      }
+
+      /* =====================================================================
+         UTILITÀ & TOAST
+         ===================================================================== */
+      function showToast(message, type) {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+        const item = document.createElement("div");
+        item.className = "toast-item" + (type === "error" ? " toast-error" : "");
+        item.textContent = message;
+        container.appendChild(item);
+        setTimeout(() => {
+          item.style.opacity = "0";
+          item.style.transform = "translateY(-8px)";
+          setTimeout(() => item.remove(), 280);
+        }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* =====================================================================
+         LOGIN & NAVIGAZIONE
+         ===================================================================== */
+      function setLoginMode(mode) {
+        const clientForm = document.getElementById("client-login-form");
+        const coachForm = document.getElementById("coach-login-form");
+        const tabClient = document.getElementById("tab-btn-client");
+        const tabCoach = document.getElementById("tab-btn-coach");
+        const err = document.getElementById("login-error");
+        err.classList.add("hidden");
+
+        if (mode === "coach") {
+          clientForm.classList.add("hidden");
+          coachForm.classList.remove("hidden");
+          tabCoach.classList.add("active");
+          tabClient.classList.remove("active");
+          setTimeout(() => {
+            const inp = document.getElementById("coach-pin-input");
+            if (inp) inp.focus();
+          }, 40);
+        } else {
+          coachForm.classList.add("hidden");
+          clientForm.classList.remove("hidden");
+          tabClient.classList.add("active");
+          tabCoach.classList.remove("active");
+        }
+      }
+
+      function enterAsClient(pin, nameTyped) {
+        const err = document.getElementById("login-error");
+        err.classList.add("hidden");
+
+        const cleanPin = String(pin || "").trim();
+        const cleanName = String(nameTyped || "").trim();
+
+        if (!cleanPin) {
+          err.textContent = "Inserisci il tuo PIN Cliente oppure tocca Entra con Demo Cliente.";
+          err.classList.remove("hidden");
+          return;
+        }
+
+        const client = appState.clients.find(c => c.pin === cleanPin);
+        if (!client) {
+          err.textContent = "PIN Cliente non trovato. Controlla il PIN o incolla il Codice Scheda.";
+          err.classList.remove("hidden");
+          return;
+        }
+
+        if (cleanName) {
+          client.name = cleanName;
+          saveState();
+        }
+
+        currentSession.role = "client";
+        currentSession.clientPin = client.pin;
+        currentSession.activeDayIndex = 0;
+
+        openAppShell(client.name, "Cliente");
+        switchAppView("client-workout");
+      }
+
+      function enterAsCoach(pinInput) {
+        const err = document.getElementById("login-error");
+        err.classList.add("hidden");
+
+        if (String(pinInput || "").trim() !== COACH_SECRET_PIN) {
+          err.textContent = "PIN Coach non corretto.";
+          err.classList.remove("hidden");
+          return;
+        }
+
+        currentSession.role = "coach";
+        const target = appState.clients.find(c => c.pin === appState.coachSelectedClientPin) || appState.clients[0];
+        appState.coachSelectedClientPin = target.pin;
+        currentSession.clientPin = target.pin;
+        currentSession.activeDayIndex = 0;
+
+        openAppShell("Francesca Gagliardi", "Coach");
+        switchAppView("coach-panel");
+      }
+
+      function openAppShell(displayName, badgeLabel) {
+        document.getElementById("login-view").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+
+        const pill = document.getElementById("role-pill");
+        pill.textContent = badgeLabel;
+        if (badgeLabel === "Coach") {
+          pill.style.background = "linear-gradient(135deg, #EC4899 0%, #DB2777 100%)";
+          pill.style.color = "#FFFFFF";
+          pill.style.borderColor = "#EC4899";
+        } else {
+          pill.style.background = "#FCE7F3";
+          pill.style.color = "#DB2777";
+          pill.style.borderColor = "#F5C6DB";
+        }
+
+        document.getElementById("welcome-subtitle").textContent = "Ciao, " + displayName + "!";
+        document.getElementById("bnav-coach").classList.toggle("hidden", currentSession.role !== "coach");
+
+        renderAllViews();
+      }
+
+      function logout() {
+        stopRestTimer();
+        currentSession.role = null;
+        document.getElementById("app-shell").classList.add("hidden");
+        document.getElementById("login-view").classList.remove("hidden");
+        document.getElementById("coach-pin-input").value = "";
+        setLoginMode("client");
+      }
+
+      function switchAppView(viewId) {
+        ["client-workout", "client-progress", "client-contact", "coach-panel"].forEach(v => {
+          const el = document.getElementById("view-" + v);
+          if (el) el.classList.toggle("hidden", v !== viewId);
+        });
+
+        const navMap = {
+          "client-workout": "bnav-workout",
+          "client-progress": "bnav-progress",
+          "client-contact": "bnav-contact",
+          "coach-panel": "bnav-coach"
+        };
+
+        Object.entries(navMap).forEach(([v, btnId]) => {
+          const btn = document.getElementById(btnId);
+          if (btn) btn.classList.toggle("active", v === viewId);
+        });
+
+        if (viewId === "client-progress") renderProgressView();
+        if (viewId === "client-workout") renderClientWorkoutView();
+        if (viewId === "coach-panel") renderCoachPanel();
+      }
+
+      function getActiveClient() {
+        const pin = currentSession.role === "coach"
+          ? (appState.coachSelectedClientPin || appState.clients[0].pin)
+          : currentSession.clientPin;
+        return appState.clients.find(c => c.pin === pin) || appState.clients[0];
+      }
+
+      function renderAllViews() {
+        renderClientWorkoutView();
+        renderProgressView();
+        if (currentSession.role === "coach") renderCoachPanel();
+      }
+
+      /* =====================================================================
+         AREA CLIENTE: VISUALIZZAZIONE SCHEDA
+         ===================================================================== */
+      function getTechniqueBadgeHtml(techName) {
+        if (!techName || techName === "Normale") return "";
+        const found = TECHNIQUES.find(t => t.value === techName) || {
+          label: techName,
+          color: "#DB2777",
+          bg: "#FCE7F3",
+          border: "#F5C6DB"
+        };
+        return `<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;color:${found.color};background:${found.bg};border:1px solid ${found.border};">${escapeHtml(found.label)}</span>`;
+      }
+
+      function renderClientWorkoutView() {
+        const client = getActiveClient();
+        if (!client) return;
+        if (currentSession.activeDayIndex >= client.days.length) currentSession.activeDayIndex = 0;
+
+        const tabsEl = document.getElementById("client-days-tabs");
+        tabsEl.innerHTML = client.days.map((day, idx) => {
+          const active = idx === currentSession.activeDayIndex;
+          return `<button type="button" data-action="select-day" data-idx="${idx}"
+                    class="btn ${active ? "btn-primary" : "btn-pastel"}"
+                    style="padding:9px 14px;border-radius:12px;font-size:12px;white-space:nowrap;${!active ? "background:#FFFDFD;color:#252A2E;" : ""}">
+                    ${escapeHtml(day.label)} • ${escapeHtml(day.title)}
+                  </button>`;
+        }).join("");
+
+        const day = client.days[currentSession.activeDayIndex];
+        if (!day) return;
+
+        document.getElementById("c-day-badge").textContent = day.label;
+        document.getElementById("c-day-title").textContent = day.title;
+        document.getElementById("c-day-notes").textContent = day.notes || "Buon allenamento!";
+        document.getElementById("c-day-ex-count").textContent = String(day.exercises.length);
+
+        let totalSets = 0;
+        let doneSets = 0;
+        day.exercises.forEach(ex => {
+          const n = Math.max(1, parseInt(ex.sets, 10) || 1);
+          if (!Array.isArray(ex.completedSets) || ex.completedSets.length !== n) {
+            ex.completedSets = Array(n).fill(false);
+          }
+          totalSets += n;
+          doneSets += ex.completedSets.filter(Boolean).length;
+        });
+
+        const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+        document.getElementById("c-day-progress-text").textContent = pct + "%";
+        document.getElementById("c-day-progress-bar").style.width = pct + "%";
+
+        const listEl = document.getElementById("client-exercises-list");
+        listEl.innerHTML = day.exercises.map((ex, exIdx) => {
+          const allDone = ex.completedSets.every(Boolean);
+          const badgeHtml = getTechniqueBadgeHtml(ex.technique);
+          const repLabel = ex.repMode === "Giri / Tempo" ? "Giri / Tempo" : "Ripetizioni";
+
+          const setsHtml = ex.completedSets.map((done, sIdx) =>
+            `<button type="button" data-action="toggle-set" data-ex="${exIdx}" data-set="${sIdx}"
+                     class="btn ${done ? "btn-primary" : "btn-pastel"}"
+                     style="height:38px;padding:0 11px;border-radius:12px;font-size:12px;${!done ? "background:#FFF8FB;color:#252A2E;" : ""}">
+                     <span>S${sIdx + 1}</span><span>${done ? "✓" : ""}</span>
+                   </button>`
+          ).join("");
+
+          return `
+            <div class="app-card" style="padding:18px;border-color:${allDone ? "#EC4899" : "#F5C6DB"};background:${allDone ? "#FFF8FB" : "#FFFDFD"};">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                  <span class="neon-gradient" style="width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">${exIdx + 1}</span>
+                  <h3 style="margin:0;font-size:16px;font-weight:900;color:${allDone ? "#8E828E" : "#252A2E"};text-decoration:${allDone ? "line-through" : "none"};">${escapeHtml(ex.name)}</h3>
+                  ${badgeHtml}
+                </div>
+                <button type="button" data-action="start-timer" data-rest="${escapeHtml(ex.rest || "60s")}" data-name="${escapeHtml(ex.name)}"
+                        class="btn btn-pastel" style="padding:6px 11px;border-radius:12px;font-size:12px;flex-shrink:0;">
+                  ⏱️ ${escapeHtml(ex.rest || "60s")}
+                </button>
+              </div>
+
+              <div class="grid-3" style="margin-bottom:12px;">
+                <div style="background:#FFF8FB;border:1px solid #FCE4EC;border-radius:14px;padding:9px;text-align:center;">
+                  <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#6E6570;">Serie</div>
+                  <div style="font-size:14px;font-weight:900;color:#252A2E;margin-top:2px;">${escapeHtml(ex.sets)}</div>
+                </div>
+                <div style="background:#FFF8FB;border:1px solid #FCE4EC;border-radius:14px;padding:9px;text-align:center;">
+                  <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#6E6570;">${repLabel}</div>
+                  <div style="font-size:14px;font-weight:900;color:#DB2777;margin-top:2px;">${escapeHtml(ex.reps)}</div>
+                </div>
+                <div style="background:#FFF8FB;border:1px solid #FCE4EC;border-radius:14px;padding:9px;text-align:center;">
+                  <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#6E6570;">Carichi / RPE</div>
+                  <div style="font-size:13px;font-weight:900;color:#252A2E;margin-top:2px;">${escapeHtml(ex.weight || "Libero")}</div>
+                </div>
+              </div>
+
+              ${ex.note ? `<div style="margin-bottom:12px;padding:9px 12px;border-radius:12px;background:#FCE7F3;border:1px solid #F5C6DB;font-size:12px;color:#252A2E;font-weight:500;">💡 <strong>Note Coach:</strong> ${escapeHtml(ex.note)}</div>` : ""}
+
+              <div style="padding-top:10px;border-top:1px solid #FCE4EC;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <span style="font-size:11px;font-weight:700;color:#6E6570;">Serie:</span>
+                  ${setsHtml}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <label style="font-size:11px;font-weight:700;color:#6E6570;">Peso usato oggi:</label>
+                  <input type="text" data-action="log-weight" data-ex="${exIdx}"
+                         value="${escapeHtml(ex.loggedWeight || "")}"
+                         placeholder="Es. 62.5 kg"
+                         class="input-field" style="width:94px;padding:6px 10px;font-size:12px;font-weight:800;color:#DB2777;text-align:center;" />
+                </div>
+              </div>
+
+              ${ex.linkedNext ? `<div style="margin-top:12px;text-align:center;"><span class="pill-tag">🔗 Collegato senza pausa all'esercizio successivo</span></div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      function toggleExerciseSet(exIdx, setIdx) {
+        const client = getActiveClient();
+        const day = client.days[currentSession.activeDayIndex];
+        const ex = day.exercises[exIdx];
+        ex.completedSets[setIdx] = !ex.completedSets[setIdx];
+
+        if (ex.completedSets[setIdx] && ex.rest && ex.rest !== "0s" && ex.rest !== '0"' && ex.rest !== "-") {
+          startRestTimer(ex.rest, ex.name);
+        }
+
+        saveState();
+        renderClientWorkoutView();
+      }
+
+      function logExerciseActualWeight(exIdx, val) {
+        const client = getActiveClient();
+        const day = client.days[currentSession.activeDayIndex];
+        const ex = day.exercises[exIdx];
+        ex.loggedWeight = String(val || "").trim();
+
+        const match = ex.loggedWeight.replace(",", ".").match(/(\d+(\.\d+)?)/);
+        if (match) {
+          const kgVal = parseFloat(match[1]);
+          if (!isNaN(kgVal) && kgVal > 0) {
+            if (!client.progress.loadHistory[ex.name]) client.progress.loadHistory[ex.name] = [];
+            const todayLabel = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "short" });
+            const hist = client.progress.loadHistory[ex.name];
+            if (hist.length > 0 && hist[hist.length - 1].date === todayLabel) {
+              hist[hist.length - 1].kg = kgVal;
+            } else {
+              hist.push({ date: todayLabel, kg: kgVal });
+            }
+            showToast("Carico " + kgVal + " kg salvato per " + ex.name + "!");
+          }
+        }
+        saveState();
+      }
+
+      function completeClientWorkout() {
+        const client = getActiveClient();
+        const day = client.days[currentSession.activeDayIndex];
+        day.exercises.forEach(ex => {
+          ex.completedSets = ex.completedSets.map(() => false);
+        });
+
+        client.progress.sessionsTotal = (client.progress.sessionsTotal || 0) + 1;
+        const wh = client.progress.weeklyHistory;
+        if (wh && wh.length > 0) wh[wh.length - 1].count += 1;
+        if (!Array.isArray(client.progress.sessionLogs)) client.progress.sessionLogs = [];
+
+        const todayLabel = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "short" });
+        client.progress.sessionLogs.unshift({
+          date: todayLabel,
+          dayLabel: day.label + " — " + day.title
+        });
+
+        saveState();
+        renderClientWorkoutView();
+        showToast("💗 Grandissima! Allenamento registrato nei tuoi progressi!");
+      }
+
+      /* =====================================================================
+         TIMER DI RECUPERO CON AVVISO SONORO (WEB AUDIO API)
+         ===================================================================== */
+      let timerInterval = null;
+      let timerSecondsLeft = 0;
+
+      function playTimerBeep() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = [880, 1174.66];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            const startAt = ctx.currentTime + i * 0.18;
+            osc.frequency.setValueAtTime(freq, startAt);
+            gain.gain.setValueAtTime(0.22, startAt);
+            gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + 0.35);
+          });
+        } catch (err) {
+          // Ignora se il contesto audio non è sbloccato
+        }
+      }
+
+      function parseRestToSeconds(restStr) {
+        if (!restStr) return 60;
+        const clean = String(restStr).toLowerCase().trim();
+        if (clean.includes("min")) {
+          const m = parseFloat(clean) || 1;
+          return Math.round(m * 60);
+        }
+        const s = parseInt(clean.replace(/[^\d]/g, ""), 10);
+        return isNaN(s) || s <= 0 ? 60 : s;
+      }
+
+      function startRestTimer(restStr, exName) {
+        stopRestTimer();
+        timerSecondsLeft = parseRestToSeconds(restStr);
+        document.getElementById("timer-ex-label").textContent = "Recupero • " + exName;
+        document.getElementById("rest-timer-bar").classList.remove("hidden");
+        updateTimerDisplay();
+
+        timerInterval = setInterval(() => {
+          timerSecondsLeft -= 1;
+          if (timerSecondsLeft <= 0) {
+            stopRestTimer();
+            playTimerBeep();
+            showToast("⏰ Recupero terminato! Pronta per la prossima serie!");
+          } else {
+            updateTimerDisplay();
+          }
+        }, 1000);
+      }
+
+      function adjustTimer(delta) {
+        timerSecondsLeft = Math.max(5, timerSecondsLeft + delta);
+        updateTimerDisplay();
+      }
+
+      function stopRestTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        document.getElementById("rest-timer-bar").classList.add("hidden");
+      }
+
+      function updateTimerDisplay() {
+        const mins = Math.floor(timerSecondsLeft / 60);
+        const secs = timerSecondsLeft % 60;
+        document.getElementById("timer-display").textContent =
+          String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+      }
+
+      /* =====================================================================
+         GRAFICI SVG: PROGRESSIONE CARICHI & FREQUENZA
+         ===================================================================== */
+      function renderProgressView() {
+        const client = getActiveClient();
+        if (!client) return;
+
+        const prog = client.progress;
+        document.getElementById("kpi-sessions").textContent = String(prog.sessionsTotal || 0);
+
+        const wh = prog.weeklyHistory || [];
+        const avg = wh.length > 0
+          ? (wh.reduce((sum, w) => sum + w.count, 0) / wh.length).toFixed(1)
+          : "0.0";
+        document.getElementById("kpi-weekly-avg").textContent = avg;
+
+        let maxKg = 0;
+        Object.values(prog.loadHistory || {}).forEach(arr => {
+          arr.forEach(pt => { if (pt.kg > maxKg) maxKg = pt.kg; });
+        });
+        document.getElementById("kpi-max-load").textContent = maxKg > 0 ? maxKg + " kg" : "-- kg";
+
+        const selectEl = document.getElementById("chart-exercise-select");
+        const exNames = Object.keys(prog.loadHistory || {});
+        const prevVal = selectEl.value;
+        selectEl.innerHTML = exNames.length > 0
+          ? exNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")
+          : `<option value="">Nessun carico registrato</option>`;
+        if (prevVal && exNames.includes(prevVal)) selectEl.value = prevVal;
+
+        renderLoadChart();
+        renderFrequencyChart();
+        renderSessionLogs();
+      }
+
+      function renderLoadChart() {
+        const client = getActiveClient();
+        const container = document.getElementById("chart-load-container");
+        const exName = document.getElementById("chart-exercise-select").value;
+        const points = (client.progress.loadHistory && client.progress.loadHistory[exName]) || [];
+
+        if (points.length === 0) {
+          container.innerHTML = `<div style="padding:36px 12px;text-align:center;font-size:12px;color:#6E6570;font-weight:600;">Registra i kg usati nella tua scheda per visualizzare il grafico dei carichi.</div>`;
+          return;
+        }
+
+        const W = 520, H = 200;
+        const padL = 44, padR = 24, padT = 26, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const values = points.map(p => p.kg);
+        const minVal = Math.max(0, Math.min(...values) - 5);
+        const maxVal = Math.max(...values) + 5;
+        const span = Math.max(1, maxVal - minVal);
+
+        const coords = points.map((pt, idx) => {
+          const x = points.length === 1 ? padL + plotW / 2 : padL + (idx / (points.length - 1)) * plotW;
+          const y = padT + plotH - ((pt.kg - minVal) / span) * plotH;
+          return { x, y, kg: pt.kg, date: pt.date };
+        });
+
+        const polylinePts = coords.map(c => c.x.toFixed(1) + "," + c.y.toFixed(1)).join(" ");
+        const areaPath = coords.length > 1
+          ? "M " + coords[0].x.toFixed(1) + "," + (padT + plotH) + " " +
+            coords.map(c => "L " + c.x.toFixed(1) + "," + c.y.toFixed(1)).join(" ") +
+            " L " + coords[coords.length - 1].x.toFixed(1) + "," + (padT + plotH) + " Z"
+          : "";
+
+        const gridLines = [0, 0.5, 1].map(r => {
+          const y = padT + plotH - r * plotH;
+          const val = Math.round(minVal + r * span);
+          return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#F5C6DB" stroke-dasharray="4 4" />
+                  <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6E6570" font-size="10" font-weight="700">${val}kg</text>`;
+        }).join("");
+
+        const dots = coords.map(c =>
+          `<circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#EC4899" stroke="#FFFFFF" stroke-width="2.5" />
+           <text x="${c.x}" y="${c.y - 10}" text-anchor="middle" fill="#252A2E" font-size="11" font-weight="800">${c.kg}kg</text>
+           <text x="${c.x}" y="${H - 10}" text-anchor="middle" fill="#6E6570" font-size="10" font-weight="600">${escapeHtml(c.date)}</text>`
+        ).join("");
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;overflow:visible;display:block;">
+            <defs>
+              <linearGradient id="svgNeonArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EC4899" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#F472B6" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            ${gridLines}
+            ${areaPath ? `<path d="${areaPath}" fill="url(#svgNeonArea)" />` : ""}
+            ${coords.length > 1 ? `<polyline fill="none" stroke="#EC4899" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />` : ""}
+            ${dots}
+          </svg>`;
+      }
+
+      function renderFrequencyChart() {
+        const client = getActiveClient();
+        const container = document.getElementById("chart-freq-container");
+        const weeks = client.progress.weeklyHistory || [];
+
+        const W = 520, H = 190;
+        const padL = 34, padR = 20, padT = 24, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxCount = Math.max(5, ...weeks.map(w => w.count));
+
+        const slot = plotW / Math.max(1, weeks.length);
+        const barW = Math.min(44, slot * 0.56);
+        const targetY = padT + plotH - (3 / maxCount) * plotH;
+
+        const bars = weeks.map((w, idx) => {
+          const barH = (w.count / maxCount) * plotH;
+          const x = padL + idx * slot + (slot - barW) / 2;
+          const y = padT + plotH - barH;
+          const fill = idx === weeks.length - 1 ? "#EC4899" : "#F472B6";
+          return `<rect x="${x}" y="${y}" width="${barW}" height="${Math.max(4, barH)}" rx="8" fill="${fill}" />
+                  <text x="${x + barW / 2}" y="${y - 7}" text-anchor="middle" fill="#252A2E" font-size="11" font-weight="900">${w.count}</text>
+                  <text x="${x + barW / 2}" y="${H - 10}" text-anchor="middle" fill="#6E6570" font-size="10" font-weight="700">${escapeHtml(w.week)}</text>`;
+        }).join("");
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;overflow:visible;display:block;">
+            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#F5C6DB" stroke-width="1.5" />
+            <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#252A2E" stroke-dasharray="5 4" stroke-width="1.5" />
+            <text x="${W - padR}" y="${targetY - 5}" text-anchor="end" fill="#252A2E" font-size="9.5" font-weight="800">Target 3/sett</text>
+            ${bars}
+          </svg>`;
+      }
+
+      function renderSessionLogs() {
+        const client = getActiveClient();
+        const container = document.getElementById("session-log-list");
+        const logs = client.progress.sessionLogs || [];
+        if (logs.length === 0) {
+          container.innerHTML = `<p style="margin:0;font-size:12px;color:#6E6570;">Nessuna seduta ancora registrata nel diario.</p>`;
+          return;
+        }
+        container.innerHTML = logs.slice(0, 8).map(item =>
+          `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:#FFF8FB;border:1px solid #FCE4EC;font-size:12px;">
+             <span style="font-weight:800;color:#252A2E;">✓ ${escapeHtml(item.dayLabel)}</span>
+             <span class="pill-tag">${escapeHtml(item.date)}</span>
+           </div>`
+        ).join("");
+      }
+
+      function addManualLoadEntry() {
+        const client = getActiveClient();
+        const exInput = document.getElementById("manual-load-ex");
+        const kgInput = document.getElementById("manual-load-kg");
+        const exName = exInput.value.trim() || document.getElementById("chart-exercise-select").value;
+        const kgVal = parseFloat(kgInput.value);
+
+        if (!exName || isNaN(kgVal) || kgVal <= 0) {
+          showToast("Inserisci nome esercizio e carico in kg valido.", "error");
+          return;
+        }
+
+        if (!client.progress.loadHistory[exName]) client.progress.loadHistory[exName] = [];
+        const todayLabel = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "short" });
+        client.progress.loadHistory[exName].push({ date: todayLabel, kg: kgVal });
+
+        exInput.value = "";
+        kgInput.value = "";
+        saveState();
+        renderProgressView();
+        document.getElementById("chart-exercise-select").value = exName;
+        renderLoadChart();
+        showToast("Nuovo carico " + kgVal + " kg registrato per " + exName + "!");
+      }
+
+      function sendClientFeedbackWhatsApp() {
+        const client = getActiveClient();
+        const note = document.getElementById("client-message-notes").value.trim();
+        const text = note
+          ? "Ciao Francesca! Sono " + client.name + ": " + note
+          : "Ciao Francesca! Sono " + client.name + ", ti scrivo dalla mia app FG-BODY LAB.";
+        window.open("https://wa.me/" + COACH_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      }
+
+      /* =====================================================================
+         CONSOLE COACH: GESTIONE CLIENTI, PIN 6 CIFRE & BUILDER SCHEDE
+         ===================================================================== */
+      function generateSixDigitPin() {
+        let pin;
+        do {
+          pin = String(Math.floor(100000 + Math.random() * 900000));
+        } while (appState.clients.some(c => c.pin === pin) || pin === COACH_SECRET_PIN);
+        document.getElementById("new-client-pin").value = pin;
+      }
+
+      function createNewClientProfile() {
+        const nameEl = document.getElementById("new-client-name");
+        const pinEl = document.getElementById("new-client-pin");
+        const name = nameEl.value.trim();
+        let pin = pinEl.value.trim();
+
+        if (!name) {
+          showToast("Inserisci il nome della cliente!", "error");
+          return;
+        }
+        if (!pin) {
+          generateSixDigitPin();
+          pin = pinEl.value.trim();
+        }
+        if (pin === COACH_SECRET_PIN || appState.clients.some(c => c.pin === pin)) {
+          showToast("Questo PIN è già in uso, generane uno nuovo.", "error");
+          return;
+        }
+
+        appState.clients.push({
+          pin: pin,
+          name: name,
+          days: [
+            {
+              id: "day-" + Date.now(),
+              label: "Giorno A",
+              title: "Programma Personalizzato",
+              notes: "Riscaldamento 8-10 minuti",
+              exercises: [
+                {
+                  id: "ex-" + Date.now(),
+                  name: "Hip Thrust con Bilanciere",
+                  technique: "Normale",
+                  sets: "4",
+                  repMode: "Ripetizioni",
+                  reps: "10-12",
+                  weight: "40 kg • RPE 7.5",
+                  rest: "90s",
+                  note: "Contrazione massima 1 secondo in alto",
+                  linkedNext: false,
+                  completedSets: [false, false, false, false],
+                  loggedWeight: "40 kg"
+                }
+              ]
+            }
+          ],
+          progress: {
+            sessionsTotal: 0,
+            weeklyHistory: [
+              { week: "Sett 1", count: 0 },
+              { week: "Sett 2", count: 0 },
+              { week: "Sett 3", count: 0 },
+              { week: "Attuale", count: 0 }
+            ],
+            loadHistory: {},
+            sessionLogs: []
+          }
+        });
+
+        appState.coachSelectedClientPin = pin;
+        currentSession.clientPin = pin;
+        currentSession.activeDayIndex = 0;
+
+        nameEl.value = "";
+        pinEl.value = "";
+        saveState();
+        renderCoachPanel();
+        showToast("Cliente " + name + " creata con PIN " + pin + "!");
+      }
+
+      function renderCoachPanel() {
+        const selectEl = document.getElementById("coach-active-client-select");
+        selectEl.innerHTML = appState.clients.map(c =>
+          `<option value="${escapeHtml(c.pin)}">${escapeHtml(c.name)} — PIN: ${escapeHtml(c.pin)}</option>`
+        ).join("");
+        selectEl.value = appState.coachSelectedClientPin || appState.clients[0].pin;
+
+        const client = getActiveClient();
+        document.getElementById("coach-editing-client-label").textContent = client.name + " (PIN: " + client.pin + ")";
+
+        if (currentSession.activeDayIndex >= client.days.length) currentSession.activeDayIndex = 0;
+
+        document.getElementById("coach-days-tabs").innerHTML = client.days.map((d, idx) => {
+          const active = idx === currentSession.activeDayIndex;
+          return `<div style="display:inline-flex;align-items:center;border-radius:12px;border:1px solid ${active ? "#EC4899" : "#F5C6DB"};background:${active ? "linear-gradient(135deg,#EC4899 0%,#DB2777 100%)" : "#FFF8FB"};color:${active ? "#FFFFFF" : "#252A2E"};">
+                    <button type="button" data-action="coach-select-day" data-idx="${idx}" class="btn" style="padding:8px 12px;background:none;color:inherit;font-size:12px;white-space:nowrap;">${escapeHtml(d.label)}</button>
+                    ${client.days.length > 1 ? `<button type="button" data-action="coach-remove-day" data-idx="${idx}" class="btn" style="padding:0 8px 0 0;background:none;color:inherit;font-size:11px;">✕</button>` : ""}
+                  </div>`;
+        }).join("");
+
+        const day = client.days[currentSession.activeDayIndex];
+        document.getElementById("coach-day-label").value = day.label;
+        document.getElementById("coach-day-title").value = day.title;
+        document.getElementById("coach-day-notes").value = day.notes || "";
+
+        document.getElementById("coach-exercises-editor").innerHTML = day.exercises.map((ex, idx) => {
+          const techOptions = TECHNIQUES.map(t =>
+            `<option value="${escapeHtml(t.value)}" ${ex.technique === t.value ? "selected" : ""}>${escapeHtml(t.label)}</option>`
+          ).join("");
+
+          const quickRests = ["30s", "45s", "60s", "90s", "120s", "180s"].map(r => {
+            const active = ex.rest === r;
+            return `<button type="button" data-action="coach-quick-rest" data-ex="${idx}" data-val="${r}"
+                            class="btn ${active ? "btn-primary" : "btn-pastel"}"
+                            style="padding:3px 7px;border-radius:8px;font-size:10px;${!active ? "background:#FFFDFD;color:#252A2E;" : ""}">${r}</button>`;
+          }).join("");
+
+          return `
+            <div style="background:#FFF8FB;border:1px solid #F5C6DB;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="neon-gradient" style="width:28px;height:28px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;">${idx + 1}</span>
+                <input type="text" list="exercise-suggestions" value="${escapeHtml(ex.name)}"
+                       data-action="coach-field" data-ex="${idx}" data-field="name"
+                       class="input-field" style="flex:1;background:#FFFDFD;padding:9px 12px;font-size:13px;font-weight:800;" placeholder="Nome esercizio" />
+                <div style="display:flex;gap:4px;flex-shrink:0;">
+                  <button type="button" data-action="coach-move-ex" data-ex="${idx}" data-dir="-1" class="btn" style="padding:7px 9px;border-radius:10px;background:#FFFDFD;border:1px solid #F5C6DB;font-size:12px;">↑</button>
+                  <button type="button" data-action="coach-move-ex" data-ex="${idx}" data-dir="1" class="btn" style="padding:7px 9px;border-radius:10px;background:#FFFDFD;border:1px solid #F5C6DB;font-size:12px;">↓</button>
+                  <button type="button" data-action="coach-dup-ex" data-ex="${idx}" class="btn" style="padding:7px 9px;border-radius:10px;background:#FFFDFD;border:1px solid #F5C6DB;font-size:12px;">❐</button>
+                  <button type="button" data-action="coach-del-ex" data-ex="${idx}" class="btn" style="padding:7px 9px;border-radius:10px;background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.35);color:#DB2777;font-size:12px;">✕</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" style="font-size:11px;">Tecnica di Allenamento</label>
+                <select data-action="coach-field" data-ex="${idx}" data-field="technique"
+                        class="input-field" style="background:#FFFDFD;padding:9px 12px;font-size:12px;font-weight:800;">
+                  ${techOptions}
+                </select>
+              </div>
+
+              <div class="ex-params-grid">
+                <div>
+                  <label class="field-label" style="font-size:11px;">Serie</label>
+                  <input type="text" value="${escapeHtml(ex.sets)}" data-action="coach-field" data-ex="${idx}" data-field="sets"
+                         class="input-field" style="background:#FFFDFD;padding:9px;font-size:13px;font-weight:900;text-align:center;" />
+                </div>
+                <div>
+                  <select data-action="coach-field" data-ex="${idx}" data-field="repMode"
+                          style="border:none;background:none;color:#DB2777;font-size:11px;font-weight:800;margin-bottom:5px;cursor:pointer;">
+                    <option value="Ripetizioni" ${ex.repMode !== "Giri / Tempo" ? "selected" : ""}>Ripetizioni ▾</option>
+                    <option value="Giri / Tempo" ${ex.repMode === "Giri / Tempo" ? "selected" : ""}>Giri / Tempo ▾</option>
+                  </select>
+                  <input type="text" value="${escapeHtml(ex.reps)}" data-action="coach-field" data-ex="${idx}" data-field="reps"
+                         class="input-field" style="background:#FFFDFD;padding:9px;font-size:13px;font-weight:900;color:#DB2777;text-align:center;" />
+                </div>
+                <div>
+                  <label class="field-label" style="font-size:11px;">Carichi / RPE</label>
+                  <input type="text" value="${escapeHtml(ex.weight)}" data-action="coach-field" data-ex="${idx}" data-field="weight"
+                         class="input-field" style="background:#FFFDFD;padding:9px;font-size:12px;font-weight:900;text-align:center;" />
+                </div>
+                <div>
+                  <label class="field-label" style="font-size:11px;">Recupero</label>
+                  <input type="text" value="${escapeHtml(ex.rest)}" data-action="coach-field" data-ex="${idx}" data-field="rest"
+                         class="input-field" style="background:#FFFDFD;padding:9px;font-size:13px;font-weight:900;text-align:center;" />
+                  <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:6px;">${quickRests}</div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:4px;">
+                <input type="text" value="${escapeHtml(ex.note || "")}" data-action="coach-field" data-ex="${idx}" data-field="note"
+                       class="input-field" style="flex:1;min-width:180px;background:#FFFDFD;padding:8px 12px;font-size:12px;" placeholder="Note tecniche (es. Fermo 2s in alto...)" />
+                <label class="btn-pastel" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer;">
+                  <input type="checkbox" ${ex.linkedNext ? "checked" : ""} data-action="coach-field" data-ex="${idx}" data-field="linkedNext" />
+                  <span>🔗 Collega al successivo</span>
+                </label>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function updateCoachExerciseField(exIdx, field, value) {
+        const client = getActiveClient();
+        const day = client.days[currentSession.activeDayIndex];
+        const ex = day.exercises[exIdx];
+        if (!ex) return;
+        ex[field] = value;
+
+        if (field === "sets") {
+          const n = Math.max(1, parseInt(value, 10) || 1);
+          ex.completedSets = Array(n).fill(false);
+        }
+
+        saveState();
+        if (field === "technique" || field === "repMode" || field === "rest" || field === "linkedNext") {
+          renderCoachPanel();
+        }
+      }
+
+      /* =====================================================================
+         SINCRONIZZAZIONE CODICE SCHEDA & WHATSAPP
+         ===================================================================== */
+      function encodeClientPayload(client) {
+        const payload = { v: 11, pin: client.pin, name: client.name, days: client.days };
+        return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      }
+
+      function decodeAndLoadPayload(raw) {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(String(raw || "").trim()))));
+        if (!decoded || !decoded.pin || !Array.isArray(decoded.days)) {
+          throw new Error("Codice non valido");
+        }
+        const existing = appState.clients.find(c => c.pin === decoded.pin);
+        if (existing) {
+          existing.name = decoded.name || existing.name;
+          existing.days = decoded.days;
+        } else {
+          appState.clients.push({
+            pin: decoded.pin,
+            name: decoded.name || "Cliente",
+            days: decoded.days,
+            progress: {
+              sessionsTotal: 0,
+              weeklyHistory: [
+                { week: "Sett 1", count: 0 },
+                { week: "Sett 2", count: 0 },
+                { week: "Sett 3", count: 0 },
+                { week: "Attuale", count: 0 }
+              ],
+              loadHistory: {},
+              sessionLogs: []
+            }
+          });
+        }
+        saveState();
+        return decoded;
+      }
+
+      function copyToClipboardSafe(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      function openCodeModal(forExportClient) {
+        const modal = document.getElementById("code-modal");
+        const ta = document.getElementById("code-modal-textarea");
+        if (forExportClient) {
+          const client = getActiveClient();
+          document.getElementById("code-modal-title").textContent = "Codice per " + client.name + " (PIN: " + client.pin + ")";
+          document.getElementById("code-modal-desc").textContent =
+            "Copia questo codice e invialo a " + client.name + " su WhatsApp insieme al suo PIN (" + client.pin + ").";
+          ta.value = encodeClientPayload(client);
+        } else {
+          document.getElementById("code-modal-title").textContent = "Carica o Esporta Codice Scheda";
+          document.getElementById("code-modal-desc").textContent =
+            "Incolla qui il Codice Scheda ricevuto dal Coach e tocca 'Carica Scheda'.";
+          ta.value = currentSession.role ? encodeClientPayload(getActiveClient()) : "";
+        }
+        modal.classList.remove("hidden");
+      }
+
+      function shareWorkoutToWhatsApp() {
+        const client = getActiveClient();
+        const code = encodeClientPayload(client);
+        const lines = client.days.map(d => {
+          const exs = d.exercises.map((e, i) =>
+            (i + 1) + ". " + e.name + (e.technique !== "Normale" ? " [" + e.technique + "]" : "") + ": " + e.sets + "x" + e.reps + " (" + e.weight + ", rec " + e.rest + ")"
+          ).join("\n");
+          return "*" + d.label + " - " + d.title + "*\n" + exs;
+        }).join("\n\n");
+
+        const msg =
+          "Ciao " + client.name + "! 💗 Ecco il tuo nuovo programma *FG-BODY LAB*:\n\n" +
+          lines + "\n\n" +
+          "🔑 *Nome:* " + client.name + "\n" +
+          "🔑 *PIN Cliente:* " + client.pin + "\n" +
+          "📲 Apri l'app, tocca \"Hai ricevuto un Codice Scheda dal Coach?\" e incolla questo codice:\n" + code;
+
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+      }
+
+      /* =====================================================================
+         REGISTRAZIONE EVENT LISTENER
+         ===================================================================== */
+      function bindEvents() {
+        document.getElementById("tab-btn-client").addEventListener("click", () => setLoginMode("client"));
+        document.getElementById("tab-btn-coach").addEventListener("click", () => setLoginMode("coach"));
+
+        document.getElementById("client-login-form").addEventListener("submit", e => {
+          e.preventDefault();
+          enterAsClient(
+            document.getElementById("client-pin-input").value,
+            document.getElementById("client-name-input").value
+          );
+        });
+
+        document.getElementById("btn-demo-client").addEventListener("click", () => {
+          document.getElementById("client-name-input").value = "Giulia";
+          document.getElementById("client-pin-input").value = "123456";
+          enterAsClient("123456", "Giulia");
+        });
+
+        document.getElementById("coach-login-form").addEventListener("submit", e => {
+          e.preventDefault();
+          enterAsCoach(document.getElementById("coach-pin-input").value);
+        });
+
+        document.getElementById("btn-toggle-sync-box").addEventListener("click", () => {
+          document.getElementById("login-sync-box").classList.toggle("hidden");
+        });
+
+        document.getElementById("btn-import-login-code").addEventListener("click", () => {
+          const raw = document.getElementById("login-sync-textarea").value.trim();
+          if (!raw) {
+            showToast("Incolla prima il Codice Scheda ricevuto dal Coach.", "error");
+            return;
+          }
+          try {
+            const decoded = decodeAndLoadPayload(raw);
+            document.getElementById("client-name-input").value = decoded.name || "";
+            document.getElementById("client-pin-input").value = decoded.pin;
+            enterAsClient(decoded.pin, decoded.name);
+            showToast("💗 Scheda di " + decoded.name + " caricata con successo!");
+          } catch (err) {
+            showToast("Codice Scheda non valido o incompleto.", "error");
+          }
+        });
+
+        document.getElementById("btn-header-code").addEventListener("click", () => openCodeModal(false));
+        document.getElementById("btn-header-logout").addEventListener("click", logout);
+
+        document.getElementById("bnav-workout").addEventListener("click", () => switchAppView("client-workout"));
+        document.getElementById("bnav-progress").addEventListener("click", () => switchAppView("client-progress"));
+        document.getElementById("bnav-contact").addEventListener("click", () => switchAppView("client-contact"));
+        document.getElementById("bnav-coach").addEventListener("click", () => switchAppView("coach-panel"));
+
+        document.getElementById("btn-timer-plus").addEventListener("click", () => adjustTimer(15));
+        document.getElementById("btn-timer-stop").addEventListener("click", stopRestTimer);
+
+        document.getElementById("client-days-tabs").addEventListener("click", e => {
+          const btn = e.target.closest("[data-action='select-day']");
+          if (!btn) return;
+          currentSession.activeDayIndex = parseInt(btn.getAttribute("data-idx"), 10) || 0;
+          renderClientWorkoutView();
+        });
+
+        document.getElementById("client-exercises-list").addEventListener("click", e => {
+          const setBtn = e.target.closest("[data-action='toggle-set']");
+          if (setBtn) {
+            toggleExerciseSet(
+              parseInt(setBtn.getAttribute("data-ex"), 10),
+              parseInt(setBtn.getAttribute("data-set"), 10)
+            );
+            return;
+          }
+          const timerBtn = e.target.closest("[data-action='start-timer']");
+          if (timerBtn) {
+            startRestTimer(timerBtn.getAttribute("data-rest"), timerBtn.getAttribute("data-name"));
+          }
+        });
+
+        document.getElementById("client-exercises-list").addEventListener("change", e => {
+          const input = e.target.closest("[data-action='log-weight']");
+          if (!input) return;
+          logExerciseActualWeight(parseInt(input.getAttribute("data-ex"), 10), input.value);
+        });
+
+        document.getElementById("btn-complete-workout").addEventListener("click", completeClientWorkout);
+        document.getElementById("chart-exercise-select").addEventListener("change", renderLoadChart);
+        document.getElementById("btn-add-manual-load").addEventListener("click", addManualLoadEntry);
+        document.getElementById("btn-send-client-wa").addEventListener("click", sendClientFeedbackWhatsApp);
+
+        document.getElementById("btn-gen-pin").addEventListener("click", generateSixDigitPin);
+        document.getElementById("btn-create-client").addEventListener("click", createNewClientProfile);
+
+        document.getElementById("coach-active-client-select").addEventListener("change", e => {
+          appState.coachSelectedClientPin = e.target.value;
+          currentSession.clientPin = e.target.value;
+          currentSession.activeDayIndex = 0;
+          saveState();
+          renderCoachPanel();
+        });
+
+        document.getElementById("btn-copy-pin-info").addEventListener("click", () => {
+          const client = getActiveClient();
+          const code = encodeClientPayload(client);
+          const text = "Ciao " + client.name + "! 💗 Ecco il tuo accesso personale FG-BODY LAB:\n• Nome: " + client.name + "\n• PIN Cliente: " + client.pin + "\n• Codice Scheda:\n" + code;
+          copyToClipboardSafe(text);
+          showToast("PIN (" + client.pin + ") e Codice Scheda copiati!");
+        });
+
+        document.getElementById("btn-delete-client").addEventListener("click", () => {
+          if (appState.clients.length <= 1) {
+            showToast("Deve rimanere almeno un profilo cliente.", "error");
+            return;
+          }
+          const client = getActiveClient();
+          appState.clients = appState.clients.filter(c => c.pin !== client.pin);
+          appState.coachSelectedClientPin = appState.clients[0].pin;
+          currentSession.clientPin = appState.clients[0].pin;
+          currentSession.activeDayIndex = 0;
+          saveState();
+          renderCoachPanel();
+          showToast("Profilo " + client.name + " eliminato.");
+        });
+
+        document.getElementById("btn-preview-client").addEventListener("click", () => {
+          switchAppView("client-workout");
+          showToast("Anteprima esattamente come la vede la cliente!");
+        });
+
+        document.getElementById("btn-add-day").addEventListener("click", () => {
+          const client = getActiveClient();
+          const letters = ["A", "B", "C", "D", "E", "F"];
+          const nextLetter = letters[client.days.length] || String(client.days.length + 1);
+          client.days.push({
+            id: "day-" + Date.now(),
+            label: "Giorno " + nextLetter,
+            title: "Nuova Seduta",
+            notes: "",
+            exercises: [
+              {
+                id: "ex-" + Date.now(),
+                name: "Squat / Esercizio Principale",
+                technique: "Normale",
+                sets: "4",
+                repMode: "Ripetizioni",
+                reps: "10",
+                weight: "30 kg • RPE 7.5",
+                rest: "90s",
+                note: "",
+                linkedNext: false,
+                completedSets: [false, false, false, false],
+                loggedWeight: "30 kg"
+              }
+            ]
+          });
+          currentSession.activeDayIndex = client.days.length - 1;
+          saveState();
+          renderCoachPanel();
+          showToast("Giorno " + nextLetter + " aggiunto!");
+        });
+
+        document.getElementById("btn-share-wa").addEventListener("click", shareWorkoutToWhatsApp);
+        document.getElementById("btn-export-client-code").addEventListener("click", () => openCodeModal(true));
+
+        document.getElementById("coach-days-tabs").addEventListener("click", e => {
+          const selBtn = e.target.closest("[data-action='coach-select-day']");
+          if (selBtn) {
+            currentSession.activeDayIndex = parseInt(selBtn.getAttribute("data-idx"), 10) || 0;
+            renderCoachPanel();
+            return;
+          }
+          const remBtn = e.target.closest("[data-action='coach-remove-day']");
+          if (remBtn) {
+            const idx = parseInt(remBtn.getAttribute("data-idx"), 10);
+            const client = getActiveClient();
+            if (client.days.length <= 1) return;
+            client.days.splice(idx, 1);
+            currentSession.activeDayIndex = 0;
+            saveState();
+            renderCoachPanel();
+          }
+        });
+
+        ["coach-day-label", "coach-day-title", "coach-day-notes"].forEach(id => {
+          document.getElementById(id).addEventListener("input", () => {
+            const client = getActiveClient();
+            const day = client.days[currentSession.activeDayIndex];
+            day.label = document.getElementById("coach-day-label").value || "Giorno";
+            day.title = document.getElementById("coach-day-title").value || "";
+            day.notes = document.getElementById("coach-day-notes").value || "";
+            saveState();
+          });
+        });
+
+        const coachEditor = document.getElementById("coach-exercises-editor");
+        coachEditor.addEventListener("input", e => {
+          const el = e.target.closest("[data-action='coach-field']");
+          if (!el || el.tagName === "SELECT" || el.type === "checkbox") return;
+          updateCoachExerciseField(
+            parseInt(el.getAttribute("data-ex"), 10),
+            el.getAttribute("data-field"),
+            el.value
+          );
+        });
+
+        coachEditor.addEventListener("change", e => {
+          const el = e.target.closest("[data-action='coach-field']");
+          if (!el) return;
+          updateCoachExerciseField(
+            parseInt(el.getAttribute("data-ex"), 10),
+            el.getAttribute("data-field"),
+            el.type === "checkbox" ? el.checked : el.value
+          );
+        });
+
+        coachEditor.addEventListener("click", e => {
+          const restBtn = e.target.closest("[data-action='coach-quick-rest']");
+          if (restBtn) {
+            updateCoachExerciseField(
+              parseInt(restBtn.getAttribute("data-ex"), 10),
+              "rest",
+              restBtn.getAttribute("data-val")
+            );
+            return;
+          }
+
+          const moveBtn = e.target.closest("[data-action='coach-move-ex']");
+          if (moveBtn) {
+            const idx = parseInt(moveBtn.getAttribute("data-ex"), 10);
+            const dir = parseInt(moveBtn.getAttribute("data-dir"), 10);
+            const client = getActiveClient();
+            const day = client.days[currentSession.activeDayIndex];
+            const target = idx + dir;
+            if (target >= 0 && target < day.exercises.length) {
+              const tmp = day.exercises[idx];
+              day.exercises[idx] = day.exercises[target];
+              day.exercises[target] = tmp;
+              saveState();
+              renderCoachPanel();
+            }
+            return;
+          }
+
+          const dupBtn = e.target.closest("[data-action='coach-dup-ex']");
+          if (dupBtn) {
+            const idx = parseInt(dupBtn.getAttribute("data-ex"), 10);
+            const client = getActiveClient();
+            const day = client.days[currentSession.activeDayIndex];
+            const copy = JSON.parse(JSON.stringify(day.exercises[idx]));
+            copy.id = "ex-" + Date.now();
+            copy.completedSets = copy.completedSets.map(() => false);
+            day.exercises.splice(idx + 1, 0, copy);
+            saveState();
+            renderCoachPanel();
+            showToast("Esercizio duplicato!");
+            return;
+          }
+
+          const delBtn = e.target.closest("[data-action='coach-del-ex']");
+          if (delBtn) {
+            const idx = parseInt(delBtn.getAttribute("data-ex"), 10);
+            const client = getActiveClient();
+            const day = client.days[currentSession.activeDayIndex];
+            day.exercises.splice(idx, 1);
+            saveState();
+            renderCoachPanel();
+            showToast("Esercizio rimosso.");
+          }
+        });
+
+        document.getElementById("btn-add-exercise").addEventListener("click", () => {
+          const client = getActiveClient();
+          const day = client.days[currentSession.activeDayIndex];
+          day.exercises.push({
+            id: "ex-" + Date.now(),
+            name: "Nuovo Esercizio",
+            technique: "Normale",
+            sets: "3",
+            repMode: "Ripetizioni",
+            reps: "12",
+            weight: "20 kg • RPE 7.5",
+            rest: "60s",
+            note: "",
+            linkedNext: false,
+            completedSets: [false, false, false],
+            loggedWeight: "20 kg"
+          });
+          saveState();
+          renderCoachPanel();
+          showToast("Esercizio aggiunto!");
+        });
+
+        document.getElementById("btn-close-code-modal").addEventListener("click", () => {
+          document.getElementById("code-modal").classList.add("hidden");
+        });
+
+        document.getElementById("btn-copy-modal-code").addEventListener("click", () => {
+          const val = document.getElementById("code-modal-textarea").value.trim();
+          if (!val) return;
+          copyToClipboardSafe(val);
+          showToast("Codice copiato negli appunti!");
+        });
+
+        document.getElementById("btn-import-modal-code").addEventListener("click", () => {
+          const raw = document.getElementById("code-modal-textarea").value.trim();
+          if (!raw) {
+            showToast("Incolla prima un codice valido.", "error");
+            return;
+          }
+          try {
+            const decoded = decodeAndLoadPayload(raw);
+            document.getElementById("code-modal").classList.add("hidden");
+            if (!currentSession.role) {
+              enterAsClient(decoded.pin, decoded.name);
+            } else {
+              renderAllViews();
+            }
+            showToast("Scheda di " + decoded.name + " (PIN: " + decoded.pin + ") caricata!");
+          } catch (err) {
+            showToast("Codice scheda non valido o incompleto.", "error");
+          }
+        });
+      }
+
+      loadState();
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindEvents);
+      } else {
+        bindEvents();
+      }
+    })();
   </script>
 </body>
 </html>
