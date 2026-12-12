@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FG-BODY LAB | Area Riservata</title>
+  <title>FG-BODY LAB | @francescagagliardi_fitness</title>
   <style>
     :root {
-      --bg-gradient-1: #FFF6F9;
-      --bg-gradient-2: #FFF0F5;
-      --bg-gradient-3: #FCE4EC;
-      --surface: #FFFDFD;
-      --surface-alt: #FFFFFF;
-      --pink-pastel: #F9A8D4;
-      --pink-soft: #FBCFE8;
+      --bg-pink-1: #FFF7FA;
+      --bg-pink-2: #FDEBF2;
+      --bg-pink-3: #F9DCE8;
+      --card-bg: #FFFDFD;
+      --input-bg: #FFFFFF;
       --pink-neon: #EC4899;
+      --pink-hot: #DB2777;
       --pink-mid: #F472B6;
-      --text-main: #252A2E;
-      --text-muted: #646D75;
-      --border-soft: rgba(244, 114, 182, 0.24);
-      --shadow-soft: 0 12px 32px rgba(236, 72, 153, 0.10);
-      --shadow-neon: 0 0 28px rgba(244, 114, 182, 0.32), 0 8px 24px rgba(236, 72, 153, 0.14);
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
+      --pink-soft: #FBCFE8;
+      --text-dark: #252A2E;
+      --text-muted: #687078;
+      --border-pink: rgba(236, 72, 153, 0.22);
+      --shadow-card: 0 14px 36px rgba(219, 39, 119, 0.08);
+      --shadow-medallion: 0 0 34px rgba(244, 114, 182, 0.42), 0 10px 26px rgba(236, 72, 153, 0.16);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 14px;
     }
 
     * {
@@ -34,47 +34,50 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(155deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 52%, var(--bg-gradient-3) 100%);
-      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-pink-1) 0%, var(--bg-pink-2) 55%, var(--bg-pink-3) 100%);
+      color: var(--text-dark);
       min-height: 100vh;
       line-height: 1.45;
       overflow-x: hidden;
     }
 
-    .app-shell {
-      max-width: 480px;
+    .container {
+      max-width: 460px;
       margin: 0 auto;
-      min-height: 100vh;
-      padding: 20px 16px 40px;
-      display: flex;
-      flex-direction: column;
+      padding: 22px 16px 44px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Medaglione Logo Libero (nessun contenitore rettangolare) */
-    .logo-free-wrap {
+    .outer-sheet {
+      background: rgba(255, 253, 253, 0.88);
+      border: 1.5px solid rgba(244, 114, 182, 0.25);
+      border-radius: var(--radius-xl);
+      padding: 26px 18px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .logo-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 18px auto 22px;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0;
+      margin: 4px auto 14px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       user-select: none;
     }
 
-    .logo-medallion {
-      width: 148px;
-      height: 148px;
+    .medallion {
+      width: 176px;
+      height: 176px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFF7FB 68%, #FDE8F2 100%);
-      box-shadow: var(--shadow-neon), inset 0 2px 10px rgba(255, 255, 255, 0.95);
-      border: 2px solid rgba(249, 168, 212, 0.55);
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FFF9FC 66%, #FCE7F3 100%);
+      box-shadow: var(--shadow-medallion), inset 0 2px 12px rgba(255, 255, 255, 0.95);
+      border: 2px solid rgba(251, 207, 232, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -82,62 +85,47 @@
       transition: transform 0.16s ease;
     }
 
-    .logo-medallion:active {
-      transform: scale(0.96);
+    .medallion:active {
+      transform: scale(0.97);
     }
 
-    .logo-medallion-sm {
-      width: 58px;
-      height: 58px;
+    .medallion-mini {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFF7FB 70%, #FDE8F2 100%);
-      box-shadow: 0 0 16px rgba(244, 114, 182, 0.28);
-      border: 1.5px solid rgba(249, 168, 212, 0.55);
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FFF9FC 68%, #FCE7F3 100%);
+      box-shadow: 0 0 18px rgba(244, 114, 182, 0.32);
+      border: 1.5px solid rgba(251, 207, 232, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    /* Cards & Surfaces */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 22px 20px;
-      box-shadow: var(--shadow-soft);
-      margin-bottom: 16px;
-    }
-
-    .card-title {
-      font-size: 1.05rem;
+    .ig-handle {
+      text-align: center;
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      color: #D81B7A;
+      margin: 4px 0 18px;
+      letter-spacing: -0.01em;
     }
 
-    .card-subtitle {
-      font-size: 0.86rem;
-      color: var(--text-muted);
+    .field-group {
       margin-bottom: 16px;
     }
 
-    /* Inputs & Buttons */
-    .input-group {
-      margin-bottom: 14px;
+    .field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 7px;
     }
 
-    label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
+    .field-label span.opt {
+      font-weight: 500;
       color: var(--text-muted);
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
     }
 
     input[type="text"],
@@ -146,12 +134,12 @@
     select,
     textarea {
       width: 100%;
-      background: var(--surface-alt);
-      border: 1.5px solid rgba(244, 114, 182, 0.32);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      color: var(--text-main);
+      background: var(--input-bg);
+      border: 1.5px solid rgba(225, 195, 208, 0.75);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.96rem;
+      color: var(--text-dark);
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
       font-family: inherit;
@@ -164,50 +152,51 @@
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.14);
     }
 
-    .pin-input {
+    .pin-box {
       text-align: center;
-      font-size: 1.45rem !important;
-      font-weight: 700;
       letter-spacing: 0.35em;
-      padding: 14px !important;
+      font-weight: 700;
+      font-size: 1.15rem !important;
     }
 
-    .btn {
+    .btn-cta {
       width: 100%;
       border: none;
-      border-radius: var(--radius-sm);
-      padding: 13px 18px;
-      font-size: 0.95rem;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.98rem;
       font-weight: 700;
+      color: #FFFFFF;
+      background: linear-gradient(90deg, #F467A6 0%, #EC3B8E 55%, #DF267E 100%);
+      box-shadow: 0 8px 20px rgba(236, 59, 142, 0.28);
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
       font-family: inherit;
     }
 
-    .btn:active {
+    .btn-cta:active {
       transform: scale(0.98);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--pink-mid) 0%, var(--pink-neon) 100%);
-      color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.28);
-    }
-
-    .btn-soft {
-      background: #FDF2F8;
-      color: var(--pink-neon);
-      border: 1px solid rgba(236, 72, 153, 0.25);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text-main);
-      border: 1.5px solid rgba(37, 42, 46, 0.16);
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid rgba(236, 72, 153, 0.28);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--pink-hot);
+      background: #FFF5F9;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
     }
 
     .btn-sm {
@@ -220,187 +209,166 @@
     .btn-danger {
       background: #FFF1F2;
       color: #E11D48;
-      border: 1px solid rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(225, 29, 72, 0.25);
     }
 
-    .error-msg {
+    .code-link-row {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .code-link-btn {
+      background: none;
+      border: none;
+      color: #C82373;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .packet-box {
+      margin-top: 14px;
+      background: #FFF7FA;
+      border: 1px solid rgba(236, 72, 153, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .promo-card {
+      margin-top: 18px;
+      background: #FFFDFD;
+      border: 1.5px solid rgba(244, 114, 182, 0.28);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .heart-squircle {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #F472B6 0%, #EC4899 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.24);
+    }
+
+    .promo-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.32;
+      margin-bottom: 12px;
+    }
+
+    .wa-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #F467A6 0%, #E62E85 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      padding: 11px 18px;
+      border-radius: 13px;
+      box-shadow: 0 6px 16px rgba(230, 46, 133, 0.25);
+      text-align: left;
+    }
+
+    .msg-error {
       color: #E11D48;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-align: center;
       margin-top: 10px;
       min-height: 18px;
     }
 
-    /* Header Bar */
-    .topbar {
+    .msg-ok {
+      color: #C82373;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .panel-card {
+      background: #FFFDFD;
+      border: 1.5px solid rgba(244, 114, 182, 0.25);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
-      padding: 4px 2px;
+      margin-bottom: 16px;
     }
 
-    .topbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .topbar-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--text-main);
-    }
-
-    .topbar-sub {
-      font-size: 0.75rem;
-      color: var(--pink-neon);
-      font-weight: 600;
-    }
-
-    /* Tabs */
-    .tabs {
+    .tabs-bar {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
       padding: 5px;
       border-radius: 14px;
-      border: 1px solid var(--border-soft);
+      border: 1px solid rgba(244, 114, 182, 0.25);
+      margin-bottom: 16px;
     }
 
-    .tab-btn {
+    .tab-item {
       flex: 1;
       border: none;
       background: transparent;
-      padding: 9px 10px;
+      padding: 9px 8px;
       border-radius: 10px;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.2s;
+      font-family: inherit;
     }
 
-    .tab-btn.active {
-      background: var(--surface-alt);
-      color: var(--pink-neon);
+    .tab-item.active {
+      background: #FFFFFF;
+      color: var(--pink-hot);
       box-shadow: 0 3px 10px rgba(236, 72, 153, 0.12);
     }
 
-    /* Pills & Badges */
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: #FCE7F3;
-      color: var(--pink-neon);
-    }
-
-    /* Workout Exercise Item */
-    .ex-item {
-      background: #FFF9FB;
-      border: 1px solid rgba(244, 114, 182, 0.24);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .ex-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .ex-name {
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--text-main);
-    }
-
-    .ex-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .ex-chip {
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: #FFFFFF;
-      border: 1px solid rgba(244, 114, 182, 0.28);
-      padding: 3px 9px;
-      border-radius: 8px;
-      color: var(--text-main);
-    }
-
-    .ex-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      font-style: italic;
-    }
-
-    .sets-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .set-check {
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(244, 114, 182, 0.35);
-      background: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .set-check.done {
-      background: linear-gradient(135deg, var(--pink-mid), var(--pink-neon));
-      color: #FFFFFF;
-      border-color: var(--pink-neon);
-    }
-
-    /* Timer Box */
-    .timer-box {
-      background: linear-gradient(135deg, #FFF5F9 0%, #FCE7F3 100%);
-      border: 1.5px solid rgba(236, 72, 153, 0.28);
+    .timer-strip {
+      background: #FFF5F9;
+      border: 1px solid rgba(236, 72, 153, 0.25);
       border-radius: var(--radius-md);
       padding: 14px;
       text-align: center;
       margin-bottom: 16px;
     }
 
-    .timer-display {
-      font-size: 2rem;
+    .timer-num {
+      font-size: 1.9rem;
       font-weight: 800;
-      color: var(--pink-neon);
+      color: var(--pink-hot);
       font-variant-numeric: tabular-nums;
       margin: 4px 0 10px;
     }
 
-    .timer-controls {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Client Row in Coach */
-    .client-row {
+    .ex-box {
       background: #FFF9FB;
       border: 1px solid rgba(244, 114, 182, 0.24);
       border-radius: var(--radius-md);
@@ -408,68 +376,39 @@
       margin-bottom: 12px;
     }
 
-    .client-row-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .client-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    /* WhatsApp Banner */
-    .wa-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: linear-gradient(135deg, #FFFDFD 0%, #FCE7F3 100%);
-      border: 1.5px solid rgba(236, 72, 153, 0.28);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      text-decoration: none;
-      color: var(--text-main);
-      box-shadow: var(--shadow-soft);
-      margin-top: 8px;
-    }
-
-    .wa-badge {
-      background: #25D366;
-      color: #FFFFFF;
+    .set-pill {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(244, 114, 182, 0.35);
+      background: #FFFFFF;
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 0.78rem;
-      padding: 8px 12px;
-      border-radius: 12px;
-      white-space: nowrap;
+      color: var(--text-dark);
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    /* Modal Coach */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(37, 42, 46, 0.42);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
+    .set-pill.done {
+      background: linear-gradient(90deg, #F467A6 0%, #E62E85 100%);
+      color: #FFFFFF;
+      border-color: #E62E85;
     }
 
-    .modal-card {
-      width: 100%;
-      max-width: 360px;
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 24px 20px;
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 20px 44px rgba(37, 42, 46, 0.18);
+    .client-item {
+      background: #FFF9FB;
+      border: 1px solid rgba(244, 114, 182, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .badge-pink {
+      background: #FCE7F3;
+      color: var(--pink-hot);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .grid-2 {
@@ -484,725 +423,676 @@
       gap: 8px;
     }
 
-    .svg-chart-wrap {
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(37, 42, 46, 0.42);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-box {
       width: 100%;
-      overflow: hidden;
-      background: #FFF9FB;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(244, 114, 182, 0.2);
-      padding: 10px;
+      max-width: 350px;
+      background: #FFFDFD;
+      border-radius: var(--radius-xl);
+      padding: 22px 18px;
+      border: 1.5px solid rgba(244, 114, 182, 0.3);
+      box-shadow: 0 20px 44px rgba(37, 42, 46, 0.18);
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="container">
 
-    <!-- ==================== LOGIN VIEW ==================== -->
-    <section id="view-login">
-      <div class="logo-free-wrap">
-        <div class="logo-medallion" id="login-logo-trigger" title="FG-BODY LAB">
-          <!-- Fixed Vector Logo: Pearl-pink chunky FG without dark strokes + G curve aligned to heartbeat V + BODY LAB -->
-          <svg viewBox="0 0 220 220" width="134" height="134" xmlns="http://www.w3.org/2000/svg" aria-label="FG-BODY LAB">
-            <defs>
-              <linearGradient id="fgPearlGrad1" x1="15%" y1="10%" x2="85%" y2="90%">
-                <stop offset="0%" stop-color="#FFF5FA" />
-                <stop offset="45%" stop-color="#FBCFE8" />
-                <stop offset="100%" stop-color="#F472B6" />
-              </linearGradient>
-              <linearGradient id="pulsePink1" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#F9A8D4" />
-                <stop offset="50%" stop-color="#EC4899" />
-                <stop offset="100%" stop-color="#F472B6" />
-              </linearGradient>
-              <filter id="pearlSoftGlow1" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#EC4899" flood-opacity="0.28" />
-              </filter>
-            </defs>
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <section id="screen-login">
+      <div class="outer-sheet">
+        <div class="logo-wrap">
+          <div class="medallion" id="logo-5tap-trigger" title="FG-BODY LAB">
+            <svg viewBox="0 0 240 240" width="164" height="164" xmlns="http://www.w3.org/2000/svg" aria-label="FG-BODY LAB">
+              <defs>
+                <linearGradient id="fgPearl" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#FFF5FA" />
+                  <stop offset="48%" stop-color="#FBCFE8" />
+                  <stop offset="100%" stop-color="#F472B6" />
+                </linearGradient>
+                <filter id="fgGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#EC4899" flood-opacity="0.32" />
+                </filter>
+              </defs>
 
-            <!-- Monogramma calligrafico maiuscolo compatto FG "cicciotto" senza contorni neri -->
-            <g filter="url(#pearlSoftGlow1)">
-              <!-- Lettera F piena, morbida e arrotondata -->
-              <path d="M54 52 C54 44, 61 39, 70 39 L106 39 C114 39, 119 44, 119 50 C119 56, 114 60, 106 60 L79 60 L79 74 L99 74 C106 74, 111 78, 111 84 C111 90, 106 94, 99 94 L79 94 L79 116 C79 124, 73 129, 66 129 C59 129, 54 124, 54 116 Z"
-                    fill="url(#fgPearlGrad1)" />
+              <rect x="44" y="106" width="152" height="8" rx="4" fill="#23272B" />
+              <rect x="34" y="84" width="11" height="52" rx="4" fill="#23272B" />
+              <rect x="47" y="90" width="9" height="40" rx="3.5" fill="#23272B" />
+              <rect x="195" y="84" width="11" height="52" rx="4" fill="#23272B" />
+              <rect x="184" y="90" width="9" height="40" rx="3.5" fill="#23272B" />
 
-              <!-- Lettera G piena, morbida e arrotondata con curva inferiore allineata alla V elettrica -->
-              <path d="M156 62 C151 57, 144 55, 137 56 C125 58, 118 69, 118 83 C118 98, 126 108, 139 108 C146 108, 151 105, 153 100 L153 93 L142 93 C136 93, 132 89, 132 84 C132 79, 136 75, 142 75 L164 75 C171 75, 175 79, 175 86 L175 103 C175 117, 162 128, 142 132 L114 139 C108 140, 103 137, 102 132 C101 127, 105 122, 111 121 L138 115 C146 113, 151 110, 153 106"
-                    fill="url(#fgPearlGrad1)" />
-            </g>
+              <g filter="url(#fgGlow)">
+                <path d="M72 72 C72 63, 79 58, 89 58 L124 58 C131 58, 136 62, 136 68 C136 74, 131 78, 124 78 L96 78 L96 93 L116 93 C122 93, 127 97, 127 103 C127 109, 122 113, 116 113 L96 113 L96 136 C96 144, 90 149, 83 149 C76 149, 72 144, 72 136 Z"
+                      fill="url(#fgPearl)" />
+                <path d="M162 81 C157 76, 150 74, 143 75 C131 77, 124 88, 124 102 C124 117, 132 127, 145 127 C152 127, 157 124, 159 119 L159 112 L148 112 C142 112, 138 108, 138 103 C138 98, 142 94, 148 94 L169 94 C176 94, 180 98, 180 105 L180 121 C180 135, 167 146, 147 150 L120 156 C114 157, 109 154, 108 149 C107 144, 111 139, 117 138 L143 132 C151 130, 156 127, 159 123"
+                      fill="url(#fgPearl)" />
+              </g>
 
-            <!-- Linea battito con V elettrica allineata alla curva inferiore sotto la G -->
-            <path d="M36 146 L94 146 L106 135 L118 158 L131 131 L141 146 L184 146"
-                  fill="none" stroke="url(#pulsePink1)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="120" y="172" text-anchor="middle" fill="#252A2E" font-size="13.5" font-weight="800" letter-spacing="4.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">BODY LAB</text>
+            </svg>
+          </div>
+        </div>
 
-            <!-- Scritta BODY LAB -->
-            <text x="110" y="177" text-anchor="middle" fill="#252A2E" font-size="14.5" font-weight="800" letter-spacing="4.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">BODY LAB</text>
+        <div class="ig-handle">@francescagagliardi_fitness</div>
+
+        <div class="field-group">
+          <label class="field-label" for="client-name-input">Il tuo Nome <span class="opt">(opzionale)</span></label>
+          <input type="text" id="client-name-input" placeholder="Es. Giulia" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="client-pin-input">PIN Cliente Assegnato (6 cifre)</label>
+          <input type="password" id="client-pin-input" class="pin-box" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" />
+        </div>
+
+        <button type="button" class="btn-cta" id="btn-enter-program">Accedi al tuo Programma &rarr;</button>
+        <div class="msg-error" id="login-error"></div>
+
+        <div class="code-link-row">
+          <button type="button" class="code-link-btn" id="btn-toggle-packet">&#128273; Hai ricevuto un Codice Scheda dal Coach?</button>
+        </div>
+
+        <div id="packet-drawer" class="packet-box hidden">
+          <label class="field-label" for="packet-code-input" style="font-size:0.82rem;">Incolla il codice FGBL-... ricevuto su WhatsApp</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="packet-code-input" placeholder="FGBL-..." style="font-size:0.82rem; padding:10px 12px;" />
+            <button type="button" class="btn-secondary btn-sm" id="btn-load-packet">Carica</button>
+          </div>
+          <div id="packet-status"></div>
+        </div>
+      </div>
+
+      <!-- Lower Promo Card connected to WhatsApp -->
+      <div class="promo-card">
+        <div class="heart-squircle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="#FFFFFF">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Area Riservata Clienti</div>
-        <p class="card-subtitle">Inserisci il tuo PIN personale a 6 cifre assegnato dalla Coach per accedere al tuo programma.</p>
-
-        <div class="input-group">
-          <label for="client-pin-input">PIN PERSONALE (6 CIFRE)</label>
-          <input type="password" id="client-pin-input" class="pin-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" />
-        </div>
-
-        <button class="btn btn-primary" id="btn-client-login">Accedi alla Scheda</button>
-        <div class="error-msg" id="login-error"></div>
-      </div>
-
-      <div class="card" style="padding: 16px 18px;">
-        <div class="card-title" style="font-size: 0.92rem;">Hai ricevuto un Codice Scheda?</div>
-        <p class="card-subtitle" style="margin-bottom: 10px; font-size: 0.8rem;">Se la Coach ti ha inviato un codice scheda su WhatsApp per sincronizzare il tuo profilo su questo telefono, incollalo qui.</p>
-        <div style="display: flex; gap: 8px;">
-          <input type="text" id="import-packet-input" placeholder="Incolla codice FGBL-..." style="font-size: 0.82rem; padding: 10px 12px;" />
-          <button class="btn btn-soft btn-sm" id="btn-import-packet">Carica</button>
-        </div>
-        <div class="error-msg" id="packet-msg" style="margin-top: 6px;"></div>
-      </div>
-
-      <a class="wa-banner" href="https://wa.me/393483440373?text=Ciao%20Coach!%20Vorrei%20informazioni%20sui%20percorsi%20FG-BODY%20LAB." target="_blank" rel="noopener">
         <div>
-          <div style="font-weight: 800; font-size: 0.9rem;">Non hai ancora un PIN?</div>
-          <div style="font-size: 0.78rem; color: var(--text-muted);">Contatta FG-BODY LAB su WhatsApp: 348 3440373</div>
+          <div class="promo-title">Sei nuovo/a? Richiedi un programma personalizzato o una consulenza gratuita!</div>
+          <a class="wa-pill-btn" href="https://wa.me/393483440373?text=Ciao!%20Sono%20nuovo/a%20e%20vorrei%20richiedere%20un%20programma%20personalizzato%20o%20una%20consulenza%20gratuita!" target="_blank" rel="noopener">
+            Scrivimi su WhatsApp &bull; 348<br />3440373
+          </a>
         </div>
-        <span class="wa-badge">WhatsApp</span>
-      </a>
+      </div>
     </section>
 
-    <!-- ==================== CLIENT VIEW ==================== -->
-    <section id="view-client" class="hidden">
-      <div class="topbar">
-        <div class="topbar-brand">
-          <div class="logo-medallion-sm">
-            <svg viewBox="0 0 220 220" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="fgPearlGrad2" x1="15%" y1="10%" x2="85%" y2="90%">
-                  <stop offset="0%" stop-color="#FFF5FA" />
-                  <stop offset="45%" stop-color="#FBCFE8" />
-                  <stop offset="100%" stop-color="#F472B6" />
-                </linearGradient>
-              </defs>
-              <path d="M54 52 C54 44, 61 39, 70 39 L106 39 C114 39, 119 44, 119 50 C119 56, 114 60, 106 60 L79 60 L79 74 L99 74 C106 74, 111 78, 111 84 C111 90, 106 94, 99 94 L79 94 L79 116 C79 124, 73 129, 66 129 C59 129, 54 124, 54 116 Z" fill="url(#fgPearlGrad2)" />
-              <path d="M156 62 C151 57, 144 55, 137 56 C125 58, 118 69, 118 83 C118 98, 126 108, 139 108 C146 108, 151 105, 153 100 L153 93 L142 93 C136 93, 132 89, 132 84 C132 79, 136 75, 142 75 L164 75 C171 75, 175 79, 175 86 L175 103 C175 117, 162 128, 142 132 L114 139 C108 140, 103 137, 102 132 C101 127, 105 122, 111 121 L138 115 C146 113, 151 110, 153 106" fill="url(#fgPearlGrad2)" />
-              <path d="M36 146 L94 146 L106 135 L118 158 L131 131 L141 146 L184 146" fill="none" stroke="#EC4899" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="110" y="177" text-anchor="middle" fill="#252A2E" font-size="14.5" font-weight="800" letter-spacing="4.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">BODY LAB</text>
-            </svg>
-          </div>
-          <div>
-            <div class="topbar-title" id="client-welcome-name">Ciao!</div>
-            <div class="topbar-sub" id="client-goal-label">FG-BODY LAB</div>
-          </div>
-        </div>
-        <button class="btn btn-outline btn-sm" id="btn-client-logout">Esci</button>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" data-client-tab="workout">Allenamento</button>
-        <button class="tab-btn" data-client-tab="progress">Progressi</button>
-      </div>
-
-      <!-- TAB: WORKOUT -->
-      <div id="client-tab-workout">
-        <div class="timer-box">
-          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em;">Timer Recupero</div>
-          <div class="timer-display" id="rest-timer-display">01:00</div>
-          <div class="timer-controls">
-            <button class="btn btn-soft btn-sm" onclick="startTimer(45)">45s</button>
-            <button class="btn btn-soft btn-sm" onclick="startTimer(60)">60s</button>
-            <button class="btn btn-soft btn-sm" onclick="startTimer(90)">90s</button>
-            <button class="btn btn-outline btn-sm" onclick="stopTimer()">Stop</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span id="workout-plan-title">Scheda Personalizzata</span>
-            <span class="badge" id="workout-day-badge">Giorno A</span>
-          </div>
-          <p class="card-subtitle" id="workout-coach-notes">Completa le serie e spunta ogni set per avviare automaticamente il timer di recupero.</p>
-          <div id="client-day-selector" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;"></div>
-          <div id="client-exercises-list"></div>
-        </div>
-      </div>
-
-      <!-- TAB: PROGRESS -->
-      <div id="client-tab-progress" class="hidden">
-        <div class="card">
-          <div class="card-title">Registra Check Settimanale</div>
-          <p class="card-subtitle">Aggiorna il tuo peso corporeo per visualizzare l'andamento nel grafico.</p>
-          <div class="grid-2" style="margin-bottom: 12px;">
-            <div>
-              <label for="check-weight-input">Peso (kg)</label>
-              <input type="number" step="0.1" id="check-weight-input" placeholder="es. 58.5" />
+    <!-- ==================== CLIENT DASHBOARD ==================== -->
+    <section id="screen-client" class="hidden">
+      <div class="panel-card">
+        <div class="top-bar" style="margin-bottom:0;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="medallion-mini">
+              <svg viewBox="0 0 240 240" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="fgPearl2" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#FFF5FA" />
+                    <stop offset="48%" stop-color="#FBCFE8" />
+                    <stop offset="100%" stop-color="#F472B6" />
+                  </linearGradient>
+                </defs>
+                <rect x="44" y="106" width="152" height="8" rx="4" fill="#23272B" />
+                <path d="M72 72 C72 63, 79 58, 89 58 L124 58 C131 58, 136 62, 136 68 C136 74, 131 78, 124 78 L96 78 L96 93 L116 93 C122 93, 127 97, 127 103 C127 109, 122 113, 116 113 L96 113 L96 136 C96 144, 90 149, 83 149 C76 149, 72 144, 72 136 Z" fill="url(#fgPearl2)" />
+                <path d="M162 81 C157 76, 150 74, 143 75 C131 77, 124 88, 124 102 C124 117, 132 127, 145 127 C152 127, 157 124, 159 119 L159 112 L148 112 C142 112, 138 108, 138 103 C138 98, 142 94, 148 94 L169 94 C176 94, 180 98, 180 105 L180 121 C180 135, 167 146, 147 150 L120 156 C114 157, 109 154, 108 149 C107 144, 111 139, 117 138 L143 132 C151 130, 156 127, 159 123" fill="url(#fgPearl2)" />
+              </svg>
             </div>
             <div>
-              <label for="check-energy-input">Energia (1-10)</label>
-              <input type="number" min="1" max="10" id="check-energy-input" placeholder="es. 8" />
+              <div style="font-weight:800; font-size:0.98rem;" id="client-greet-title">Ciao!</div>
+              <div style="font-size:0.78rem; color:var(--pink-hot); font-weight:700;" id="client-goal-sub">FG-BODY LAB</div>
             </div>
           </div>
-          <button class="btn btn-primary" id="btn-save-progress">Salva Misurazione</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Andamento Peso (kg)</div>
-          <p class="card-subtitle">Storico rilevazioni registrate nel tuo profilo.</p>
-          <div class="svg-chart-wrap" id="progress-chart-container"></div>
+          <button type="button" class="btn-secondary btn-sm" id="btn-client-exit">Esci</button>
         </div>
       </div>
 
-      <a class="wa-banner" id="client-wa-link" href="https://wa.me/393483440373" target="_blank" rel="noopener">
-        <div>
-          <div style="font-weight: 800; font-size: 0.9rem;">Hai dubbi su un esercizio?</div>
-          <div style="font-size: 0.78rem; color: var(--text-muted);">Scrivi direttamente alla Coach su WhatsApp</div>
+      <div class="tabs-bar">
+        <button type="button" class="tab-item active" data-ctab="workout">Allenamento</button>
+        <button type="button" class="tab-item" data-ctab="progress">Progressi</button>
+      </div>
+
+      <div id="ctab-workout">
+        <div class="timer-strip">
+          <div style="font-size:0.76rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Timer Recupero</div>
+          <div class="timer-num" id="timer-readout">01:00</div>
+          <div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary btn-sm" onclick="startRestTimer(45)">45s</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="startRestTimer(60)">60s</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="startRestTimer(90)">90s</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="stopRestTimer()">Stop</button>
+          </div>
         </div>
-        <span class="wa-badge">348 3440373</span>
-      </a>
+
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-weight:800; font-size:1rem;">La Tua Scheda</span>
+            <span class="badge-pink" id="client-active-day-badge">Giorno A</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;" id="client-day-notes"></p>
+          <div id="client-day-tabs" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;"></div>
+          <div id="client-exercise-container"></div>
+        </div>
+      </div>
+
+      <div id="ctab-progress" class="hidden">
+        <div class="panel-card">
+          <div style="font-weight:800; font-size:1rem; margin-bottom:10px;">Nuovo Check Peso</div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label class="field-label" for="weight-entry">Peso (kg)</label>
+              <input type="number" step="0.1" id="weight-entry" placeholder="Es. 59.0" />
+            </div>
+            <div>
+              <label class="field-label" for="notes-entry">Nota</label>
+              <input type="text" id="notes-entry" placeholder="Es. Ottima energia" />
+            </div>
+          </div>
+          <button type="button" class="btn-cta" id="btn-add-weight">Salva Check</button>
+          <div id="progress-chart-box" style="margin-top:16px;"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== COACH VIEW ==================== -->
-    <section id="view-coach" class="hidden">
-      <div class="topbar">
-        <div class="topbar-brand">
-          <div class="logo-medallion-sm">
-            <svg viewBox="0 0 220 220" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="fgPearlGrad3" x1="15%" y1="10%" x2="85%" y2="90%">
-                  <stop offset="0%" stop-color="#FFF5FA" />
-                  <stop offset="45%" stop-color="#FBCFE8" />
-                  <stop offset="100%" stop-color="#F472B6" />
-                </linearGradient>
-              </defs>
-              <path d="M54 52 C54 44, 61 39, 70 39 L106 39 C114 39, 119 44, 119 50 C119 56, 114 60, 106 60 L79 60 L79 74 L99 74 C106 74, 111 78, 111 84 C111 90, 106 94, 99 94 L79 94 L79 116 C79 124, 73 129, 66 129 C59 129, 54 124, 54 116 Z" fill="url(#fgPearlGrad3)" />
-              <path d="M156 62 C151 57, 144 55, 137 56 C125 58, 118 69, 118 83 C118 98, 126 108, 139 108 C146 108, 151 105, 153 100 L153 93 L142 93 C136 93, 132 89, 132 84 C132 79, 136 75, 142 75 L164 75 C171 75, 175 79, 175 86 L175 103 C175 117, 162 128, 142 132 L114 139 C108 140, 103 137, 102 132 C101 127, 105 122, 111 121 L138 115 C146 113, 151 110, 153 106" fill="url(#fgPearlGrad3)" />
-              <path d="M36 146 L94 146 L106 135 L118 158 L131 131 L141 146 L184 146" fill="none" stroke="#EC4899" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="110" y="177" text-anchor="middle" fill="#252A2E" font-size="14.5" font-weight="800" letter-spacing="4.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">BODY LAB</text>
-            </svg>
+    <!-- ==================== COACH CONSOLE ==================== -->
+    <section id="screen-coach" class="hidden">
+      <div class="panel-card">
+        <div class="top-bar" style="margin-bottom:0;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="medallion-mini">
+              <svg viewBox="0 0 240 240" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="fgPearl3" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#FFF5FA" />
+                    <stop offset="48%" stop-color="#FBCFE8" />
+                    <stop offset="100%" stop-color="#F472B6" />
+                  </linearGradient>
+                </defs>
+                <rect x="44" y="106" width="152" height="8" rx="4" fill="#23272B" />
+                <path d="M72 72 C72 63, 79 58, 89 58 L124 58 C131 58, 136 62, 136 68 C136 74, 131 78, 124 78 L96 78 L96 93 L116 93 C122 93, 127 97, 127 103 C127 109, 122 113, 116 113 L96 113 L96 136 C96 144, 90 149, 83 149 C76 149, 72 144, 72 136 Z" fill="url(#fgPearl3)" />
+                <path d="M162 81 C157 76, 150 74, 143 75 C131 77, 124 88, 124 102 C124 117, 132 127, 145 127 C152 127, 157 124, 159 119 L159 112 L148 112 C142 112, 138 108, 138 103 C138 98, 142 94, 148 94 L169 94 C176 94, 180 98, 180 105 L180 121 C180 135, 167 146, 147 150 L120 156 C114 157, 109 154, 108 149 C107 144, 111 139, 117 138 L143 132 C151 130, 156 127, 159 123" fill="url(#fgPearl3)" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:800; font-size:0.98rem;">CONSOLE COACH</div>
+              <div style="font-size:0.78rem; color:var(--pink-hot); font-weight:700;">@francescagagliardi_fitness</div>
+            </div>
           </div>
-          <div>
-            <div class="topbar-title">CONSOLE COACH</div>
-            <div class="topbar-sub">Gestione Clienti & Schede</div>
-          </div>
+          <button type="button" class="btn-secondary btn-sm" id="btn-coach-exit">Esci</button>
         </div>
-        <button class="btn btn-outline btn-sm" id="btn-coach-logout">Esci</button>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" data-coach-tab="clients">Clienti & PIN</button>
-        <button class="tab-btn" data-coach-tab="builder">Builder Scheda</button>
-        <button class="tab-btn" data-coach-tab="sync">Backup / Sync</button>
+      <div class="tabs-bar">
+        <button type="button" class="tab-item active" data-otab="clients">Clienti</button>
+        <button type="button" class="tab-item" data-otab="builder">Schede</button>
+        <button type="button" class="tab-item" data-otab="sync">Sync JSON</button>
       </div>
 
-      <!-- COACH TAB 1: CLIENTS -->
-      <div id="coach-tab-clients">
-        <div class="card">
-          <div class="card-title">Nuova Cliente & Generatore PIN</div>
-          <p class="card-subtitle">Crea un profilo e genera un PIN univoco a 6 cifre da consegnare alla cliente.</p>
-          <div class="input-group">
-            <label for="new-client-name">Nome e Cognome Cliente</label>
-            <input type="text" id="new-client-name" placeholder="es. Giulia Rossi" />
+      <div id="otab-clients">
+        <div class="panel-card">
+          <div style="font-weight:800; font-size:1rem; margin-bottom:10px;">Assegna Nuovo PIN Cliente</div>
+          <div class="field-group">
+            <label class="field-label" for="c-name">Nome Cliente</label>
+            <input type="text" id="c-name" placeholder="Es. Giulia Rossi" />
           </div>
           <div class="grid-2">
-            <div class="input-group">
-              <label for="new-client-goal">Obiettivo</label>
-              <input type="text" id="new-client-goal" placeholder="es. Tonificazione & Glutei" />
+            <div class="field-group">
+              <label class="field-label" for="c-goal">Obiettivo</label>
+              <input type="text" id="c-goal" placeholder="Es. Glutei & Tone" />
             </div>
-            <div class="input-group">
-              <label for="new-client-pin">PIN 6 Cifre</label>
+            <div class="field-group">
+              <label class="field-label" for="c-pin">PIN 6 Cifre</label>
               <div style="display:flex; gap:6px;">
-                <input type="text" id="new-client-pin" maxlength="6" inputmode="numeric" placeholder="6 cifre" />
-                <button class="btn btn-soft btn-sm" type="button" id="btn-gen-pin">Genera</button>
+                <input type="text" id="c-pin" maxlength="6" inputmode="numeric" placeholder="6 cifre" />
+                <button type="button" class="btn-secondary btn-sm" id="btn-random-pin">Auto</button>
               </div>
             </div>
           </div>
-          <button class="btn btn-primary" id="btn-add-client">Crea Cliente con PIN</button>
+          <button type="button" class="btn-cta" id="btn-save-client">Salva Cliente</button>
         </div>
 
-        <div class="card">
-          <div class="card-title">Clienti Attive (<span id="clients-count">0</span>)</div>
-          <p class="card-subtitle">Solo le clienti in elenco possono accedere con il rispettivo PIN.</p>
-          <div id="coach-clients-list"></div>
+        <div class="panel-card">
+          <div style="font-weight:800; font-size:1rem; margin-bottom:10px;">Clienti Attive (<span id="c-total">0</span>)</div>
+          <div id="coach-clients-container"></div>
         </div>
       </div>
 
-      <!-- COACH TAB 2: WORKOUT BUILDER -->
-      <div id="coach-tab-builder" class="hidden">
-        <div class="card">
-          <div class="card-title">Builder Schede Visuale</div>
-          <p class="card-subtitle">Seleziona la cliente, scegli il giorno e aggiungi gli esercizi.</p>
-
+      <div id="otab-builder" class="hidden">
+        <div class="panel-card">
+          <div style="font-weight:800; font-size:1rem; margin-bottom:10px;">Componi Scheda</div>
           <div class="grid-2">
-            <div class="input-group">
-              <label for="builder-client-select">Cliente</label>
-              <select id="builder-client-select"></select>
+            <div class="field-group">
+              <label class="field-label" for="b-client">Cliente</label>
+              <select id="b-client"></select>
             </div>
-            <div class="input-group">
-              <label for="builder-day-select">Giorno Allenamento</label>
-              <select id="builder-day-select">
+            <div class="field-group">
+              <label class="field-label" for="b-day">Giorno</label>
+              <select id="b-day">
                 <option value="Giorno A">Giorno A</option>
                 <option value="Giorno B">Giorno B</option>
                 <option value="Giorno C">Giorno C</option>
               </select>
             </div>
           </div>
-
-          <div class="input-group">
-            <label for="builder-notes">Note Generali Coach</label>
-            <input type="text" id="builder-notes" placeholder="es. Mantieni 2 secondi di fermo in basso" />
+          <div class="field-group">
+            <label class="field-label" for="b-notes">Note Giorno</label>
+            <input type="text" id="b-notes" placeholder="Es. Tecnica controllata e recupero pieno" />
           </div>
-
-          <hr style="border:none; border-top:1px solid var(--border-soft); margin: 14px 0;" />
-
-          <div class="input-group">
-            <label for="ex-name-input">Nome Esercizio</label>
-            <input type="text" id="ex-name-input" placeholder="es. Hip Thrust Bilanciere" />
+          <div class="field-group">
+            <label class="field-label" for="b-ex-name">Esercizio</label>
+            <input type="text" id="b-ex-name" placeholder="Es. Hip Thrust" />
           </div>
-
           <div class="grid-3">
-            <div class="input-group">
-              <label for="ex-sets-input">Serie</label>
-              <input type="number" id="ex-sets-input" value="4" min="1" max="10" />
+            <div class="field-group">
+              <label class="field-label" for="b-ex-sets">Serie</label>
+              <input type="number" id="b-ex-sets" value="4" min="1" max="10" />
             </div>
-            <div class="input-group">
-              <label for="ex-reps-input">Ripetizioni</label>
-              <input type="text" id="ex-reps-input" value="10-12" />
+            <div class="field-group">
+              <label class="field-label" for="b-ex-reps">Rip</label>
+              <input type="text" id="b-ex-reps" value="10-12" />
             </div>
-            <div class="input-group">
-              <label for="ex-rest-input">Rec (sec)</label>
-              <input type="number" id="ex-rest-input" value="60" step="15" />
+            <div class="field-group">
+              <label class="field-label" for="b-ex-rest">Rec (s)</label>
+              <input type="number" id="b-ex-rest" value="60" step="15" />
             </div>
           </div>
-
-          <div class="input-group">
-            <label for="ex-tip-input">Indicazione Tecnica</label>
-            <input type="text" id="ex-tip-input" placeholder="es. Retroversione bacino in chiusura" />
-          </div>
-
-          <button class="btn btn-primary" id="btn-add-exercise">+ Aggiungi Esercizio al Giorno</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Esercizi in Scheda (<span id="builder-day-label">Giorno A</span>)</div>
-          <div id="builder-exercises-list"></div>
+          <button type="button" class="btn-cta" id="btn-add-ex">+ Aggiungi Esercizio</button>
+          <div id="builder-ex-list" style="margin-top:14px;"></div>
         </div>
       </div>
 
-      <!-- COACH TAB 3: SYNC / BACKUP -->
-      <div id="coach-tab-sync" class="hidden">
-        <div class="card">
-          <div class="card-title">Esporta / Importa Database (JSON)</div>
-          <p class="card-subtitle">Poiché l'app salva i dati in locale nel browser, usa questo backup per trasferire clienti e schede tra telefono e PC.</p>
-          <button class="btn btn-primary" id="btn-export-json" style="margin-bottom: 12px;">Copia Backup JSON negli Appunti</button>
-          <div class="input-group">
-            <label for="import-json-area">Incolla Backup JSON per Ripristinare</label>
-            <textarea id="import-json-area" rows="4" placeholder='{"clients":[...]}'></textarea>
+      <div id="otab-sync" class="hidden">
+        <div class="panel-card">
+          <div style="font-weight:800; font-size:1rem; margin-bottom:8px;">Backup / Ripristino JSON</div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Esporta o importa tutti i dati per sincronizzare tra dispositivi.</p>
+          <button type="button" class="btn-cta" id="btn-copy-json" style="margin-bottom:12px;">Copia JSON negli Appunti</button>
+          <div class="field-group">
+            <label class="field-label" for="json-import-box">Incolla JSON</label>
+            <textarea id="json-import-box" rows="4" placeholder='{"clients":[...]}'></textarea>
           </div>
-          <button class="btn btn-soft" id="btn-import-json">Importa Dati JSON</button>
-          <div class="error-msg" id="sync-feedback" style="color: var(--pink-neon);"></div>
+          <button type="button" class="btn-secondary" id="btn-apply-json">Ripristina da JSON</button>
+          <div id="sync-msg"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== HIDDEN COACH PIN MODAL ==================== -->
-    <div id="coach-modal" class="modal-backdrop hidden">
-      <div class="modal-card">
-        <div class="card-title" style="justify-content:center; margin-bottom:4px;">Accesso Riservato Coach</div>
-        <p class="card-subtitle" style="text-align:center;">Inserisci il PIN amministratore per entrare nella Console.</p>
-        <div class="input-group">
-          <input type="password" id="coach-pin-input" class="pin-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" />
+    <div id="coach-pin-modal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <div style="font-weight:800; font-size:1rem; text-align:center; margin-bottom:6px;">Accesso Riservato Coach</div>
+        <p style="font-size:0.82rem; color:var(--text-muted); text-align:center; margin-bottom:14px;">Inserisci il PIN amministratore.</p>
+        <div class="field-group">
+          <input type="password" id="coach-pin-field" class="pin-box" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" />
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-outline" id="btn-close-coach-modal">Annulla</button>
-          <button class="btn btn-primary" id="btn-coach-login">Entra</button>
+          <button type="button" class="btn-secondary" id="btn-cancel-coach-pin">Chiudi</button>
+          <button type="button" class="btn-cta" id="btn-confirm-coach-pin">Sblocca</button>
         </div>
-        <div class="error-msg" id="coach-login-error"></div>
+        <div class="msg-error" id="coach-pin-err"></div>
       </div>
     </div>
 
   </div>
 
   <script>
-    /* Safe Storage Wrapper (localStorage with in-memory fallback) */
     const SafeStorage = (() => {
-      let memoryStore = {};
-      let available = false;
+      const mem = {};
+      let ok = false;
       try {
-        const testKey = "__fg_test__";
-        window.localStorage.setItem(testKey, "1");
-        window.localStorage.removeItem(testKey);
-        available = true;
+        window.localStorage.setItem("__fg_ping__", "1");
+        window.localStorage.removeItem("__fg_ping__");
+        ok = true;
       } catch (e) {
-        available = false;
+        ok = false;
       }
       return {
-        getItem(key) {
-          if (available) {
-            try { return window.localStorage.getItem(key); } catch (e) {}
+        get(k) {
+          if (ok) {
+            try { return window.localStorage.getItem(k); } catch (e) {}
           }
-          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+          return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
         },
-        setItem(key, value) {
-          memoryStore[key] = String(value);
-          if (available) {
-            try { window.localStorage.setItem(key, String(value)); } catch (e) {}
+        set(k, v) {
+          mem[k] = String(v);
+          if (ok) {
+            try { window.localStorage.setItem(k, String(v)); } catch (e) {}
           }
         }
       };
     })();
 
-    const STORAGE_KEY = "fg_body_lab_db_v3";
+    const DB_KEY = "fg_body_lab_state_v5";
     const COACH_PIN = "090122";
 
-    /* Default Database: ZERO demo clients */
-    function getDefaultDB() {
-      return {
-        clients: []
-      };
-    }
-
-    let db = (() => {
+    let state = (() => {
       try {
-        const raw = SafeStorage.getItem(STORAGE_KEY);
+        const raw = SafeStorage.get(DB_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.clients)) return parsed;
+          const obj = JSON.parse(raw);
+          if (obj && Array.isArray(obj.clients)) return obj;
         }
       } catch (e) {}
-      return getDefaultDB();
+      return { clients: [] };
     })();
 
-    function saveDB() {
-      SafeStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    function persist() {
+      SafeStorage.set(DB_KEY, JSON.stringify(state));
     }
 
-    /* State */
-    let activeClientId = null;
-    let activeClientDay = "Giorno A";
-    let timerInterval = null;
-    let timerRemaining = 60;
+    let currentClientId = null;
+    let currentDay = "Giorno A";
+    let timerId = null;
+    let timerSecs = 60;
 
-    /* Audio Beep via Web Audio API */
-    function playTimerBeep() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.45);
-      } catch (e) {}
-    }
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function startTimer(seconds) {
-      stopTimer();
-      timerRemaining = seconds;
-      document.getElementById("rest-timer-display").textContent = formatTime(timerRemaining);
-      timerInterval = setInterval(() => {
-        timerRemaining--;
-        if (timerRemaining <= 0) {
-          stopTimer();
-          document.getElementById("rest-timer-display").textContent = "00:00";
-          playTimerBeep();
-        } else {
-          document.getElementById("rest-timer-display").textContent = formatTime(timerRemaining);
-        }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    /* View Switching */
-    function showView(viewId) {
-      ["view-login", "view-client", "view-coach"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+    function showScreen(id) {
+      ["screen-login", "screen-client", "screen-coach"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
       });
     }
 
-    /* 5-Tap Discrete Coach Trigger on Logo */
-    let logoTapCount = 0;
-    let logoTapTimer = null;
-    document.getElementById("login-logo-trigger").addEventListener("click", () => {
-      logoTapCount++;
-      clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
-      if (logoTapCount >= 5) {
-        logoTapCount = 0;
-        document.getElementById("coach-pin-input").value = "";
-        document.getElementById("coach-login-error").textContent = "";
-        document.getElementById("coach-modal").classList.remove("hidden");
-        setTimeout(() => document.getElementById("coach-pin-input").focus(), 80);
+    let tapClicks = 0;
+    let tapReset = null;
+    document.getElementById("logo-5tap-trigger").addEventListener("click", () => {
+      tapClicks++;
+      clearTimeout(tapReset);
+      tapReset = setTimeout(() => { tapClicks = 0; }, 1600);
+      if (tapClicks >= 5) {
+        tapClicks = 0;
+        document.getElementById("coach-pin-field").value = "";
+        document.getElementById("coach-pin-err").textContent = "";
+        document.getElementById("coach-pin-modal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("coach-pin-field").focus(), 60);
       }
     });
 
-    document.getElementById("btn-close-coach-modal").addEventListener("click", () => {
-      document.getElementById("coach-modal").classList.add("hidden");
+    document.getElementById("btn-cancel-coach-pin").addEventListener("click", () => {
+      document.getElementById("coach-pin-modal").classList.add("hidden");
     });
 
-    document.getElementById("btn-coach-login").addEventListener("click", () => {
-      const val = document.getElementById("coach-pin-input").value.trim();
-      if (val === COACH_PIN) {
-        document.getElementById("coach-modal").classList.add("hidden");
-        showView("view-coach");
-        renderCoachClients();
-        populateBuilderClientSelect();
+    document.getElementById("btn-confirm-coach-pin").addEventListener("click", () => {
+      const pin = document.getElementById("coach-pin-field").value.trim();
+      if (pin === COACH_PIN) {
+        document.getElementById("coach-pin-modal").classList.add("hidden");
+        showScreen("screen-coach");
+        renderClientsList();
+        syncBuilderDropdown();
       } else {
-        document.getElementById("coach-login-error").textContent = "PIN Coach non valido.";
+        document.getElementById("coach-pin-err").textContent = "PIN non valido.";
       }
     });
 
-    document.getElementById("btn-coach-logout").addEventListener("click", () => {
-      showView("view-login");
-    });
-
-    /* Client Login (Assigned PIN only, no demo) */
-    document.getElementById("btn-client-login").addEventListener("click", () => {
+    document.getElementById("btn-enter-program").addEventListener("click", () => {
       const pin = document.getElementById("client-pin-input").value.trim();
+      const optName = document.getElementById("client-name-input").value.trim();
       const err = document.getElementById("login-error");
+
       if (pin.length !== 6) {
-        err.textContent = "Inserisci un PIN valido di 6 cifre.";
+        err.textContent = "Inserisci il PIN a 6 cifre assegnato dal Coach.";
         return;
       }
-      const client = db.clients.find(c => c.pin === pin);
+      const client = state.clients.find(c => c.pin === pin);
       if (!client) {
-        err.textContent = "PIN non riconosciuto. Verifica il codice ricevuto dalla Coach.";
+        err.textContent = "PIN non trovato. Solo le clienti con PIN assegnato possono accedere.";
         return;
       }
       err.textContent = "";
       document.getElementById("client-pin-input").value = "";
-      activeClientId = client.id;
-      activeClientDay = "Giorno A";
-      openClientDashboard(client);
+      currentClientId = client.id;
+      currentDay = "Giorno A";
+      openClientView(client, optName);
     });
 
-    document.getElementById("btn-client-logout").addEventListener("click", () => {
-      stopTimer();
-      activeClientId = null;
-      showView("view-login");
+    document.getElementById("btn-client-exit").addEventListener("click", () => {
+      stopRestTimer();
+      currentClientId = null;
+      showScreen("screen-login");
     });
 
-    /* Import Single Client Packet Code (FGBL-...) */
-    document.getElementById("btn-import-packet").addEventListener("click", () => {
-      const raw = document.getElementById("import-packet-input").value.trim();
-      const msg = document.getElementById("packet-msg");
-      if (!raw.startsWith("FGBL-")) {
-        msg.style.color = "#E11D48";
-        msg.textContent = "Codice scheda non valido.";
+    document.getElementById("btn-coach-exit").addEventListener("click", () => {
+      showScreen("screen-login");
+    });
+
+    document.getElementById("btn-toggle-packet").addEventListener("click", () => {
+      document.getElementById("packet-drawer").classList.toggle("hidden");
+    });
+
+    document.getElementById("btn-load-packet").addEventListener("click", () => {
+      const code = document.getElementById("packet-code-input").value.trim();
+      const status = document.getElementById("packet-status");
+      if (!code.startsWith("FGBL-")) {
+        status.className = "msg-error";
+        status.textContent = "Codice non valido.";
         return;
       }
       try {
-        const b64 = raw.slice(5);
-        const jsonStr = decodeURIComponent(escape(atob(b64)));
-        const clientObj = JSON.parse(jsonStr);
-        if (!clientObj || !clientObj.pin || !clientObj.name) throw new Error("Invalid");
-        const idx = db.clients.findIndex(c => c.pin === clientObj.pin);
-        if (idx >= 0) {
-          db.clients[idx] = clientObj;
-        } else {
-          db.clients.push(clientObj);
-        }
-        saveDB();
-        document.getElementById("import-packet-input").value = "";
-        msg.style.color = "#EC4899";
-        msg.textContent = `Profilo di ${clientObj.name} caricato! Inserisci ora il tuo PIN.`;
+        const json = decodeURIComponent(escape(atob(code.slice(5))));
+        const parsed = JSON.parse(json);
+        if (!parsed || !parsed.pin || !parsed.name) throw new Error();
+        const existing = state.clients.findIndex(c => c.pin === parsed.pin);
+        if (existing >= 0) state.clients[existing] = parsed;
+        else state.clients.push(parsed);
+        persist();
+        document.getElementById("packet-code-input").value = "";
+        status.className = "msg-ok";
+        status.textContent = `Scheda di ${parsed.name} caricata! Inserisci il tuo PIN.`;
       } catch (e) {
-        msg.style.color = "#E11D48";
-        msg.textContent = "Impossibile decodificare il codice scheda.";
+        status.className = "msg-error";
+        status.textContent = "Impossibile leggere il codice scheda.";
       }
     });
 
-    /* Client Dashboard Rendering */
-    function openClientDashboard(client) {
-      showView("view-client");
-      document.getElementById("client-welcome-name").textContent = `Ciao, ${client.name}`;
-      document.getElementById("client-goal-label").textContent = client.goal || "Percorso Personalizzato";
-      const waText = encodeURIComponent(`Ciao Coach! Sono ${client.name}, ti scrivo dalla mia area FG-BODY LAB.`);
-      document.getElementById("client-wa-link").href = `https://wa.me/393483440373?text=${waText}`;
-      renderClientWorkout();
-      renderProgressChart();
+    function openClientView(client, displayName) {
+      showScreen("screen-client");
+      const finalName = displayName || client.name;
+      document.getElementById("client-greet-title").textContent = `Ciao, ${finalName}`;
+      document.getElementById("client-goal-sub").textContent = client.goal || "Programma Personalizzato";
+      renderClientDayTabs();
+      renderClientExercises();
+      renderWeightChart();
     }
 
-    document.querySelectorAll("[data-client-tab]").forEach(btn => {
+    document.querySelectorAll("[data-ctab]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-client-tab]").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("[data-ctab]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const tab = btn.getAttribute("data-client-tab");
-        document.getElementById("client-tab-workout").classList.toggle("hidden", tab !== "workout");
-        document.getElementById("client-tab-progress").classList.toggle("hidden", tab !== "progress");
-        if (tab === "progress") renderProgressChart();
+        const t = btn.getAttribute("data-ctab");
+        document.getElementById("ctab-workout").classList.toggle("hidden", t !== "workout");
+        document.getElementById("ctab-progress").classList.toggle("hidden", t !== "progress");
+        if (t === "progress") renderWeightChart();
       });
     });
 
-    function renderClientWorkout() {
-      const client = db.clients.find(c => c.id === activeClientId);
-      if (!client) return;
-      const days = ["Giorno A", "Giorno B", "Giorno C"];
-      const daySel = document.getElementById("client-day-selector");
-      daySel.innerHTML = "";
-      days.forEach(d => {
+    function renderClientDayTabs() {
+      const wrap = document.getElementById("client-day-tabs");
+      wrap.innerHTML = "";
+      ["Giorno A", "Giorno B", "Giorno C"].forEach(d => {
         const b = document.createElement("button");
-        b.className = `btn btn-sm ${d === activeClientDay ? "btn-primary" : "btn-soft"}`;
+        b.type = "button";
+        b.className = `btn-sm ${d === currentDay ? "btn-cta" : "btn-secondary"}`;
         b.textContent = d;
         b.onclick = () => {
-          activeClientDay = d;
-          renderClientWorkout();
+          currentDay = d;
+          renderClientDayTabs();
+          renderClientExercises();
         };
-        daySel.appendChild(b);
+        wrap.appendChild(b);
       });
+    }
 
-      document.getElementById("workout-day-badge").textContent = activeClientDay;
-      const dayData = (client.workouts && client.workouts[activeClientDay]) || { notes: "", exercises: [] };
-      document.getElementById("workout-coach-notes").textContent = dayData.notes || "Completa le serie e spunta ogni set per avviare il recupero.";
+    function renderClientExercises() {
+      const client = state.clients.find(c => c.id === currentClientId);
+      if (!client) return;
+      document.getElementById("client-active-day-badge").textContent = currentDay;
+      const dayObj = (client.workouts && client.workouts[currentDay]) || { notes: "", exercises: [] };
+      document.getElementById("client-day-notes").textContent = dayObj.notes || "Spunta ogni serie completata per avviare il timer.";
+      const box = document.getElementById("client-exercise-container");
+      box.innerHTML = "";
 
-      const list = document.getElementById("client-exercises-list");
-      list.innerHTML = "";
-      if (!dayData.exercises || dayData.exercises.length === 0) {
-        list.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted); text-align:center; padding:18px 0;">Nessun esercizio inserito per ${activeClientDay}.</p>`;
+      if (!dayObj.exercises || dayObj.exercises.length === 0) {
+        box.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted); text-align:center; padding:16px 0;">Nessun esercizio in ${currentDay}.</p>`;
         return;
       }
 
-      dayData.exercises.forEach((ex, exIdx) => {
+      dayObj.exercises.forEach((ex, i) => {
         const card = document.createElement("div");
-        card.className = "ex-item";
-        let setsHtml = "";
-        const totalSets = parseInt(ex.sets, 10) || 3;
-        for (let s = 1; s <= totalSets; s++) {
-          setsHtml += `<button type="button" class="set-check" onclick="toggleSetDone(this, ${ex.rest || 60})">Serie ${s}</button>`;
+        card.className = "ex-box";
+        const setsNum = parseInt(ex.sets, 10) || 3;
+        let pills = "";
+        for (let s = 1; s <= setsNum; s++) {
+          pills += `<button type="button" class="set-pill" onclick="markSet(this, ${ex.rest || 60})">Set ${s}</button>`;
         }
         card.innerHTML = `
-          <div class="ex-header">
-            <div class="ex-name">${exIdx + 1}. ${escapeHtml(ex.name)}</div>
-          </div>
-          <div class="ex-meta">
-            <span class="ex-chip">${totalSets} serie</span>
-            <span class="ex-chip">${escapeHtml(ex.reps)} rip</span>
-            <span class="ex-chip">Rec ${ex.rest || 60}s</span>
-          </div>
-          ${ex.tip ? `<div class="ex-note">💡 ${escapeHtml(ex.tip)}</div>` : ""}
-          <div class="sets-row">${setsHtml}</div>
+          <div style="font-weight:800; font-size:0.95rem; margin-bottom:6px;">${i + 1}. ${esc(ex.name)}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">${setsNum} serie &bull; ${esc(ex.reps)} rip &bull; Rec ${ex.rest || 60}s</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">${pills}</div>
         `;
-        list.appendChild(card);
+        box.appendChild(card);
       });
     }
 
-    function toggleSetDone(btn, restSeconds) {
+    function markSet(btn, rest) {
       btn.classList.toggle("done");
-      if (btn.classList.contains("done")) {
-        startTimer(restSeconds || 60);
+      if (btn.classList.contains("done")) startRestTimer(rest || 60);
+    }
+
+    function beepEnd() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.16, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (e) {}
+    }
+
+    function paintTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      document.getElementById("timer-readout").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startRestTimer(sec) {
+      stopRestTimer();
+      timerSecs = sec;
+      paintTimer(timerSecs);
+      timerId = setInterval(() => {
+        timerSecs--;
+        if (timerSecs <= 0) {
+          stopRestTimer();
+          paintTimer(0);
+          beepEnd();
+        } else {
+          paintTimer(timerSecs);
+        }
+      }, 1000);
+    }
+
+    function stopRestTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
       }
     }
 
-    /* Progress Tracking & SVG Chart */
-    document.getElementById("btn-save-progress").addEventListener("click", () => {
-      const client = db.clients.find(c => c.id === activeClientId);
+    document.getElementById("btn-add-weight").addEventListener("click", () => {
+      const client = state.clients.find(c => c.id === currentClientId);
       if (!client) return;
-      const w = parseFloat(document.getElementById("check-weight-input").value);
-      const en = parseInt(document.getElementById("check-energy-input").value, 10) || 8;
+      const w = parseFloat(document.getElementById("weight-entry").value);
+      const note = document.getElementById("notes-entry").value.trim();
       if (isNaN(w) || w <= 25 || w > 250) return;
       if (!Array.isArray(client.progress)) client.progress = [];
-      const today = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" });
-      client.progress.push({ date: today, weight: w, energy: en });
-      saveDB();
-      document.getElementById("check-weight-input").value = "";
-      document.getElementById("check-energy-input").value = "";
-      renderProgressChart();
+      client.progress.push({
+        date: new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" }),
+        weight: w,
+        note
+      });
+      persist();
+      document.getElementById("weight-entry").value = "";
+      document.getElementById("notes-entry").value = "";
+      renderWeightChart();
     });
 
-    function renderProgressChart() {
-      const client = db.clients.find(c => c.id === activeClientId);
-      const container = document.getElementById("progress-chart-container");
+    function renderWeightChart() {
+      const client = state.clients.find(c => c.id === currentClientId);
+      const wrap = document.getElementById("progress-chart-box");
       if (!client || !client.progress || client.progress.length === 0) {
-        container.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:24px 8px;">Registra la tua prima misurazione per visualizzare il grafico.</p>`;
+        wrap.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">Nessun check salvato ancora.</p>`;
         return;
       }
-      const data = client.progress.slice(-8);
-      const width = 340;
-      const height = 160;
-      const pad = 28;
-      const weights = data.map(d => d.weight);
-      const minW = Math.min(...weights) - 1;
-      const maxW = Math.max(...weights) + 1;
-      const span = maxW - minW || 1;
-
-      const points = data.map((d, i) => {
-        const x = data.length === 1 ? width / 2 : pad + (i * (width - pad * 2)) / (data.length - 1);
-        const y = height - pad - ((d.weight - minW) / span) * (height - pad * 2);
-        return { x, y, ...d };
+      const pts = client.progress.slice(-7);
+      const w = 320, h = 150, pad = 26;
+      const vals = pts.map(p => p.weight);
+      const minV = Math.min(...vals) - 1;
+      const maxV = Math.max(...vals) + 1;
+      const span = maxV - minV || 1;
+      const coords = pts.map((p, idx) => {
+        const x = pts.length === 1 ? w / 2 : pad + (idx * (w - pad * 2)) / (pts.length - 1);
+        const y = h - pad - ((p.weight - minV) / span) * (h - pad * 2);
+        return { x, y, ...p };
       });
-
-      const poly = points.map(p => `${p.x},${p.y}`).join(" ");
-      let circles = points.map(p => `
-        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#EC4899" stroke="#FFFFFF" stroke-width="2" />
-        <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#252A2E">${p.weight}kg</text>
-        <text x="${p.x}" y="${height - 8}" text-anchor="middle" font-size="9.5" fill="#646D75">${p.date}</text>
+      const line = coords.map(c => `${c.x},${c.y}`).join(" ");
+      const dots = coords.map(c => `
+        <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#EC4899" stroke="#FFF" stroke-width="2" />
+        <text x="${c.x}" y="${c.y - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#252A2E">${c.weight}</text>
+        <text x="${c.x}" y="${h - 7}" text-anchor="middle" font-size="9.5" fill="#687078">${c.date}</text>
       `).join("");
-
-      container.innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}" width="100%" height="160" xmlns="http://www.w3.org/2000/svg">
-          ${points.length > 1 ? `<polyline fill="none" stroke="#F472B6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ""}
-          ${circles}
-        </svg>
-      `;
+      wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="150">${coords.length > 1 ? `<polyline fill="none" stroke="#F472B6" stroke-width="3" points="${line}" />` : ""}${dots}</svg>`;
     }
 
-    /* Coach Tabs */
-    document.querySelectorAll("[data-coach-tab]").forEach(btn => {
+    document.querySelectorAll("[data-otab]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-coach-tab]").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("[data-otab]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const tab = btn.getAttribute("data-coach-tab");
-        document.getElementById("coach-tab-clients").classList.toggle("hidden", tab !== "clients");
-        document.getElementById("coach-tab-builder").classList.toggle("hidden", tab !== "builder");
-        document.getElementById("coach-tab-sync").classList.toggle("hidden", tab !== "sync");
-        if (tab === "builder") {
-          populateBuilderClientSelect();
-          renderBuilderExercises();
+        const t = btn.getAttribute("data-otab");
+        document.getElementById("otab-clients").classList.toggle("hidden", t !== "clients");
+        document.getElementById("otab-builder").classList.toggle("hidden", t !== "builder");
+        document.getElementById("otab-sync").classList.toggle("hidden", t !== "sync");
+        if (t === "builder") {
+          syncBuilderDropdown();
+          renderBuilderList();
         }
       });
     });
 
-    /* Generate 6-digit PIN */
-    function generateUniquePin() {
-      let pin = "";
+    function makePin() {
+      let p = "";
       do {
-        pin = String(Math.floor(100000 + Math.random() * 900000));
-      } while (pin === COACH_PIN || db.clients.some(c => c.pin === pin));
-      return pin;
+        p = String(Math.floor(100000 + Math.random() * 900000));
+      } while (p === COACH_PIN || state.clients.some(c => c.pin === p));
+      return p;
     }
 
-    document.getElementById("btn-gen-pin").addEventListener("click", () => {
-      document.getElementById("new-client-pin").value = generateUniquePin();
+    document.getElementById("btn-random-pin").addEventListener("click", () => {
+      document.getElementById("c-pin").value = makePin();
     });
 
-    document.getElementById("btn-add-client").addEventListener("click", () => {
-      const name = document.getElementById("new-client-name").value.trim();
-      const goal = document.getElementById("new-client-goal").value.trim() || "Tono & Ricomposizione";
-      let pin = document.getElementById("new-client-pin").value.trim();
+    document.getElementById("btn-save-client").addEventListener("click", () => {
+      const name = document.getElementById("c-name").value.trim();
+      const goal = document.getElementById("c-goal").value.trim() || "Percorso Personalizzato";
+      let pin = document.getElementById("c-pin").value.trim();
       if (!name) return;
-      if (!/^\d{6}$/.test(pin) || pin === COACH_PIN || db.clients.some(c => c.pin === pin)) {
-        pin = generateUniquePin();
+      if (!/^\d{6}$/.test(pin) || pin === COACH_PIN || state.clients.some(c => c.pin === pin)) {
+        pin = makePin();
       }
-      db.clients.push({
-        id: "c_" + Date.now(),
+      state.clients.push({
+        id: "cli_" + Date.now(),
         name,
         goal,
         pin,
@@ -1213,214 +1103,178 @@
           "Giorno C": { notes: "", exercises: [] }
         }
       });
-      saveDB();
-      document.getElementById("new-client-name").value = "";
-      document.getElementById("new-client-goal").value = "";
-      document.getElementById("new-client-pin").value = "";
-      renderCoachClients();
+      persist();
+      document.getElementById("c-name").value = "";
+      document.getElementById("c-goal").value = "";
+      document.getElementById("c-pin").value = "";
+      renderClientsList();
     });
 
-    function renderCoachClients() {
-      const list = document.getElementById("coach-clients-list");
-      document.getElementById("clients-count").textContent = db.clients.length;
-      list.innerHTML = "";
-      if (db.clients.length === 0) {
-        list.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted); text-align:center; padding:16px 0;">Nessuna cliente registrata. Crea la prima cliente qui sopra.</p>`;
+    function renderClientsList() {
+      const wrap = document.getElementById("coach-clients-container");
+      document.getElementById("c-total").textContent = state.clients.length;
+      wrap.innerHTML = "";
+      if (state.clients.length === 0) {
+        wrap.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">Nessuna cliente inserita.</p>`;
         return;
       }
-
-      db.clients.forEach(c => {
-        const packet = "FGBL-" + btoa(unescape(encodeURIComponent(JSON.stringify(c))));
-        const row = document.createElement("div");
-        row.className = "client-row";
-        row.innerHTML = `
-          <div class="client-row-top">
+      state.clients.forEach(c => {
+        const el = document.createElement("div");
+        el.className = "client-item";
+        el.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div>
-              <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(c.name)}</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(c.goal || "")}</div>
+              <div style="font-weight:800; font-size:0.95rem;">${esc(c.name)}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${esc(c.goal || "")}</div>
             </div>
-            <span class="badge">PIN: ${c.pin}</span>
+            <span class="badge-pink">PIN ${c.pin}</span>
           </div>
-          <div class="client-actions">
-            <button class="btn btn-soft btn-sm" onclick="copyClientPacket('${c.id}')">Copia Codice Scheda</button>
-            <button class="btn btn-outline btn-sm" onclick="editClientWorkout('${c.id}')">Modifica Scheda</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteClient('${c.id}')">Elimina</button>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+            <button type="button" class="btn-secondary btn-sm" onclick="shareClientCode('${c.id}')">Copia Codice</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="openInBuilder('${c.id}')">Scheda</button>
+            <button type="button" class="btn-sm btn-danger" onclick="removeClient('${c.id}')">Elimina</button>
           </div>
         `;
-        list.appendChild(row);
+        wrap.appendChild(el);
       });
     }
 
-    function copyClientPacket(clientId) {
-      const c = db.clients.find(item => item.id === clientId);
+    function shareClientCode(id) {
+      const c = state.clients.find(x => x.id === id);
       if (!c) return;
-      const packet = "FGBL-" + btoa(unescape(encodeURIComponent(JSON.stringify(c))));
-      const shareText = `Ciao ${c.name}! Ecco il tuo accesso FG-BODY LAB:
-PIN: ${c.pin}
-Codice Scheda:
-${packet}`;
+      const code = "FGBL-" + btoa(unescape(encodeURIComponent(JSON.stringify(c))));
+      const msg = `Ciao ${c.name}! Il tuo PIN FG-BODY LAB è ${c.pin}\nCodice Scheda:\n${code}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareText).then(() => {
-          alert(`PIN (${c.pin}) e Codice Scheda copiati! Ora puoi incollarli su WhatsApp per ${c.name}.`);
-        }).catch(() => prompt("Copia il testo qui sotto:", shareText));
+        navigator.clipboard.writeText(msg).then(() => alert("PIN e Codice Scheda copiati!")).catch(() => prompt("Copia:", msg));
       } else {
-        prompt("Copia il testo qui sotto:", shareText);
+        prompt("Copia:", msg);
       }
     }
 
-    function editClientWorkout(clientId) {
-      document.querySelector('[data-coach-tab="builder"]').click();
-      document.getElementById("builder-client-select").value = clientId;
-      renderBuilderExercises();
+    function openInBuilder(id) {
+      document.querySelector('[data-otab="builder"]').click();
+      document.getElementById("b-client").value = id;
+      renderBuilderList();
     }
 
-    function deleteClient(clientId) {
-      db.clients = db.clients.filter(c => c.id !== clientId);
-      saveDB();
-      renderCoachClients();
+    function removeClient(id) {
+      state.clients = state.clients.filter(c => c.id !== id);
+      persist();
+      renderClientsList();
     }
 
-    /* Workout Builder */
-    function populateBuilderClientSelect() {
-      const sel = document.getElementById("builder-client-select");
-      const current = sel.value;
+    function syncBuilderDropdown() {
+      const sel = document.getElementById("b-client");
+      const prev = sel.value;
       sel.innerHTML = "";
-      if (db.clients.length === 0) {
-        sel.innerHTML = `<option value="">-- Crea prima una cliente --</option>`;
+      if (state.clients.length === 0) {
+        sel.innerHTML = `<option value="">-- Aggiungi prima una cliente --</option>`;
         return;
       }
-      db.clients.forEach(c => {
+      state.clients.forEach(c => {
         const opt = document.createElement("option");
         opt.value = c.id;
-        opt.textContent = `${c.name} (PIN ${c.pin})`;
+        opt.textContent = `${c.name} (${c.pin})`;
         sel.appendChild(opt);
       });
-      if (current && db.clients.some(c => c.id === current)) {
-        sel.value = current;
-      }
-      renderBuilderExercises();
+      if (prev && state.clients.some(c => c.id === prev)) sel.value = prev;
+      renderBuilderList();
     }
 
-    document.getElementById("builder-client-select").addEventListener("change", renderBuilderExercises);
-    document.getElementById("builder-day-select").addEventListener("change", renderBuilderExercises);
+    document.getElementById("b-client").addEventListener("change", renderBuilderList);
+    document.getElementById("b-day").addEventListener("change", renderBuilderList);
 
-    document.getElementById("builder-notes").addEventListener("input", (e) => {
-      const cid = document.getElementById("builder-client-select").value;
-      const day = document.getElementById("builder-day-select").value;
-      const client = db.clients.find(c => c.id === cid);
-      if (!client) return;
-      if (!client.workouts[day]) client.workouts[day] = { notes: "", exercises: [] };
-      client.workouts[day].notes = e.target.value;
-      saveDB();
+    document.getElementById("b-notes").addEventListener("input", e => {
+      const c = state.clients.find(x => x.id === document.getElementById("b-client").value);
+      const d = document.getElementById("b-day").value;
+      if (!c) return;
+      if (!c.workouts[d]) c.workouts[d] = { notes: "", exercises: [] };
+      c.workouts[d].notes = e.target.value;
+      persist();
     });
 
-    document.getElementById("btn-add-exercise").addEventListener("click", () => {
-      const cid = document.getElementById("builder-client-select").value;
-      const day = document.getElementById("builder-day-select").value;
-      const client = db.clients.find(c => c.id === cid);
-      if (!client) return;
-
-      const name = document.getElementById("ex-name-input").value.trim();
-      if (!name) return;
-      const sets = parseInt(document.getElementById("ex-sets-input").value, 10) || 3;
-      const reps = document.getElementById("ex-reps-input").value.trim() || "12";
-      const rest = parseInt(document.getElementById("ex-rest-input").value, 10) || 60;
-      const tip = document.getElementById("ex-tip-input").value.trim();
-
-      if (!client.workouts[day]) client.workouts[day] = { notes: "", exercises: [] };
-      client.workouts[day].exercises.push({ name, sets, reps, rest, tip });
-      saveDB();
-
-      document.getElementById("ex-name-input").value = "";
-      document.getElementById("ex-tip-input").value = "";
-      renderBuilderExercises();
+    document.getElementById("btn-add-ex").addEventListener("click", () => {
+      const c = state.clients.find(x => x.id === document.getElementById("b-client").value);
+      const d = document.getElementById("b-day").value;
+      const name = document.getElementById("b-ex-name").value.trim();
+      if (!c || !name) return;
+      const sets = parseInt(document.getElementById("b-ex-sets").value, 10) || 3;
+      const reps = document.getElementById("b-ex-reps").value.trim() || "12";
+      const rest = parseInt(document.getElementById("b-ex-rest").value, 10) || 60;
+      if (!c.workouts[d]) c.workouts[d] = { notes: "", exercises: [] };
+      c.workouts[d].exercises.push({ name, sets, reps, rest });
+      persist();
+      document.getElementById("b-ex-name").value = "";
+      renderBuilderList();
     });
 
-    function renderBuilderExercises() {
-      const cid = document.getElementById("builder-client-select").value;
-      const day = document.getElementById("builder-day-select").value;
-      document.getElementById("builder-day-label").textContent = day;
-      const list = document.getElementById("builder-exercises-list");
-      list.innerHTML = "";
-
-      const client = db.clients.find(c => c.id === cid);
-      if (!client) {
-        list.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Nessuna cliente selezionata.</p>`;
-        return;
-      }
-      const dayData = client.workouts[day] || { notes: "", exercises: [] };
-      document.getElementById("builder-notes").value = dayData.notes || "";
-
-      if (dayData.exercises.length === 0) {
-        list.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Nessun esercizio in ${day}.</p>`;
-        return;
-      }
-
-      dayData.exercises.forEach((ex, idx) => {
-        const div = document.createElement("div");
-        div.className = "ex-item";
-        div.innerHTML = `
-          <div class="ex-header">
-            <div class="ex-name">${idx + 1}. ${escapeHtml(ex.name)}</div>
-            <button class="btn btn-danger btn-sm" onclick="removeBuilderEx(${idx})">Rimuovi</button>
+    function renderBuilderList() {
+      const c = state.clients.find(x => x.id === document.getElementById("b-client").value);
+      const d = document.getElementById("b-day").value;
+      const wrap = document.getElementById("builder-ex-list");
+      wrap.innerHTML = "";
+      if (!c) return;
+      const dayObj = c.workouts[d] || { notes: "", exercises: [] };
+      document.getElementById("b-notes").value = dayObj.notes || "";
+      (dayObj.exercises || []).forEach((ex, idx) => {
+        const row = document.createElement("div");
+        row.className = "ex-box";
+        row.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${idx + 1}. ${esc(ex.name)}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${ex.sets} x ${esc(ex.reps)} &bull; Rec ${ex.rest}s</div>
+            </div>
+            <button type="button" class="btn-sm btn-danger" onclick="delEx(${idx})">Elimina</button>
           </div>
-          <div class="ex-meta">
-            <span class="ex-chip">${ex.sets} serie</span>
-            <span class="ex-chip">${escapeHtml(ex.reps)} rip</span>
-            <span class="ex-chip">Rec ${ex.rest}s</span>
-          </div>
-          ${ex.tip ? `<div class="ex-note">${escapeHtml(ex.tip)}</div>` : ""}
         `;
-        list.appendChild(div);
+        wrap.appendChild(row);
       });
     }
 
-    function removeBuilderEx(idx) {
-      const cid = document.getElementById("builder-client-select").value;
-      const day = document.getElementById("builder-day-select").value;
-      const client = db.clients.find(c => c.id === cid);
-      if (!client || !client.workouts[day]) return;
-      client.workouts[day].exercises.splice(idx, 1);
-      saveDB();
-      renderBuilderExercises();
+    function delEx(idx) {
+      const c = state.clients.find(x => x.id === document.getElementById("b-client").value);
+      const d = document.getElementById("b-day").value;
+      if (!c || !c.workouts[d]) return;
+      c.workouts[d].exercises.splice(idx, 1);
+      persist();
+      renderBuilderList();
     }
 
-    /* Export / Import JSON */
-    document.getElementById("btn-export-json").addEventListener("click", () => {
-      const str = JSON.stringify(db);
-      const fb = document.getElementById("sync-feedback");
+    document.getElementById("btn-copy-json").addEventListener("click", () => {
+      const txt = JSON.stringify(state);
+      const fb = document.getElementById("sync-msg");
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(str).then(() => {
-          fb.textContent = "Backup JSON copiato negli appunti!";
+        navigator.clipboard.writeText(txt).then(() => {
+          fb.className = "msg-ok";
+          fb.textContent = "JSON copiato negli appunti.";
         }).catch(() => {
-          document.getElementById("import-json-area").value = str;
-          fb.textContent = "Copia il testo apparso nel riquadro qui sotto.";
+          document.getElementById("json-import-box").value = txt;
         });
       } else {
-        document.getElementById("import-json-area").value = str;
-        fb.textContent = "Copia il testo apparso nel riquadro qui sotto.";
+        document.getElementById("json-import-box").value = txt;
       }
     });
 
-    document.getElementById("btn-import-json").addEventListener("click", () => {
-      const raw = document.getElementById("import-json-area").value.trim();
-      const fb = document.getElementById("sync-feedback");
+    document.getElementById("btn-apply-json").addEventListener("click", () => {
+      const raw = document.getElementById("json-import-box").value.trim();
+      const fb = document.getElementById("sync-msg");
       try {
         const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.clients)) throw new Error("Invalid");
-        db = parsed;
-        saveDB();
-        renderCoachClients();
-        populateBuilderClientSelect();
-        fb.style.color = "#EC4899";
-        fb.textContent = "Database importato con successo!";
+        if (!parsed || !Array.isArray(parsed.clients)) throw new Error();
+        state = parsed;
+        persist();
+        renderClientsList();
+        syncBuilderDropdown();
+        fb.className = "msg-ok";
+        fb.textContent = "Dati ripristinati con successo.";
       } catch (e) {
-        fb.style.color = "#E11D48";
-        fb.textContent = "Formato JSON non valido.";
+        fb.className = "msg-error";
+        fb.textContent = "JSON non valido.";
       }
     });
 
-    function escapeHtml(str) {
+    function esc(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
